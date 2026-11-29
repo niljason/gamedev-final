@@ -1,5 +1,5 @@
 if(global.game_state == GAME_STATE.START_BATTLE and array_length(global.enemy_instances) != array_length(global.enemy_types)) {
-	spawn_enemies()
+	spawn_enemies(ENCOUNTERS.TEST)
 	global.target_enemy = global.enemy_instances[0]
 }
 

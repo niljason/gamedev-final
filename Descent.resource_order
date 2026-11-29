@@ -1,6 +1,12 @@
 {
-  "FolderOrderSettings":[],
+  "FolderOrderSettings":[
+    {"name":"map","order":1,"path":"folders/Objects/map.yy",},
+    {"name":"map","order":1,"path":"folders/Sprites/map.yy",},
+  ],
   "ResourceOrderSettings":[
     {"name":"a_multi_status_test","order":1,"path":"objects/a_multi_status_test/a_multi_status_test.yy",},
+    {"name":"enemy_slime","order":1,"path":"objects/enemy_slime/enemy_slime.yy",},
+    {"name":"enemy_warrior_puff","order":2,"path":"objects/enemy_warrior_puff/enemy_warrior_puff.yy",},
+    {"name":"encounter_logic","order":1,"path":"scripts/encounter_logic/encounter_logic.yy",},
   ],
 }

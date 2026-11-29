@@ -24,8 +24,9 @@ function update_enemy_pos(idx) {
 	}
 }
 
-function spawn_enemies() {
+function spawn_enemies(_encounter) {
 	global.enemy_instances = []
+	global.enemy_types = _encounter
 	
 	var _x = room_width/2 + 100
 	var _y = room_height/2
