@@ -6,6 +6,11 @@ if (global.input_locked) {
 
 event_inherited();
 
-if (hovered && mouse_check_button_released(mb_left) && instance_exists(_viewer) && !_viewer.is_open) {
+if (
+	hovered
+	&& mouse_check_button_released(mb_left)
+	&& instance_exists(_viewer)
+	&& !_viewer.is_open
+) {
 	_viewer.open_pile(pile_key, pile_label);
 }

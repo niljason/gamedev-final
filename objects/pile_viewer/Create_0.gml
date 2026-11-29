@@ -22,11 +22,11 @@ function open_pile(_pile_key, _pile_label) {
 
 function pile_sorter(current, next) {
 	if (current.name > next.name) {
-		return 1
+		return 1;
 	} else if (current.name < next.name) {
-		return -1
+		return -1;
 	}
-	return 0
+	return 0;
 }
 
 function get_pile_cards() {
@@ -34,22 +34,23 @@ function get_pile_cards() {
 	if (!instance_exists(_deck_manager)) {
 		return [];
 	}
-	var cards = []
+	var cards = [];
 	switch (pile_key) {
 		case "draw":
-			cards = _deck_manager.draw
+			cards = _deck_manager.draw;
 			break;
-		case "deck": 
-			cards = global.base_deck
+		case "deck":
+			cards = global.base_deck;
 			break;
 		case "discard":
-			cards = _deck_manager.discard
+			cards = _deck_manager.discard;
 			break;
-		case "oops": return; // implement later
+		case "oops":
+			return; // implement later
 	}
-	var len = array_length(cards)
-	var sorted = array_create(len)
-	array_copy(sorted, 0, cards, 0, len)
+	var len = array_length(cards);
+	var sorted = array_create(len);
+	array_copy(sorted, 0, cards, 0, len);
 	array_sort(sorted, pile_sorter);
-	return sorted
+	return sorted;
 }

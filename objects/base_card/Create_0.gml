@@ -4,12 +4,12 @@ energy = 0;
 art_sprite = noone;
 card_sprite = spr_card;
 
-card_original_y = y
+card_original_y = y;
 target_y = y - 64;
 
-in_hand = false
-state_moving = false
-endx = x
+in_hand = false;
+state_moving = false;
+endx = x;
 
 // card_effects will be object with key from CARD_EFFECTS:Int
 // affects with no need for number will just be 0
@@ -27,4 +27,4 @@ fatal
 ritual
 retain
 */
-card_effects = []
+card_effects = [];
