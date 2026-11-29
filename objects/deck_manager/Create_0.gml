@@ -30,7 +30,7 @@ for (var i = 0; i < 5; i++) {
 	var push = instance_create_depth(_deckx, -200, 0, a_push_test)
 	array_push(global.base_deck, push);
 	*/
-}--
+}
 
 // copy the base deck into the draw pile and then shuffle it
 draw = array_create(array_length(global.base_deck));
