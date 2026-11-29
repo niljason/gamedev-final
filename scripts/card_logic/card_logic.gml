@@ -1,42 +1,29 @@
 function play_card(_effects) {
-	static effect_order = ["strength", "siphon", "weak", "attack", "block", "draw", "push", "pull", "ritual", "exhaust"]
 	var _exhaust = false
-	for(var i = 0; i<array_length(effect_order); i++) {
-		var _key = effect_order[i]
-		if (!struct_exists(_effects, _key)) {
-			continue
-		}
-		
-		switch (_key){
+	for(var i = 0; i < array_length(_effects); i++) {
+		var _key = _effects[i].name		
+		switch (_key) {
 			case "attack":
-				attack(atk_val)
+				attack(struct_get(_effects[i], _key))
 				break
 			case "block":
-				gain_armor(armor_val)
+				gain_block(struct_get(_effects[i], _key))
 				break
 			case "draw":
-				draw_from_deck(draw_val)
+				draw_from_deck(struct_get(_effects[i], _key))
 				break
-			case "strength":
-				gain_strength(str_val)
-				break
-			case "siphon":
-				apply_siphon(siphon_val)
-				break
-			case "weak":
-				apply_weak(weak_val)
-				break
+			case "statuses":
+				var _statuses = struct_get(_effects[i], _key)
+				apply_status(_statuses)
+				break;
 			case "push":
-				push(push_val)
+				push(struct_get(_effects[i], _key))
 				break
 			case "pull":
-				pull(pull_val)
+				pull(struct_get(_effects[i], _key))
 				break
 			case "exhaust":
 				_exhaust = true
-				break
-			case "ritual":
-				gain_ritual(rit_val)
 				break
 			default:
 				break
@@ -68,8 +55,8 @@ function attack(damage) {
 	// siphon is applied before weak 
 	var _siphon_stacks = _status.siphon
 	if(_siphon_stacks>0) {
-		damage -= _siphon_stacks
-		_status.siphon--
+		damage = max(0, damage - _siphon_stacks)
+		_status.siphon = max(0, _siphon_stacks-1)
 	}
 	
 	if(_status.weak > 0) {
@@ -77,15 +64,25 @@ function attack(damage) {
 	}
 	
 	if(_target != undefined) {
-		_target.hp -= damage
+		var _enemy_block = _target.status_effects.block
+		if(_enemy_block > 0) {
+			var _remaining_damage = max(0, damage - _enemy_block)
+			_target.status_effects.block = max(0, _enemy_block - damage)
+			_target.hp -= _remaining_damage
+		}
+		else {
+			_target.hp -= damage
+		}
+		
+		
 		if (_target.hp <= 0) {
 			_target.state = ENEMY_STATE.DEAD
 		}
 	}	
 }
 
-function gain_armor(armor) {
-	obj_player.armor += armor
+function gain_block(_val) {
+	obj_player.block += _val
 }
 
 function draw_from_deck(num_cards) {
@@ -94,20 +91,25 @@ function draw_from_deck(num_cards) {
 	}
 }
 
-function gain_strength(_val) {
-	obj_player.status_effects.strength += _val
-}
-
-function gain_ritual(_val) {
-	obj_player.status_effects.ritual += _val
-}
-
-function apply_siphon(_val) {
-	global.target_enemy.status_effects.siphon += _val
-}
-
-function apply_weak(_val) {
-	global.target_enemy.status_effects.weak += _val
+function apply_status(_statuses) {
+	for (var i = 0; i < array_length(_statuses); i++) {
+		var _status_name = _statuses[i].name;
+		var _add_val = _statuses[i].value;
+		var _target_status = undefined // status to modify
+		if (_statuses[i].targets.enemy and not _statuses[i].targets.all_enemies) {
+			global.target_enemy.needs_damage_recalculation = true
+			 _target_status = global.target_enemy.status_effects;
+			var _curr_val = struct_get(_target_status, _status_name)
+			struct_set(_target_status, _status_name, _curr_val + _add_val)
+		} else if ( _statuses[i].targets.all_enemies) {
+			// unimplemented
+		}
+		if (_statuses[i].targets.player) {
+			_target_status = obj_player.status_effects
+			var _curr_val = struct_get(_target_status, _status_name)
+			struct_set(_target_status, _status_name, _curr_val + _add_val)
+		}
+	}
 }
 
 function push(_val) {
@@ -162,14 +164,4 @@ function pull(_val) {
 	array_insert(global.enemy_instances, _idx - enemy_passed, global.target_enemy)
 	array_delete(global.enemy_types, _idx, 1)
 	array_insert(global.enemy_types, _idx - enemy_passed, _type)
-}
-
-
-// testing
-function test_siphon(_val) {
-	obj_player.status_effects.siphon += _val
-}
-
-function test_weakness(_val) {
-	obj_player.status_effects.weak += _val
 }
