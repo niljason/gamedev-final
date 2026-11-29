@@ -43,6 +43,9 @@ function calculate_damage(_value) {
 	var weakness_mult = 0.75
 	var vulnerable_mult = 1.5
 	var _damage = _value.damage + status_effects.strength - status_effects.siphon;
+	if (_damage < 0) {
+		_damage = 0
+	}
 	if(status_effects.weak > 0) {
 		_damage *= weakness_mult
 	}

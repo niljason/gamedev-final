@@ -1,8 +1,19 @@
 // Inherit the parent event
 event_inherited();
 energy = 0;
-name = "weak";
-text = "weak 2 test";
-weak_val = 2
+name = "Weak";
+text = "Apply 2 Weak";
 
-card_effects = {weak: weak_val}
+card_effects = {
+	statuses: [
+		{
+			name: "weak",
+			value: 2,
+			targets: {
+				player: false,
+				enemy: true,
+				all_enemies: false,
+			}
+		}
+	]
+}

@@ -1,5 +1,6 @@
 function play_card(_effects) {
-	static effect_order = ["strength", "siphon", "weak", "attack", "block", "draw", "push", "pull", "ritual", "exhaust"]
+	// order should not matter
+	static effect_order = ["strength", "siphon", "weak", "attack", "block", "draw", "push", "pull", "ritual", "exhaust", "statuses"]
 	var _exhaust = false
 	for(var i = 0; i<array_length(effect_order); i++) {
 		var _key = effect_order[i]
@@ -7,7 +8,7 @@ function play_card(_effects) {
 			continue
 		}
 		
-		switch (_key){
+		switch (_key) {
 			case "attack":
 				attack(atk_val)
 				break
@@ -17,15 +18,10 @@ function play_card(_effects) {
 			case "draw":
 				draw_from_deck(draw_val)
 				break
-			case "strength":
-				gain_strength(str_val)
-				break
-			case "siphon":
-				apply_siphon(siphon_val)
-				break
-			case "weak":
-				apply_weak(weak_val)
-				break
+			case "statuses":
+				var _statuses = struct_get(_effects, "statuses")
+				apply_status(_statuses)
+				break;
 			case "push":
 				push(push_val)
 				break
@@ -34,9 +30,6 @@ function play_card(_effects) {
 				break
 			case "exhaust":
 				_exhaust = true
-				break
-			case "ritual":
-				gain_ritual(rit_val)
 				break
 			default:
 				break
@@ -101,6 +94,27 @@ function gain_block(_val) {
 function draw_from_deck(num_cards) {
 	with (deck_manager) {
 		draw_cards(num_cards)
+	}
+}
+
+function apply_status(_statuses) {
+	for (var i = 0; i < array_length(_statuses); i++) {
+		var _status_name = _statuses[i].name;
+		var _add_val = _statuses[i].value;
+		var _target_status = undefined // status to modify
+		if (_statuses[i].targets.enemy and not _statuses[i].targets.all_enemies) {
+			global.target_enemy.needs_damage_recalculation = true
+			 _target_status = global.target_enemy.status_effects;
+			var _curr_val = struct_get(_target_status, _status_name)
+			struct_set(_target_status, _status_name, _curr_val + _add_val)
+		} else if ( _statuses[i].targets.all_enemies) {
+			// unimplemented
+		}
+		if (_statuses[i].targets.player) {
+			_target_status = obj_player.status_effects
+			var _curr_val = struct_get(_target_status, _status_name)
+			struct_set(_target_status, _status_name, _curr_val + _add_val)
+		}
 	}
 }
 

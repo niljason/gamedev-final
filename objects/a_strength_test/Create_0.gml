@@ -3,6 +3,17 @@ event_inherited();
 energy = 0;
 name = "Strengthen";
 text = "Gain 1 Strength";
-str_val = 3
 
-card_effects = {strength: str_val}
+card_effects = {
+	statuses: [
+		{
+			name: "strength",
+			value: 1,
+			targets: {
+				player: true,
+				enemy: false,
+				all_enemies: false
+			}
+		}
+	]
+}

@@ -1,8 +1,20 @@
 // Inherit the parent event
 event_inherited();
 energy = 1;
-name = "ritual";
-text = "Apply 1 ritual to yourself"
-rit_val = 10
+name = "Ritual";
+text = "Gain 1 Ritual"
 
-card_effects = {ritual: rit_val}
+card_effects = {
+	statuses: [
+		{
+			name: "ritual",
+			value: 1,
+			targets: {
+				player: true,
+				enemy: false,
+				all_enemies: false,
+			}
+		}
+	]
+}
+
