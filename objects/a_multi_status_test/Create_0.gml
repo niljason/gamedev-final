@@ -8,24 +8,16 @@ card_effects = [
 	{
 		name: "statuses",
 		statuses: [
-		{
-			name: "ritual",
-			value: 10,
-			targets: {
-				player: true,
-				enemy: false,
-				all_enemies: false,
+			{
+				name: "ritual",
+				value: 10,
+				targets: {player: true, enemy: false, all_enemies: false},
+			},
+			{
+				name: "siphon",
+				value: 3,
+				targets: {player: true, enemy: true, all_enemies: false},
 			}
-		},
-		{
-			name: "siphon",
-			value: 3,
-			targets: {
-				player: true,
-				enemy: true,
-				all_enemies: false,
-			}
-		}
-		]
+		],
 	}
-	]
+];
