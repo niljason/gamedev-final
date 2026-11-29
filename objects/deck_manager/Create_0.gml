@@ -4,13 +4,15 @@ global.base_deck = []
 var _deckx = draw_pile_hud.x
 
 for (var i = 0; i < 5; i++) {
-	//var _strike = instance_create_depth(_deckx, -200, 0, a_strike)
-	//var _block = instance_create_depth(_deckx, -200, 0, a_block)
-	//array_push(global.base_deck, _strike);
-	//array_push(global.base_deck, _block);
+	var _strike = instance_create_depth(_deckx, -200, 0, a_strike)
+	array_push(global.base_deck, _strike);
+
+	var _block = instance_create_depth(_deckx, -200, 0, a_block)
+	array_push(global.base_deck, _block);
 	
-	//var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test)
-	//array_push(global.base_deck, _draw);
+	var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test)
+	array_push(global.base_deck, _draw);
+	/* testing card effects
 	var _weak = instance_create_depth(_deckx, -200, 0, a_weak_test)
 	array_push(global.base_deck, _weak);
 	var _siphon = instance_create_depth(_deckx, -200, 0, a_siphon_test)
@@ -22,12 +24,12 @@ for (var i = 0; i < 5; i++) {
 	array_push(global.base_deck, ritual);
 	var strength = instance_create_depth(_deckx, -200, 0, a_strength_test)
 	array_push(global.base_deck, strength);
-	/* testing card effects
+	*/
+
 	var pull = instance_create_depth(_deckx, -200, 0, a_pull_test)
 	array_push(global.base_deck, pull);
 	var push = instance_create_depth(_deckx, -200, 0, a_push_test)
 	array_push(global.base_deck, push);
-	*/
 }
 
 // copy the base deck into the draw pile and then shuffle it

@@ -1,32 +1,26 @@
 function play_card(_effects) {
-	// order should not matter
-	static effect_order = ["strength", "siphon", "weak", "attack", "block", "draw", "push", "pull", "ritual", "exhaust", "statuses"]
 	var _exhaust = false
-	for(var i = 0; i<array_length(effect_order); i++) {
-		var _key = effect_order[i]
-		if (!struct_exists(_effects, _key)) {
-			continue
-		}
-		
+	for(var i = 0; i < array_length(_effects); i++) {
+		var _key = _effects[i].name		
 		switch (_key) {
 			case "attack":
-				attack(atk_val)
+				attack(struct_get(_effects[i], _key))
 				break
 			case "block":
-				gain_block(block_val)
+				gain_block(struct_get(_effects[i], _key))
 				break
 			case "draw":
-				draw_from_deck(draw_val)
+				draw_from_deck(struct_get(_effects[i], _key))
 				break
 			case "statuses":
-				var _statuses = struct_get(_effects, "statuses")
+				var _statuses = struct_get(_effects[i], _key)
 				apply_status(_statuses)
 				break;
 			case "push":
-				push(push_val)
+				push(struct_get(_effects[i], _key))
 				break
 			case "pull":
-				pull(pull_val)
+				pull(struct_get(_effects[i], _key))
 				break
 			case "exhaust":
 				_exhaust = true

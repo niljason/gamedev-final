@@ -27,4 +27,4 @@ fatal
 ritual
 retain
 */
-card_effects = {}
+card_effects = []

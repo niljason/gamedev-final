@@ -4,8 +4,10 @@ energy = 0;
 name = "Statuses!";
 text = "Gain 10 Ritual. Apply 3 Siphon";
 
-card_effects = {
-	statuses: [
+card_effects = [
+	{
+		name: "statuses",
+		statuses: [
 		{
 			name: "ritual",
 			value: 10,
@@ -24,5 +26,6 @@ card_effects = {
 				all_enemies: false,
 			}
 		}
+		]
+	}
 	]
-}

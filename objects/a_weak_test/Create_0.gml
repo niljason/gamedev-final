@@ -4,7 +4,8 @@ energy = 0;
 name = "Weak";
 text = "Apply 2 Weak";
 
-card_effects = {
+card_effects = [{
+	name: "statuses",
 	statuses: [
 		{
 			name: "weak",
@@ -16,4 +17,4 @@ card_effects = {
 			}
 		}
 	]
-}
+}]

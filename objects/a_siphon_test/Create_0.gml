@@ -4,7 +4,8 @@ energy = 0;
 name = "Siphon";
 text = "Apply 2 Siphon";
 
-card_effects = {
+card_effects = [{
+	name: "statuses",
 	statuses: [
 		{
 			name: "siphon",
@@ -16,4 +17,4 @@ card_effects = {
 			}
 		}
 		]
-}
+}]
