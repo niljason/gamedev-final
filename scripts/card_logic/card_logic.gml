@@ -118,26 +118,6 @@ function apply_status(_statuses) {
 	}
 }
 
-function gain_strength(_val) {
-	obj_player.status_effects.strength += _val
-}
-
-function gain_ritual(_val) {
-	obj_player.status_effects.ritual += _val
-}
-
-function apply_siphon(_val) {
-	global.target_enemy.status_effects.siphon += _val
-	global.target_enemy.needs_damage_recalculation = true
-}
-
-function apply_weak(_val) {
-	if (global.target_enemy.status_effects.weak == 0) {
-		global.target_enemy.needs_damage_recalculation = true
-	}
-	global.target_enemy.status_effects.weak += _val
-}
-
 function push(_val) {
 	if (!instance_exists(global.target_enemy) || global.target_enemy.hp <= 0) {
 		return
@@ -190,14 +170,4 @@ function pull(_val) {
 	array_insert(global.enemy_instances, _idx - enemy_passed, global.target_enemy)
 	array_delete(global.enemy_types, _idx, 1)
 	array_insert(global.enemy_types, _idx - enemy_passed, _type)
-}
-
-
-// testing
-function test_siphon(_val) {
-	obj_player.status_effects.siphon += _val
-}
-
-function test_weakness(_val) {
-	obj_player.status_effects.weak += _val
 }
