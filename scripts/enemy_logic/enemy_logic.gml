@@ -74,14 +74,12 @@ function enemy_turn(_move, _actions) {
 
 		switch (_action) {
 			case "attack":
-				var weakness_mult = 0.8
-				var _damage = _value + status_effects.strength - status_effects.siphon;
-				if (status_effects.siphon > 0) {
+				var _damage = calculate_damage(_value)
+				// naive multiplication of damage
+				if (status_effects.siphon > 0) { // need to decrement siphon here because calculation is read only
 					status_effects.siphon -= 1;
 				}
-				if(status_effects.weak > 0) {
-					_damage = floor(_damage * weakness_mult)
-				}
+				_damage *= _value.hits
 				var _blocked = min(obj_player.block, _damage);
 				_damage -= _blocked
 				obj_player.block -= _blocked;

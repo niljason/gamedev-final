@@ -114,9 +114,13 @@ function gain_ritual(_val) {
 
 function apply_siphon(_val) {
 	global.target_enemy.status_effects.siphon += _val
+	global.target_enemy.needs_damage_recalculation = true
 }
 
 function apply_weak(_val) {
+	if (global.target_enemy.status_effects.weak == 0) {
+		global.target_enemy.needs_damage_recalculation = true
+	}
 	global.target_enemy.status_effects.weak += _val
 }
 

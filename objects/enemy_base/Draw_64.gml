@@ -22,10 +22,14 @@ var _line_height = 24
 for (var i = 0; i < array_length(_keys); i++) {
 	var _key = _keys[i];
 	var _value = struct_get(_next_move, _key);
-
-	// add strength to attack
+	
 	if (_key == "attack") {
-		_value += status_effects.strength
+		var _damage = shown_damage
+		if (_value.hits > 1) {
+			_value = string(_damage) + "x" + string(_value.hits)
+		} else {
+			_value = string(_damage)
+		}
 	}
 
 	draw_text(x, y - 48 - i * _line_height, _key + ": " + string(_value))
