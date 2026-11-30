@@ -6,7 +6,6 @@ text = "Apply 2 Siphon";
 
 card_effects = [
 	{
-		name: "statuses",
 		statuses: [
 			{
 				name: "siphon",

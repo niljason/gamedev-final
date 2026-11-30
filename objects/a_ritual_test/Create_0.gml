@@ -6,7 +6,6 @@ text = "Gain 1 Ritual";
 
 card_effects = [
 	{
-		name: "statuses",
 		statuses: [
 			{
 				name: "ritual",

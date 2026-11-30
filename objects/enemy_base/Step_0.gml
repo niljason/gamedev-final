@@ -38,7 +38,6 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.ene
 	needs_damage_recalculation = true;
 	var _move = moveset[move_index];
 	var _actions = struct_get_names(_move);
-	show_debug_message(_actions);
 	enemy_turn(_move, _actions);
 
 	move_index = (move_index + 1) % array_length(moveset);

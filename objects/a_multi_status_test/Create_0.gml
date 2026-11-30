@@ -6,7 +6,6 @@ text = "Gain 10 Ritual. Apply 3 Siphon";
 
 card_effects = [
 	{
-		name: "statuses",
 		statuses: [
 			{
 				name: "ritual",
