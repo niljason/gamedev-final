@@ -8,12 +8,11 @@ if (
 }
 
 if (global.game_state == GAME_STATE.ENEMY_TURN && global.enemy_actions_remaining <= 0) {
-	obj_player.block = 0;
-
 	with (enemy_base) {
+		status_effects.block = 0;
 		status_effects.weak = max(0, status_effects.weak - 1);
 	}
-	global.game_state = GAME_STATE.START_TURN;
+	global.game_state = GAME_STATE.START_PLAYER_TURN;
 }
 
 print(string(global.game_state))

@@ -1,17 +1,21 @@
 if (room == rm_main) {
 	draw_self();
 	draw_text(x, y - 48, string(hp) + "/" + string(max_hp));
-	draw_text(x, y - 24, "armor:" + string(block));
+	draw_text(x, y - 24, "armor:" + string(status_effects.block));
 
 	var _keys = struct_get_names(status_effects);
 	var start_pos = 0;
 	for (var i = 0; i < array_length(_keys); i++) {
 		var _status = _keys[i];
-		if (status_effects[$ _status] > 0) {
+		if (_status == "block") {
+			continue;
+		}
+		var _val = struct_get(status_effects, _status)
+		if (_val > 0) {
 			draw_text(
 				x,
 				y + 72 + 24 * start_pos,
-				string(_keys[i]) + ": " + string(status_effects[$ _status])
+				string(_keys[i]) + ": " + string(_val)
 			);
 			start_pos++;
 		}
