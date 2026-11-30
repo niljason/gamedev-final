@@ -6,7 +6,6 @@ text = "Apply 2 Weak";
 
 card_effects = [
 	{
-		name: "statuses",
 		statuses: [
 			{
 				name: "weak",

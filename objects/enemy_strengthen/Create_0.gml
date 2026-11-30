@@ -1,2 +1,10 @@
 event_inherited();
-moveset = [{strength: 2}, {attack: {damage: 2, hits: 1}}];
+moveset = [
+{
+	statuses: [
+			{
+				name: "strength",
+				value: 2,
+				targets: {player: false, enemy: true, all_enemies: false},
+			},
+		]}, {attack: {damage: 2, hits: 1}}];

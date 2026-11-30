@@ -1,7 +1,8 @@
 function play_card(_effects) {
 	var _exhaust = false;
 	for (var i = 0; i < array_length(_effects); i++) {
-		var _key = _effects[i].name;
+		// gets the name of the field so there's no redundant "name" field
+		var _key = struct_get_names(_effects[i])[0]
 		switch (_key) {
 			case "attack":
 				attack(struct_get(_effects[i], _key));
@@ -14,7 +15,7 @@ function play_card(_effects) {
 				break;
 			case "statuses":
 				var _statuses = struct_get(_effects[i], _key);
-				apply_status(_statuses);
+				apply_statuses(_statuses);
 				break;
 			case "push":
 				push(struct_get(_effects[i], _key));
@@ -88,11 +89,13 @@ function draw_from_deck(num_cards) {
 	}
 }
 
-function apply_status(_statuses) {
+function apply_statuses(_statuses) {
 	for (var i = 0; i < array_length(_statuses); i++) {
 		var _status_name = _statuses[i].name;
 		var _add_val = _statuses[i].value;
-		var _target_status = undefined; // status to modify
+
+		// WHOSE status to modify
+		var _target_status = undefined;
 		if (_statuses[i].targets.enemy && !_statuses[i].targets.all_enemies) {
 			global.target_enemy.needs_damage_recalculation = true;
 			_target_status = global.target_enemy.status_effects;
