@@ -6,7 +6,7 @@ var _cards = get_pile_cards();
 var _card_width = global.card_width;
 var _card_height = global.card_height;
 var _header_height = header_line_height * 3;
-var _grid_width = cards_per_row * _card_width + (cards_per_row - 1) * global.card_offset;
+var _grid_width = cards_per_row * _card_width + (cards_per_row - 1) * global.card_offset * 0.75;
 var _grid_left = display_get_gui_width() / 2 - _grid_width / 2;
 var _grid_top = viewer_margin + _header_height;
 var _grid_bottom = display_get_gui_height() - viewer_margin;
@@ -29,7 +29,7 @@ for (var i = 0; i < array_length(_cards); i++) {
 	}
 
 	var _column = i % cards_per_row;
-	var _x = _grid_left + _card_width / 2 + _column * (_card_width + global.card_offset);
+	var _x = _grid_left + _card_width / 2 + _column * (_card_width + global.card_offset*0.75);
 	var _y = _grid_top + _card_height / 2 + _row * (_card_height + row_gap) - scroll_y;
 	//if (_y + _card_height / 2 < _grid_top || _y - _card_height / 2 > _grid_bottom) {
 	//	continue;
