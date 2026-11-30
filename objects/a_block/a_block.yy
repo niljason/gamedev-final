@@ -8,12 +8,12 @@
   "name":"a_block",
   "overriddenProperties":[],
   "parent":{
-    "name":"skill_cards",
-    "path":"folders/Objects/cards/skill_cards.yy",
+    "name":"starter_cards",
+    "path":"folders/Objects/cards/player_cards/starter_cards.yy",
   },
   "parentObjectId":{
-    "name":"base_card_skill",
-    "path":"objects/base_card_skill/base_card_skill.yy",
+    "name":"base_starter_card",
+    "path":"objects/base_starter_card/base_starter_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

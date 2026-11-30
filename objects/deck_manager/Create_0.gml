@@ -2,6 +2,19 @@
 // change to cur deck instead for battles
 global.base_deck = [];
 
+var _deckx = draw_pile_hud.x;
+
+for (var i = 0; i < 5; i++) {
+	var _strike = instance_create_depth(_deckx, -200, 0, a_strike);
+	array_push(global.base_deck, _strike);
+	var _block = instance_create_depth(_deckx, -200, 0, a_block);
+	array_push(global.base_deck, _block);
+	var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
+	array_push(global.base_deck, _draw);
+	var _test = instance_create_depth(_deckx, -200, 0, a_oneshot_test);
+	array_push(global.base_deck, _test);
+}
+
 draw = [];
 hand = [];
 discard = [];
@@ -31,6 +44,13 @@ enum GAME_STATE {
 global.game_state = GAME_STATE.MAP;
 global.enemy_turn = 0;
 global.enemy_actions_remaining = 0;
+
+enum CARD_RARITY {
+	STARTER,
+	COMMON,
+	UNCOMMON,
+	RARE
+}
 
 function draw_cards(num_cards) {
 	for (var i = 0; i < num_cards; i++) {

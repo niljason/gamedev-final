@@ -1,15 +1,13 @@
 {
   "$GMObject":"",
-  "%Name":"base_card_attack",
-  "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-  ],
+  "%Name":"base_player_card",
+  "eventList":[],
   "managed":true,
-  "name":"base_card_attack",
+  "name":"base_player_card",
   "overriddenProperties":[],
   "parent":{
-    "name":"base_cards",
-    "path":"folders/Objects/cards/base_cards.yy",
+    "name":"cards",
+    "path":"folders/Objects/cards.yy",
   },
   "parentObjectId":{
     "name":"base_card",
@@ -32,7 +30,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_card",
+    "path":"sprites/spr_card/spr_card.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

@@ -1,19 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"base_card_skill",
+  "%Name":"a_oneshot_test",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"base_card_skill",
+  "name":"a_oneshot_test",
   "overriddenProperties":[],
   "parent":{
-    "name":"base_cards",
-    "path":"folders/Objects/cards/base_cards.yy",
+    "name":"starter_cards",
+    "path":"folders/Objects/cards/player_cards/starter_cards.yy",
   },
   "parentObjectId":{
-    "name":"base_card",
-    "path":"objects/base_card/base_card.yy",
+    "name":"base_starter_card",
+    "path":"objects/base_starter_card/base_starter_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -32,7 +32,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_card",
+    "path":"sprites/spr_card/spr_card.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }
