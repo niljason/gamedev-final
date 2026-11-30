@@ -1,6 +1,18 @@
 {
-  "FolderOrderSettings":[],
+  "FolderOrderSettings":[
+    {"name":"cards","order":4,"path":"folders/Sprites/cards.yy",},
+    {"name":"enemy","order":5,"path":"folders/Sprites/enemy.yy",},
+    {"name":"icons","order":7,"path":"folders/Sprites/icons.yy",},
+  ],
   "ResourceOrderSettings":[
     {"name":"a_multi_status_test","order":1,"path":"objects/a_multi_status_test/a_multi_status_test.yy",},
+    {"name":"spr_attack","order":1,"path":"sprites/spr_attack/spr_attack.yy",},
+    {"name":"spr_energy","order":4,"path":"sprites/spr_energy/spr_energy.yy",},
+    {"name":"spr_hud_circle","order":3,"path":"sprites/spr_hud_circle/spr_hud_circle.yy",},
+    {"name":"spr_hud_rectangle","order":2,"path":"sprites/spr_hud_rectangle/spr_hud_rectangle.yy",},
+    {"name":"spr_hud_target","order":1,"path":"sprites/spr_hud_target/spr_hud_target.yy",},
+    {"name":"spr_ritual","order":2,"path":"sprites/spr_ritual/spr_ritual.yy",},
+    {"name":"spr_siphon","order":5,"path":"sprites/spr_siphon/spr_siphon.yy",},
+    {"name":"spr_weak","order":3,"path":"sprites/spr_weak/spr_weak.yy",},
   ],
 }
