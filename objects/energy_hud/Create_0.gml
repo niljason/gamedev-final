@@ -1,8 +1,8 @@
 event_inherited();
 sprite_index = spr_hud_circle;
 radius = 32;
-gui_left_margin = 24;
-gui_bottom_margin = 152;
+gui_left_margin = 72;
+gui_bottom_margin = 216;
 label_y_offset = -12;
 amount_y_offset = 14;
 hud_x = radius + gui_left_margin;
