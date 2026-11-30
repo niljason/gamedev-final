@@ -27,8 +27,6 @@ function start_combat(_encounter) {
 	}
 }
 
-function build_map() {}
-
 function random_encounter(_id) {
 	if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.TEST) {
 		return [enemy_armored, enemy_status, enemy_strengthen];
@@ -45,3 +43,25 @@ function random_encounter(_id) {
 	}
 }
 
+
+function build_map() {
+	var _level = 1
+	var _offset = 128
+	with(map_node) {
+		create_node(x - 100, map_easy_node)
+		create_node(x + 100, map_easy_node)
+	}
+}
+
+
+function create_node(_x, _node) {
+	var _level = 1
+	var _offset = 128
+	var _inst = instance_create_depth(_x, y - _level * _offset, 0, _node)
+	array_push(next_node, _inst)
+	
+	var _original_node = id
+	with(_inst) {
+		array_push(prev_node, _original_node)
+	}
+}

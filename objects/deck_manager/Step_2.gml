@@ -3,7 +3,7 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 	draw = array_create(array_length(global.base_deck));
 	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
 	array_shuffle_ext(draw);
-	global.game_state = GAME_STATE.START_PLAYER_TURN;
+	// global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
 	// move all cards to the deck so it looks like drawing
 	base_card.x = draw_pile_hud.x;

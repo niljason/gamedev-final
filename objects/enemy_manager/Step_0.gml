@@ -14,5 +14,3 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && global.enemy_actions_remaining
 	}
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 }
-
-print(string(global.game_state))

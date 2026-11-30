@@ -9,5 +9,6 @@
     {"name":"enemy_warrior_puff","order":2,"path":"objects/enemy_warrior_puff/enemy_warrior_puff.yy",},
     {"name":"map_easy_node","order":1,"path":"objects/map_easy_node/map_easy_node.yy",},
     {"name":"encounter_logic","order":1,"path":"scripts/encounter_logic/encounter_logic.yy",},
+    {"name":"spr_map_easy","order":1,"path":"sprites/spr_map_easy/spr_map_easy.yy",},
   ],
 }

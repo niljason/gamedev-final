@@ -1,4 +1,4 @@
-if (room == rm_main) {
+if(global.game_state != GAME_STATE.MAP) {
 	draw_self();
 	draw_text(x, y - 48, string(hp) + "/" + string(max_hp));
 	draw_text(x, y - 24, "armor:" + string(status_effects.block));

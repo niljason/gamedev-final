@@ -92,6 +92,7 @@
     {"id":{"name":"spr_hud_circle","path":"sprites/spr_hud_circle/spr_hud_circle.yy",},},
     {"id":{"name":"spr_hud_rectangle","path":"sprites/spr_hud_rectangle/spr_hud_rectangle.yy",},},
     {"id":{"name":"spr_hud_target","path":"sprites/spr_hud_target/spr_hud_target.yy",},},
+    {"id":{"name":"spr_map_easy","path":"sprites/spr_map_easy/spr_map_easy.yy",},},
     {"id":{"name":"spr_map_node","path":"sprites/spr_map_node/spr_map_node.yy",},},
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
   ],
