@@ -12,6 +12,6 @@ moveset = [
 				value: 1,
 				targets: {player: true, enemy: false, all_enemies: false},
 			}
-		]
+		],
 	}
 ];

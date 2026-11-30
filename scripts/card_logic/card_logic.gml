@@ -2,7 +2,7 @@ function play_card(_effects) {
 	var _exhaust = false;
 	for (var i = 0; i < array_length(_effects); i++) {
 		// gets the name of the field so there's no redundant "name" field
-		var _key = struct_get_names(_effects[i])[0]
+		var _key = struct_get_names(_effects[i])[0];
 		switch (_key) {
 			case "attack":
 				attack(struct_get(_effects[i], _key));

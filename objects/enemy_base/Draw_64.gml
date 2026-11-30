@@ -30,11 +30,15 @@ for (var i = 0; i < array_length(_keys); i++) {
 			_value = string(_damage);
 		}
 	} else if (_key == "statuses") {
-		var _statuses = _value
+		var _statuses = _value;
 		for (var j = 0; j < array_length(_statuses); j++) {
 			var _status_name = _statuses[j].name;
 			var _add_val = _statuses[j].value;
-			draw_text(x, y - 48 - _item_number * _line_height, _status_name + ": " + string(_add_val));
+			draw_text(
+				x,
+				y - 48 - _item_number * _line_height,
+				_status_name + ": " + string(_add_val)
+			);
 			_item_number++;
 		}
 		continue;

@@ -93,7 +93,7 @@ function enemy_turn(_move, _actions) {
 				break;
 			case "statuses":
 				// this function lives in card_logic but it can also be used here
-				apply_statuses(_value)
+				apply_statuses(_value);
 				break;
 		}
 	}
