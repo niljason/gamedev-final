@@ -2,5 +2,6 @@
   "FolderOrderSettings":[],
   "ResourceOrderSettings":[
     {"name":"a_multi_status_test","order":1,"path":"objects/a_multi_status_test/a_multi_status_test.yy",},
+    {"name":"description_hud","order":1,"path":"objects/description_hud/description_hud.yy",},
   ],
 }
