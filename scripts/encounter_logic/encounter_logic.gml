@@ -1,5 +1,6 @@
 function start_combat(_encounter) {
-	global.enemy_types = _encounter
+	var _key = struct_get_names(_encounter)[0]
+	global.enemy_types = struct_get(_encounter, _key);
 	global.game_state = GAME_STATE.START_BATTLE
 	
 	with(deck_manager) {
@@ -25,6 +26,13 @@ function start_combat(_encounter) {
 		array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
 		array_shuffle_ext(draw);
 	}
+	
+	if (global.game_state == GAME_STATE.START_BATTLE and 
+		array_length(global.enemy_instances) != array_length(global.enemy_types)) {
+			
+		spawn_enemies();
+		global.target_enemy = global.enemy_instances[0];
+	}
 }
 
 function random_encounter(_id) {
@@ -35,7 +43,7 @@ function random_encounter(_id) {
 			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
 			{two_puffs: [enemy_warrior_puff, enemy_warrior_puff]}
 		];
-		return _encounters[irandom(array_length(_encounters))];
+		return _encounters[irandom(array_length(_encounters)-1)];
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.HARD) {} else if (
 		_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.ELITE
 	) {} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.BOSS) {} else {

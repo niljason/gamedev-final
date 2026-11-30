@@ -6,6 +6,6 @@ enum ENCOUNTER_DIFFICULTY {
 	BOSS
 }
 
-global.enemy_types = [enemy_armored, enemy_status, enemy_strengthen];
+global.enemy_types = [];
 global.enemy_instances = [];
 global.target_enemy = undefined;

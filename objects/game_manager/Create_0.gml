@@ -3,6 +3,7 @@ global.card_height = 256;
 global.card_offset = -64;
 global.input_locked = false;
 
+randomize()
 build_map()
 
 game_font = font_add("Roboto-Medium.ttf", 18, false, false, 32, 128);
