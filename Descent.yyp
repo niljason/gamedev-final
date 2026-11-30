@@ -93,6 +93,8 @@
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
     {"id":{"name":"spr_ritual","path":"sprites/spr_ritual/spr_ritual.yy",},},
     {"id":{"name":"spr_siphon","path":"sprites/spr_siphon/spr_siphon.yy",},},
+    {"id":{"name":"spr_slime","path":"sprites/spr_slime/spr_slime.yy",},},
+    {"id":{"name":"spr_warrior_puff","path":"sprites/spr_warrior_puff/spr_warrior_puff.yy",},},
     {"id":{"name":"spr_weak","path":"sprites/spr_weak/spr_weak.yy",},},
   ],
   "resourceType":"GMProject",
