@@ -1,6 +1,10 @@
 function start_combat(_encounter) {
-	var _key = struct_get_names(_encounter)[0]
-	global.enemy_types = struct_get(_encounter, _key);
+	var _key = struct_get_names(_encounter)
+	if(array_length(_key)==0) {
+		return	
+	}
+	
+	global.enemy_types = struct_get(_encounter, _key[0]);
 	global.game_state = GAME_STATE.START_BATTLE
 	
 	with(deck_manager) {
@@ -47,17 +51,28 @@ function random_encounter(_id) {
 		return _encounters[irandom(array_length(_encounters)-1)];
 	} 
 	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.HARD) {
+		var _encounters = [
+			{}
+		];
 		global.combat_reward = 0
-		
+		return _encounters[irandom(array_length(_encounters)-1)];
 	}
 	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.ELITE) {
+		var _encounters = [
+			{}
+		];
 		global.combat_reward = 1
+		return _encounters[irandom(array_length(_encounters)-1)];
 	} 
 	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.BOSS) {
+		var _encounters = [
+			{}
+		];
 		global.combat_reward = 2
+		return _encounters[irandom(array_length(_encounters)-1)];
 	} 
 	else {
-		return undefined;
+		return {};
 	}
 }
 
