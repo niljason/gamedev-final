@@ -1,3 +1,7 @@
+if(global.game_state = GAME_STATE.MAP) {
+	exit
+}
+
 var _mouse_x_gui = device_mouse_x_to_gui(0);
 var _mouse_y_gui = device_mouse_y_to_gui(0);
 

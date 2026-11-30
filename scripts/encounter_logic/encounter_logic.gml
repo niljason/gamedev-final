@@ -1,5 +1,30 @@
 function start_combat(_encounter) {
-	room_goto(rm_main);
+	global.enemy_types = _encounter
+	global.game_state = GAME_STATE.START_BATTLE
+	
+	with(deck_manager) {
+		var _deckx = draw_pile_hud.x;
+
+		for (var i = 0; i < 5; i++) {
+			var _strike = instance_create_depth(_deckx, -200, 0, a_strike);
+			array_push(global.base_deck, _strike);
+
+			var _block = instance_create_depth(_deckx, -200, 0, a_block);
+			array_push(global.base_deck, _block);
+
+			var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
+			array_push(global.base_deck, _draw);
+
+			var pull = instance_create_depth(_deckx, -200, 0, a_pull_test);
+			array_push(global.base_deck, pull);
+			var push = instance_create_depth(_deckx, -200, 0, a_push_test);
+			array_push(global.base_deck, push);
+		}
+
+		draw = array_create(array_length(global.base_deck));
+		array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
+		array_shuffle_ext(draw);
+	}
 }
 
 function build_map() {}
@@ -19,3 +44,4 @@ function random_encounter(_id) {
 		return undefined;
 	}
 }
+

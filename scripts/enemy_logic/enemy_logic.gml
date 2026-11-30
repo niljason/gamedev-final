@@ -23,9 +23,8 @@ function update_enemy_pos(idx) {
 	}
 }
 
-function spawn_enemies(_encounter) {
+function spawn_enemies() {
 	global.enemy_instances = [];
-	global.enemy_types = _encounter;
 
 	var _x = room_width / 2 + 100;
 	var _y = room_height / 2;
@@ -34,7 +33,7 @@ function spawn_enemies(_encounter) {
 	for (var i = 0; i < array_length(global.enemy_types); i++) {
 		array_push(
 			global.enemy_instances,
-			instance_create_layer(_x + i * _offset, _y, 0, global.enemy_types[i])
+			instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
 		);
 	}
 }

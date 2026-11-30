@@ -3,7 +3,7 @@ enum ENCOUNTER_DIFFICULTY {
 	EASY,
 	HARD,
 	ELITE,
-	BOSS,
+	BOSS
 }
 
 global.enemy_types = [enemy_armored, enemy_status, enemy_strengthen];
