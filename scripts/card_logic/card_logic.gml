@@ -80,7 +80,7 @@ function attack(damage) {
 }
 
 function gain_block(_val) {
-	obj_player.block += _val;
+	obj_player.status_effects.block += _val;
 }
 
 function draw_from_deck(num_cards) {
