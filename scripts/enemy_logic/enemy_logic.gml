@@ -83,9 +83,9 @@ function enemy_turn(_move, _actions) {
 				}
 				// naive multiplication of damage
 				_damage *= _value.hits;
-				var _blocked = min(obj_player.block, _damage);
+				var _blocked = min(obj_player.status_effects.block, _damage);
 				_damage -= _blocked;
-				obj_player.block -= _blocked;
+				obj_player.status_effects.block -= _blocked;
 				obj_player.hp -= _damage;
 				break;
 			case "block":

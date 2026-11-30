@@ -32,11 +32,7 @@ for (var i = 0; i < 5; i++) {
 	array_push(global.base_deck, push);
 }
 
-// copy the base deck into the draw pile and then shuffle it
-draw = array_create(array_length(global.base_deck));
-array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
-array_shuffle_ext(draw);
-
+draw = [];
 hand = [];
 discard = [];
 exhaust = [];
@@ -51,7 +47,7 @@ combat_energy = base_energy;
 energy_count = base_energy;
 enum GAME_STATE {
 	START_BATTLE,
-	START_TURN,
+	START_PLAYER_TURN,
 	PLAYER_TURN,
 	PLAY_CARD,
 	CARD_STUFF,
@@ -89,5 +85,3 @@ function draw_cards(num_cards) {
 		hand_needs_reposition = true;
 	}
 }
-
-draw_cards(turn_start_draw);
