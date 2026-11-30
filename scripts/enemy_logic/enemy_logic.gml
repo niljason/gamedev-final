@@ -77,28 +77,23 @@ function enemy_turn(_move, _actions) {
 		switch (_action) {
 			case "attack":
 				var _damage = calculate_damage(_value);
-				// naive multiplication of damage
 				if (status_effects.siphon > 0) {
 					// need to decrement siphon here because calculation is read only
 					status_effects.siphon -= 1;
 				}
+				// naive multiplication of damage
 				_damage *= _value.hits;
 				var _blocked = min(obj_player.block, _damage);
 				_damage -= _blocked;
 				obj_player.block -= _blocked;
 				obj_player.hp -= _damage;
 				break;
-			case "strength":
-				status_effects.strength += _value;
-				break;
 			case "block":
 				status_effects.block += _value;
 				break;
-			case "weak":
-				obj_player.status_effects.weak += _value;
-				break;
-			case "siphon":
-				obj_player.status_effects.siphon += _value;
+			case "statuses":
+				// this function lives in card_logic but it can also be used here
+				apply_statuses(_value);
 				break;
 		}
 	}

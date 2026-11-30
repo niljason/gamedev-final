@@ -6,7 +6,6 @@ text = "Gain 1 Strength";
 
 card_effects = [
 	{
-		name: "statuses",
 		statuses: [
 			{
 				name: "strength",

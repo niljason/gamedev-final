@@ -1,2 +1,17 @@
 event_inherited();
-moveset = [{siphon: 1}, {weak: 1}];
+moveset = [
+	{
+		statuses: [
+			{
+				name: "weak",
+				value: 1,
+				targets: {player: true, enemy: false, all_enemies: false},
+			},
+			{
+				name: "siphon",
+				value: 1,
+				targets: {player: true, enemy: false, all_enemies: false},
+			}
+		],
+	}
+];
