@@ -8,8 +8,8 @@
   "name":"enemy_slime",
   "overriddenProperties":[],
   "parent":{
-    "name":"enemies",
-    "path":"folders/Objects/enemies.yy",
+    "name":"slime",
+    "path":"folders/Objects/enemies/slime.yy",
   },
   "parentObjectId":{
     "name":"enemy_base",

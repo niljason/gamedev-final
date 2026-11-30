@@ -36,17 +36,27 @@ function start_combat(_encounter) {
 }
 
 function random_encounter(_id) {
-	if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.TEST) {
-		return [enemy_armored, enemy_status, enemy_strengthen];
-	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
+	 if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
 		var _encounters = [
 			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
-			{two_puffs: [enemy_warrior_puff, enemy_warrior_puff]}
+			{two_puffs: [enemy_warrior_puff, enemy_wizard_puff]},
+			{demon_below: [enemy_demonic_projection]},
+			{poltergeist: [enemy_poltergeist]}
 		];
+		global.combat_reward = 0
 		return _encounters[irandom(array_length(_encounters)-1)];
-	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.HARD) {} else if (
-		_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.ELITE
-	) {} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.BOSS) {} else {
+	} 
+	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.HARD) {
+		global.combat_reward = 0
+		
+	}
+	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.ELITE) {
+		global.combat_reward = 1
+	} 
+	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.BOSS) {
+		global.combat_reward = 2
+	} 
+	else {
 		return undefined;
 	}
 }

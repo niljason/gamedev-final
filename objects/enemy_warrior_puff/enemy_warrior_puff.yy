@@ -8,8 +8,8 @@
   "name":"enemy_warrior_puff",
   "overriddenProperties":[],
   "parent":{
-    "name":"enemies",
-    "path":"folders/Objects/enemies.yy",
+    "name":"puffs",
+    "path":"folders/Objects/enemies/puffs.yy",
   },
   "parentObjectId":{
     "name":"enemy_base",

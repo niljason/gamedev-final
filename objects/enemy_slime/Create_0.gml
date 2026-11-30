@@ -17,5 +17,3 @@ moveset = [
 	},
 	{attack: {damage: 6, hits: 1}}
 ]
-
-print("here")
