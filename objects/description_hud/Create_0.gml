@@ -1,9 +1,11 @@
 title_text = "Ritual";
 description_text = "Gain 1 more Energy per turn for every 10 Ritual you have. If Ritual is over 10, lose 25% of any excess at the end of your turn";
+text_length = string_length(description_text);
 icon = noone;
-character_size = 18
-separation = character_size + 10 // distance between each line
-width = 30 * character_size; // 30 characters
+icon_size = 32;
+character_size = 12; // in pixels
+separation = character_size + 20; // distance between each line
+width = 50 * character_size;
 offset = 9; // distance between title + desc and also for the outside of the box
-height = offset + separation * string_length(description_text) / 30 + separation;
-visible = true
+lines = ceil(text_length / 50) + 1;
+height = offset + character_size * lines + separation * (lines - 1);
