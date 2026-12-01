@@ -1,6 +1,9 @@
-title_text = "Test title";
-description_text = "Test description which is really really long for no reason except in order to test to see if text wrapping actually works";
+title_text = "Ritual";
+description_text = "Gain 1 more Energy per turn for every 10 Ritual you have. If Ritual is over 10, lose 25% of any excess at the end of your turn";
 icon = noone;
-width = 450;
-height = 200;
-box_offset = 10
+character_size = 18
+separation = character_size + 10 // distance between each line
+width = 30 * character_size; // 30 characters
+offset = 9; // distance between title + desc and also for the outside of the box
+height = offset + separation * string_length(description_text) / 30 + separation;
+visible = true
