@@ -1,11 +1,13 @@
-title_text = "Ritual";
-description_text = "Gain 1 more Energy per turn for every 10 Ritual you have. If Ritual is over 10, lose 25% of any excess at the end of your turn";
+title_text = "Test";
+description_text = "If you can see this, then there is a bug. If you can see this, then there is a bug. If you can see this, then there is a bug. ";
 text_length = string_length(description_text);
 icon = noone;
 icon_size = 32;
-character_size = 6; // in pixels
-separation = character_size + 20; // distance between each line
-width = 50 * character_size;
-offset = 9; // distance between title + desc and also for the outside of the box
-lines = ceil(text_length / 50) + 1;
-height = 2 * offset + character_size * lines + separation * (lines - 1);
+separation = 16; // distance between each line
+width = 320;
+draw_set_font(global.small_font);
+title_height = string_height_ext(title_text, separation, width)
+description_height = string_height_ext(description_text, separation, width)
+draw_set_font(global.game_font);
+padding = 12; // padding for the box
+height = title_height + separation + description_height;

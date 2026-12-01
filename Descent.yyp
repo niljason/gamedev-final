@@ -56,6 +56,7 @@
     {"id":{"name":"base_hud","path":"objects/base_hud/base_hud.yy",},},
     {"id":{"name":"deck_manager","path":"objects/deck_manager/deck_manager.yy",},},
     {"id":{"name":"description_box_hud","path":"objects/description_box_hud/description_box_hud.yy",},},
+    {"id":{"name":"description_box_manager","path":"objects/description_box_manager/description_box_manager.yy",},},
     {"id":{"name":"discard_pile_hud","path":"objects/discard_pile_hud/discard_pile_hud.yy",},},
     {"id":{"name":"draw_pile_hud","path":"objects/draw_pile_hud/draw_pile_hud.yy",},},
     {"id":{"name":"end_turn_hud","path":"objects/end_turn_hud/end_turn_hud.yy",},},
