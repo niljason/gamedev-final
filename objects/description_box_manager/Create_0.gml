@@ -1,5 +1,3 @@
-hovering = false
-
 // description for enemies/yourself
 // card_description for hovering over card
 descriptions = {
