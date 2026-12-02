@@ -8,8 +8,8 @@
   "name":"map_elite_node",
   "overriddenProperties":[],
   "parent":{
-    "name":"map",
-    "path":"folders/Objects/map.yy",
+    "name":"combat",
+    "path":"folders/Objects/map/combat.yy",
   },
   "parentObjectId":{
     "name":"map_node",

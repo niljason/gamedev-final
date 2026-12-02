@@ -99,6 +99,8 @@ function build_map() {
 	// rules im deciding on; subject to change
 	// 3-5 nodes a level
 	// <=2 merge and <=1 split a level
+	
+	// update all node difficult later
 
 	// Level 1 - 4 nodes
 	var _l1 = []
