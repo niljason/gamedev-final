@@ -121,4 +121,10 @@ if (_hovered_entity != noone) {
 			}
 		}
 	}
+} else {
+	// nothing is getting hovered, so make everything invisible again
+	_status_names = struct_get_names(description_instances)
+	for (var i = 0; i < array_length(_status_names); i++) {
+		struct_get(description_instances, _status_names[i]).visible = false
+	}
 }
