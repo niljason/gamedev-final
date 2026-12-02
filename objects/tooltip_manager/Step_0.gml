@@ -11,6 +11,10 @@ for (var i = 0; i < array_length(_status_names); i++) {
 	struct_get(description_instances, _status_names[i]).visible = false
 }
 
+var _box_width = 340
+var _x_offset = 8
+var _y_offset = 16
+
 if (_hovered_entity != noone) {
 	// scan the enemy intent? probably make the key intent_attack or something
 	
@@ -23,9 +27,8 @@ if (_hovered_entity != noone) {
 		_x_direction = -1
 	}
 
-	var _box_width = 340
 	var _box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
-	var _box_x = _hovered_entity.x + _x_direction * (_hovered_entity.sprite_width / 2 + 10)
+	var _box_x = _hovered_entity.x + _x_direction * (_hovered_entity.sprite_width / 2 + _x_offset)
 	// if the boxes are going left, then move the boxes left to account for text going right
 	if (_x_direction != 1) {
 		_box_x -= _box_width
@@ -49,16 +52,16 @@ if (_hovered_entity != noone) {
 
 			
 			_instance.visible = true
-			_box_y += _instance.height + 15
+			_box_y += _instance.height + _y_offset
 			
 			// this might overflow to the cards in the hand, so we have to look at the y value of the hand
 			// and adjust the x to show the box in another column if there's too many statuses
 			if (_box_y >= deck_manager.hand_y - base_card.sprite_height) {
-				_box_x += _x_direction * (_box_width + 10)
+				_box_x += _x_direction * (_box_width + _x_offset)
 				_box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
 				_instance.y = _box_y
 				_instance.x = _box_x
-				_box_y += _instance.height + 15
+				_box_y += _instance.height + _y_offset
 			}
 		}
 	}
@@ -70,7 +73,6 @@ if (_hovered_entity != noone) {
 	if (_hovered_card.x > room_width / 2) {
 		_x_direction = -1
 	}
-	var _box_width = 340
 	var _box_y = _hovered_card.y - _hovered_card.sprite_height / 2
 	// -32 for the part of the sprite that doesn't have anything
 	var _box_x = _hovered_card.x + _x_direction * (_hovered_card.sprite_width / 2 - 32)
@@ -100,16 +102,16 @@ if (_hovered_entity != noone) {
 			// now increment the y by the height of this instance plus some offset for the next box
 
 			_instance.visible = true
-			_box_y += _instance.height + 15
+			_box_y += _instance.height + _y_offset
 			
 			// might overflow to more than room height and be invisible
 			// so adjust the x and go to a new column
 			if (_box_y >= room_height) {
-				_box_x += _x_direction * (_box_width + 10)
+				_box_x += _x_direction * (_box_width + _x_offset)
 				_box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
 				_instance.y = _box_y
 				_instance.x = _box_x
-				_box_y += _instance.height + 15
+				_box_y += _instance.height + _y_offset
 			}
 		}
 	}
