@@ -4,22 +4,22 @@ global.base_deck = [];
 var _deckx = draw_pile_hud.x;
 
 for (var i = 0; i < 5; i++) {
-	var _strike = instance_create_depth(_deckx, -200, 0, a_strike);
-	array_push(global.base_deck, _strike);
+	//var _strike = instance_create_depth(_deckx, -200, 0, a_strike);
+	//array_push(global.base_deck, _strike);
 
-	var _block = instance_create_depth(_deckx, -200, 0, a_block);
-	array_push(global.base_deck, _block);
+	//var _block = instance_create_depth(_deckx, -200, 0, a_block);
+	//array_push(global.base_deck, _block);
 
-	var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
-	array_push(global.base_deck, _draw);
-	/* testing card effects
+	//var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
+	//array_push(global.base_deck, _draw);
 	var _weak = instance_create_depth(_deckx, -200, 0, a_weak_test)
 	array_push(global.base_deck, _weak);
 	var _siphon = instance_create_depth(_deckx, -200, 0, a_siphon_test)
 	array_push(global.base_deck, _siphon);
 	var _multi_status = instance_create_depth(_deckx, -200, 0, a_multi_status_test)
 	array_push(global.base_deck, _multi_status);
-	
+	/* testing card effects
+
 	var ritual = instance_create_depth(_deckx, -200, 0, a_ritual_test)
 	array_push(global.base_deck, ritual);
 	var strength = instance_create_depth(_deckx, -200, 0, a_strength_test)

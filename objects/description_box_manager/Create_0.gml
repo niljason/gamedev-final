@@ -50,3 +50,19 @@ descriptions = {
 		card_description: "Moves an enemy to the left.",
 	},
 }
+
+description_instances = {}
+
+names = struct_get_names(descriptions);
+
+// create instances for each description
+for (var i = 0; i < array_length(names); i++) {
+	status_name = names[i]
+	var _box = instance_create_depth(x, y, 0, description_box_hud)
+	var _title = struct_get(descriptions, status_name).title
+	var _desc = struct_get(descriptions, status_name).description
+	var _icon = struct_get(descriptions, status_name).icon
+	var _x_val = -1
+	_box.reset_text(_title, _desc, _icon, _x_val)
+	struct_set(description_instances, status_name, _box)
+}
