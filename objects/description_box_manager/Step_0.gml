@@ -1,22 +1,33 @@
 // determine what are we hovering over
 // a card? or an enemy?
 
-var _hovered_enemy = collision_point(mouse_x, mouse_y, enemy_base, false, false)
+var _hovered_entity = collision_point(mouse_x, mouse_y, [enemy_base, obj_player], false, false)
 var _hovered_card = collision_point(mouse_x, mouse_y, base_card, false, false)
 
 // determine what description boxes we need to show based 
 // on card keywords or status numbers
 var _status_names = [];
 
-if (_hovered_enemy != noone) {
+if (_hovered_entity != noone) {
 	// scan the enemy intent? probably make the key intent_attack or something
 	
 	// look at the enemy's statuses and display the correct values for each
-	_status_names = struct_get_names(_hovered_enemy.status_effects)
-	var _box_y = _hovered_enemy.y - _hovered_enemy.sprite_height / 2
-	var _box_x = _hovered_enemy.x - _hovered_enemy.sprite_width / 2 - 320
+	_status_names = struct_get_names(_hovered_entity.status_effects)
+	
+	// for the player, display the statuses on the right instead
+	var _x_direction = -1;
+	if (_hovered_entity.object_index == obj_player) {
+		_x_direction = 1;
+	}
+	var _box_width = 340
+	var _box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
+	var _box_x = _hovered_entity.x + _x_direction * (_hovered_entity.sprite_width / 2 + 10)
+	// if the boxes are going left, then move the boxes left to account for text going right
+	if (_x_direction != 1) {
+		_box_x -= _box_width
+	}
 	for (var i = 0; i < array_length(_status_names); i++) {
-		var _val = struct_get(_hovered_enemy.status_effects, _status_names[i]);
+		var _val = struct_get(_hovered_entity.status_effects, _status_names[i]);
 		if (_val == 0) { // don't show statuses they don't have
 			continue
 		}
@@ -32,15 +43,19 @@ if (_hovered_enemy != noone) {
 			_instance.reset_text(_description.title, _description.description, _description.icon, _val)
 			// now increment the y by the height of this instance plus some offset for the next box
 
+			
 			_instance.visible = true
 			_box_y += _instance.height + 15
-
-			////////////////////////////////////////////////
-			///////////  IMPORTANT  //////////////////
-			////////////////////////////////////////////////
+			
 			// this might overflow to the cards in the hand, so we have to look at the y value of the hand
 			// and adjust the x to show the box in another column if there's too many statuses
-			// but that's a problem for later
+			if (_box_y >= deck_manager.hand_y) {
+				_box_x += _x_direction * _box_width
+				_box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
+				_instance.y = _box_y
+				_instance.x = _box_x
+				_box_y += _instance.height + 15
+			}
 		}
 	}
 } else if (_hovered_card != noone) {
