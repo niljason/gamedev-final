@@ -1,0 +1,1 @@
+node = global.current_encounter

@@ -104,10 +104,10 @@ function build_map() {
 
 	// Level 1 - 4 nodes
 	var _l1 = []
-	array_push(_l1, create_root_node(_x - 450, map_easy_node))
-	array_push(_l1, create_root_node(_x - 200, map_easy_node))
-	array_push(_l1, create_root_node(_x + 150, map_easy_node))
-	array_push(_l1, create_root_node(_x + 400, map_easy_node))
+	array_push(_l1, create_root_node(_x - 450, map_root_node))
+	array_push(_l1, create_root_node(_x - 200, map_root_node))
+	array_push(_l1, create_root_node(_x + 150, map_root_node))
+	array_push(_l1, create_root_node(_x + 400, map_root_node))
 
 	// Level 2 - 5 nodes
 	var _l2 = []
@@ -202,7 +202,7 @@ function create_merged_node(_x, _node, _other) {
 	var _offset = 192
 	var _random_y = irandom_range(-32, 32)
 	var _random_x = irandom_range(-32, 32)
-	var _inst = instance_create_depth(_x + _random_x, y - _offset + _random_y, 0, _node)
+	var _inst = instance_create_depth(_x + _random_x, y - _offset + _random_y, 1, _node)
 	array_push(next_node, _inst)
 	array_push(_other.next_node, _inst)
 
@@ -220,7 +220,7 @@ function create_single_node(_x, _node,) {
 	var _offset = 192
 	var _random_y = irandom_range(-32, 32)
 	var _random_x = irandom_range(-32, 32)
-	var _inst = instance_create_depth(_x + _random_x, y - _offset + _random_y, 0, _node)
+	var _inst = instance_create_depth(_x + _random_x, y - _offset + _random_y, 1, _node)
 	array_push(next_node, _inst)
 	
 	var _original_node = id
@@ -233,5 +233,5 @@ function create_single_node(_x, _node,) {
 
 function create_root_node(_x, _obj) {
 	var _random_x = irandom_range(-50, 50)
-	return instance_create_depth(_x + _random_x, 900, 0, _obj)
+	return instance_create_depth(_x + _random_x, 900, 1, _obj)
 }

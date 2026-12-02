@@ -30,7 +30,10 @@
     {"name":"map_easy_node","order":1,"path":"objects/map_easy_node/map_easy_node.yy",},
     {"name":"map_elite_node","order":2,"path":"objects/map_elite_node/map_elite_node.yy",},
     {"name":"map_hard_node","order":3,"path":"objects/map_hard_node/map_hard_node.yy",},
+    {"name":"map_hud","order":1,"path":"objects/map_hud/map_hud.yy",},
+    {"name":"map_root_node","order":4,"path":"objects/map_root_node/map_root_node.yy",},
     {"name":"encounter_logic","order":1,"path":"scripts/encounter_logic/encounter_logic.yy",},
     {"name":"spr_map_easy","order":1,"path":"sprites/spr_map_easy/spr_map_easy.yy",},
+    {"name":"spr_map_token","order":2,"path":"sprites/spr_map_token/spr_map_token.yy",},
   ],
 }

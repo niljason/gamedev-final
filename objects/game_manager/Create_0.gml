@@ -2,6 +2,7 @@ global.card_width = 256;
 global.card_height = 256;
 global.card_offset = -64;
 global.input_locked = false;
+global.current_encounter = undefined
 
 randomize()
 build_map()
