@@ -14,14 +14,15 @@ for (var i = 0; i < array_length(_status_names); i++) {
 if (_hovered_entity != noone) {
 	// scan the enemy intent? probably make the key intent_attack or something
 	
-	// look at the enemy's statuses and display the correct values for each
+	// look at the entity's statuses and display the correct values for each
 	_status_names = struct_get_names(_hovered_entity.status_effects)
 	
-	// for the player, display the statuses on the right instead
-	var _x_direction = -1;
-	if (_hovered_entity.object_index == obj_player) {
-		_x_direction = 1;
+	// display statuses based on x position
+	var _x_direction = 1;
+	if (_hovered_entity.x > room_width / 2) {
+		_x_direction = -1
 	}
+
 	var _box_width = 340
 	var _box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
 	var _box_x = _hovered_entity.x + _x_direction * (_hovered_entity.sprite_width / 2 + 10)
@@ -52,8 +53,8 @@ if (_hovered_entity != noone) {
 			
 			// this might overflow to the cards in the hand, so we have to look at the y value of the hand
 			// and adjust the x to show the box in another column if there's too many statuses
-			if (_box_y >= deck_manager.hand_y) {
-				_box_x += _x_direction * _box_width
+			if (_box_y >= deck_manager.hand_y - base_card.sprite_height) {
+				_box_x += _x_direction * (_box_width + 10)
 				_box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
 				_instance.y = _box_y
 				_instance.x = _box_x
@@ -62,7 +63,7 @@ if (_hovered_entity != noone) {
 		}
 	}
 } else if (_hovered_card != noone and _hovered_card.in_hand) {
-	// just look at the card effects
+	// look at the card effects
 	var _effects = _hovered_card.card_effects
 	
 	var _x_direction = 1
@@ -98,14 +99,13 @@ if (_hovered_entity != noone) {
 			_instance.reset_text(_description.title, _description.card_description, _description.icon, 0)
 			// now increment the y by the height of this instance plus some offset for the next box
 
-			
 			_instance.visible = true
 			_box_y += _instance.height + 15
 			
-			// this might overflow to the cards in the hand, so we have to look at the y value of the hand
-			// and adjust the x to show the box in another column if there's too many statuses
+			// might overflow to more than room height and be invisible
+			// so adjust the x and go to a new column
 			if (_box_y >= room_height) {
-				_box_x += _x_direction * _box_width
+				_box_x += _x_direction * (_box_width + 10)
 				_box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
 				_instance.y = _box_y
 				_instance.x = _box_x
