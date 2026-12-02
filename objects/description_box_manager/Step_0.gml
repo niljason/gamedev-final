@@ -4,16 +4,14 @@
 var _hovered_entity = collision_point(mouse_x, mouse_y, [enemy_base, obj_player], false, false)
 var _hovered_card = collision_point(mouse_x, mouse_y, base_card, false, false)
 
-// determine what description boxes we need to show based 
-// on card keywords or status numbers
-var _status_names = [];
+// reset the visibility so frame perfect hovering on multiple instances in a row doesn't cause weirdness
+// or if nothing is getting hovered, so make everything invisible again
+var _status_names = struct_get_names(description_instances)
+for (var i = 0; i < array_length(_status_names); i++) {
+	struct_get(description_instances, _status_names[i]).visible = false
+}
 
 if (_hovered_entity != noone) {
-	// reset the visibility so frame perfect hovering on multiple instances in a row doesn't cause weirdness
-	_status_names = struct_get_names(description_instances)
-	for (var i = 0; i < array_length(_status_names); i++) {
-		struct_get(description_instances, _status_names[i]).visible = false
-	}
 	// scan the enemy intent? probably make the key intent_attack or something
 	
 	// look at the enemy's statuses and display the correct values for each
@@ -63,14 +61,8 @@ if (_hovered_entity != noone) {
 			}
 		}
 	}
-} else if (_hovered_card != noone) {
-	// reset the visibility so frame perfect hovering on multiple instances in a row doesn't cause weirdness
-	_status_names = struct_get_names(description_instances)
-	for (var i = 0; i < array_length(_status_names); i++) {
-		struct_get(description_instances, _status_names[i]).visible = false
-	}
-	// gotta do something different for this one and get the keywords?
-	// or just look at the card effects
+} else if (_hovered_card != noone and _hovered_card.in_hand) {
+	// just look at the card effects
 	var _effects = _hovered_card.card_effects
 	
 	var _x_direction = 1
@@ -120,11 +112,5 @@ if (_hovered_entity != noone) {
 				_box_y += _instance.height + 15
 			}
 		}
-	}
-} else {
-	// nothing is getting hovered, so make everything invisible again
-	_status_names = struct_get_names(description_instances)
-	for (var i = 0; i < array_length(_status_names); i++) {
-		struct_get(description_instances, _status_names[i]).visible = false
 	}
 }
