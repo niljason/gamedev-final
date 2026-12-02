@@ -58,7 +58,7 @@ names = struct_get_names(descriptions);
 // create instances for each description
 for (var i = 0; i < array_length(names); i++) {
 	status_name = names[i]
-	var _box = instance_create_depth(x, y, 0, description_box_hud)
+	var _box = instance_create_depth(x, y, 0, tooltip_hud)
 	var _title = struct_get(descriptions, status_name).title
 	var _desc = struct_get(descriptions, status_name).description
 	var _icon = struct_get(descriptions, status_name).icon
