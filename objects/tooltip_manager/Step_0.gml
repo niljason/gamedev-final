@@ -146,8 +146,8 @@ if (_hovered_entity != noone) {
 		_x_direction = -1
 	}
 	var _box_y = _hovered_card.y - _hovered_card.sprite_height / 2
-	// -32 for the part of the sprite that doesn't have anything
-	var _box_x = _hovered_card.x + _x_direction * (_hovered_card.sprite_width / 2 - 32)
+	// -48 for the part of the sprite that doesn't have anything
+	var _box_x = _hovered_card.x + _x_direction * (_hovered_card.sprite_width / 2 - 48)
 	// if the boxes are going left, then move the boxes left to account for text going right
 	if (_x_direction != 1) {
 		_box_x -= _box_width
