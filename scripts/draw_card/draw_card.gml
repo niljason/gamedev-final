@@ -28,17 +28,30 @@ function draw_card_at(_card, _x, _y) {
 	);
 
 	draw_set_halign(fa_center);
-	draw_set_valign(fa_middle);
+	// don't set valign because this messes up the spacing of the text when there is wrapping
+	// draw_set_valign(fa_middle)
 	draw_set_colour(c_white);
 	draw_set_alpha(1);
-	draw_text(
+	draw_text_transformed(
 		_x - (global.card_width / 2 - 55) * _card.image_xscale,
-		_y - (global.card_height / 2 - 15) * _card.image_yscale,
-		string(_card.energy)
+		_y - (global.card_height / 2) * _card.image_yscale,
+		string(_card.energy), _card.image_xscale, _card.image_yscale, 0
 	);
-	draw_text_ext(_x, _y - (global.card_height / 2 - 15) * _card.image_yscale, _card.name, -1, -1);
-	draw_text_ext(_x, _y - (global.card_height / 2 - 147) * _card.image_xscale, _card.text, -1, global.card_width);
-
+	draw_text_transformed(_x, _y - (global.card_height / 2) * _card.image_yscale, _card.name, _card.image_xscale, _card.image_yscale, 0);
+	var _width = (global.card_width - 90)
+	if (_card.hovered) {
+		_width = _width * 1.5 - 85
+	}
+	draw_text_ext_transformed(
+		_x,
+		_y - (global.card_height / 2 - 130) * _card.image_yscale,
+		_card.text,
+		25,
+		_width,
+		_card.image_xscale,
+		_card.image_yscale,
+		0
+	);
 	draw_set_halign(_previous_halign);
 	draw_set_valign(_previous_valign);
 	draw_set_colour(_previous_colour);
