@@ -43,7 +43,8 @@ function play_card(_effects) {
 function get_damage(_base_damage) {
 	var weakness_mult = 0.75;
 	var vulnerable_mult = 1.5
-	var dmg_falloff = 0.25;
+	var dmg_falloff = 0.2;
+
 	var _target = global.target_enemy;
 	var _status = obj_player.status_effects;
 	var _idx = array_get_index(global.enemy_instances, _target);
