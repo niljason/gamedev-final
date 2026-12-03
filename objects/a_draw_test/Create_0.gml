@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
-energy = 0;
-draw_val = 2;
-name = "Draw";
-text = "Draw 2 cards";
-card_effects = [{draw: draw_val}];
+energy = 1;
+atk_val = 6;
+name = "draw";
+text = "draw 2";
+card_effects = [{draw: 2}];

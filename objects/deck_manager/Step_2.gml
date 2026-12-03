@@ -3,6 +3,7 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 	draw = array_create(array_length(global.base_deck));
 	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
 	array_shuffle_ext(draw);
+	
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
 	// move all cards to the deck so it looks like drawing
@@ -25,12 +26,17 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 		array_push(discard, discarded_card);
 	}
 
-	// decrement ritual
-	var _ritual = obj_player.status_effects.ritual - 10;
-	if (_ritual > 0) {
-		obj_player.status_effects.ritual = 10 + floor(_ritual * 0.75);
+	// decrement
+	with(obj_player) {
+		var _ritual = status_effects.ritual - 10;
+		if (_ritual > 0) {
+			status_effects.ritual = 10 + floor(_ritual * 0.75);
+		}
+		
+		status_effects.weak = max(0, status_effects.weak - 1)
+		status_effects.vulnerable = max(0, status_effects.vulnerable - 1)
 	}
-
+	
 	global.game_state = GAME_STATE.ENEMY_TURN;
 }
 

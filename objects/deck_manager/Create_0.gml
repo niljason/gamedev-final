@@ -1,6 +1,7 @@
 // base deck --> every card in the deck
 // change to cur deck instead for battles
 global.base_deck = [];
+
 var _deckx = draw_pile_hud.x;
 
 for (var i = 0; i < 5; i++) {
@@ -30,6 +31,7 @@ for (var i = 0; i < 5; i++) {
 	array_push(global.base_deck, pull);
 	var push = instance_create_depth(_deckx, -200, 0, a_push_test);
 	array_push(global.base_deck, push);
+
 }
 
 draw = [];
@@ -46,6 +48,7 @@ base_energy = 3;
 combat_energy = base_energy;
 energy_count = base_energy;
 enum GAME_STATE {
+	MAP,
 	START_BATTLE,
 	START_PLAYER_TURN,
 	PLAYER_TURN,
@@ -57,9 +60,16 @@ enum GAME_STATE {
 	NOTHING,
 }
 
-global.game_state = GAME_STATE.START_BATTLE;
+global.game_state = GAME_STATE.MAP;
 global.enemy_turn = 0;
 global.enemy_actions_remaining = 0;
+
+enum CARD_RARITY {
+	STARTER,
+	COMMON,
+	UNCOMMON,
+	RARE
+}
 
 function draw_cards(num_cards) {
 	for (var i = 0; i < num_cards; i++) {

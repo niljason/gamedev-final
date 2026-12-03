@@ -22,7 +22,7 @@ if (needs_damage_recalculation) {
 		var _key = _keys[i];
 		var _value = struct_get(_next_move, _key);
 		if (_key == "attack") {
-			shown_damage = calculate_damage(_value); // shown_damage
+			shown_damage = calculate_enemy_damage(_value); // shown_damage
 			break;
 		}
 	}

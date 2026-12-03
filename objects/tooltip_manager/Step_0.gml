@@ -69,6 +69,18 @@ if (_hovered_entity != noone) {
 					_move_name = "buff"
 				}
 			}
+			
+			if (!struct_exists(intent_description_instances, _move_name)) {
+				print("!!!!!!!!!!!!!!!!!")
+				print("!!!!!!!!!!!!!!!!!")
+				print("!!!!!!!!!!!!!!!!!")
+				print("Something is wrong with the move names. Did you forget to remove the 'name' field? or is the moveset name different than what was expected?")
+				print("!!!!!!!!!!!!!!!!!")
+				print("!!!!!!!!!!!!!!!!!")
+				print("!!!!!!!!!!!!!!!!!")
+				print("!!!!!!!!!!!!!!!!!")
+			}
+			
 			var _instance = struct_get(intent_description_instances, _move_name)
 
 			_instance.x = _box_x
