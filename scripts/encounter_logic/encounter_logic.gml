@@ -23,22 +23,27 @@ function start_combat(_encounter) {
 }
 
 function end_combat() {
+	global.game_state = GAME_STATE.MAP
+	global.target_enemy = undefined
+		
+	with(deck_manager) {
+		for(var i = 0; i<array_length(hand); i++) {
+			var _card = hand[i]
+			_card.in_hand = false
+			_card.x = draw_pile_hud.x
+		}
+		draw = [];
+		hand = [];
+		discard = [];
+		exhaust = [];
+	}
+	
+	with (map_node) {
+		y = ystart
+	}
+		
 	if(global.combat_reward == ENCOUNTER_REWARD.STANDARD) {
 		// reward
-		global.game_state = GAME_STATE.MAP
-		global.target_enemy = undefined
-		
-		with(deck_manager) {
-			for(var i = 0; i<array_length(hand); i++) {
-				var _card = hand[i]
-				_card.in_hand = false
-				_card.x = draw_pile_hud.x
-			}
-			draw = [];
-			hand = [];
-			discard = [];
-			exhaust = [];
-		}
 	}
 }
 
@@ -233,7 +238,7 @@ function create_merged_node(_x, _node, _other) {
 	var _offset = 192
 	var _random_y = irandom_range(-32, 32)
 	var _random_x = irandom_range(-32, 32)
-	var _inst = instance_create_depth(_x + _random_x, y - _offset + _random_y, 1, _node)
+	var _inst = instance_create_depth(_x + _random_x, y + _offset + _random_y, 1, _node)
 	array_push(next_node, _inst)
 	array_push(_other.next_node, _inst)
 
@@ -251,7 +256,7 @@ function create_single_node(_x, _node,) {
 	var _offset = 192
 	var _random_y = irandom_range(-32, 32)
 	var _random_x = irandom_range(-32, 32)
-	var _inst = instance_create_depth(_x + _random_x, y - _offset + _random_y, 1, _node)
+	var _inst = instance_create_depth(_x + _random_x, y + _offset + _random_y, 1, _node)
 	array_push(next_node, _inst)
 	
 	var _original_node = id
@@ -264,5 +269,33 @@ function create_single_node(_x, _node,) {
 
 function create_root_node(_x, _obj) {
 	var _random_x = irandom_range(-50, 50)
-	return instance_create_depth(_x + _random_x, 900, 1, _obj)
+	return instance_create_depth(_x + _random_x, 100, 1, _obj)
+}
+
+function scroll_map() {
+	if (mouse_wheel_down()) {
+		scroll_vel += scroll_accel
+	}
+
+	if (mouse_wheel_up()) {
+		scroll_vel -= scroll_accel
+	}
+
+	if (scroll_vel != 0) {
+		var _root_y = map_root_node.y
+		var _move = clamp(_root_y + scroll_vel, scroll_min_y, scroll_max_y) - _root_y
+
+		with (map_node) {
+			y += _move
+		}
+
+		if (_move == 0) {
+			scroll_vel = 0
+		}
+
+		scroll_vel *= scroll_fric
+		if (abs(scroll_vel) < 0.1) {
+			scroll_vel = 0
+		}
+	}
 }

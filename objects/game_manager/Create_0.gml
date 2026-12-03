@@ -16,3 +16,10 @@ font_enable_effects(
 );
 
 draw_set_font(game_font);
+
+scroll_vel = 0
+scroll_accel = 4
+scroll_max = 24
+scroll_fric = 0.5
+scroll_min_y = 100  
+scroll_max_y = 2000
