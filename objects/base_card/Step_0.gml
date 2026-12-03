@@ -2,9 +2,21 @@ if (!in_hand) {
 	return;
 }
 
-var _hovered = hover();
+var _prev_hover_state = hovered
+hovered = hover();
+if (_prev_hover_state != hovered) {
+	deck_manager.hand_needs_reposition = true
+}
 
-if (_hovered && !global.input_locked) {
+if (hovered) {
+	image_xscale = lerp(image_xscale, 1.5, 0.9)
+	image_yscale = lerp(image_yscale, 1.5, 0.9)
+} else {
+	image_xscale = lerp(image_xscale, 1, 0.15)
+	image_yscale = lerp(image_yscale, 1, 0.15)
+}
+
+if (hovered && !global.input_locked) {
 	if (mouse_check_button_pressed(mb_left)) {
 		// play card
 		var can_play_card =

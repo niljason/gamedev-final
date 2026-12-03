@@ -68,8 +68,9 @@ function get_damage(_base_damage) {
 
 
 function attack(_base_damage) {
+	var _target = global.target_enemy;
 	var _damage = get_damage(_base_damage)
-	obj_player.status_effects.siphon = max(0, _status.siphon - 1);
+	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 
 	if (_target != undefined) {
 		var _enemy_block = _target.status_effects.block;

@@ -87,7 +87,7 @@ function draw_cards(num_cards) {
 		var next_card = array_pop(draw);
 		next_card.y = hand_y;
 		next_card.card_original_y = hand_y;
-		next_card.target_y = hand_y - global.card_height / 2;
+		next_card.target_y = hand_y - global.card_height * 3 / 4;
 		next_card.in_hand = true;
 		array_push(hand, next_card);
 		hand_needs_reposition = true;

@@ -10,6 +10,7 @@ target_y = y - 64;
 in_hand = false;
 state_moving = false;
 endx = x;
+hovered = false
 
 // card_effects will be object with key from CARD_EFFECTS:Int
 // affects with no need for number will just be 0

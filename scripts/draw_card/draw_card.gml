@@ -36,8 +36,8 @@ function draw_card_at(_card, _x, _y) {
 		_y - global.card_height / 2 + 15,
 		string(_card.energy)
 	);
-	draw_text(_x, _y - global.card_height / 2 + 15, _card.name);
-	draw_text(_x, _y - global.card_height / 2 + 147, _card.text);
+	draw_text_ext(_x, _y - global.card_height / 2 + 15, _card.name, -1, -1);
+	draw_text_ext(_x, _y - global.card_height / 2 + 147, _card.text, -1, global.card_width);
 
 	draw_set_halign(_previous_halign);
 	draw_set_valign(_previous_valign);
