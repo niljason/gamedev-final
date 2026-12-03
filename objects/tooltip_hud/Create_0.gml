@@ -7,8 +7,9 @@ separation = 16; // distance between each line
 width = 320;
 padding = 12; // padding for the box
 
-draw_set_font(global.small_font);
+draw_set_font(global.game_font);
 title_height = string_height_ext(title_text, separation, width)
+draw_set_font(global.small_font);
 description_height = string_height_ext(description_text, separation, width)
 draw_set_font(global.game_font);
 height = title_height + separation + description_height;
@@ -23,5 +24,5 @@ function reset_text(_title, _desc, _icon, _x_val) {
 	title_height = string_height_ext(title_text, separation, width)
 	description_height = string_height_ext(description_text, separation, width)
 	draw_set_font(global.game_font);
-	height = title_height + separation + description_height;
+	height = title_height + 2 * separation + description_height;
 }
