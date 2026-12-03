@@ -1,5 +1,3 @@
-print("game manager create")
-
 global.card_width = 256;
 global.card_height = 256;
 global.card_offset = -64;
@@ -9,11 +7,8 @@ global.current_encounter = undefined
 randomize()
 build_map()
 
-
-print("adding fonts")
 global.game_font = font_add("Roboto-Medium.ttf", 18, false, false, 32, 128);
 global.small_font = font_add("Roboto-Medium.ttf", 12, false, false, 32, 128);
-print("fonts added")
 
 font_enable_sdf(global.game_font, true);
 font_enable_sdf(global.small_font, true);
@@ -27,10 +22,26 @@ font_enable_effects(
 font_enable_effects(
 	global.small_font,
 	true,
-	{outlineEnable: true, outlineDistance: 1, outlineColour: c_dkgray}
+	{outlineEnable: true, outlineDistance: 1.5, outlineColour: c_black}
 );
 
 draw_set_font(global.game_font);
+
+// add attack, skill, and power tags
+asset_add_tags(a_strike, "attack", asset_object)
+asset_add_tags(a_pull_test, "attack", asset_object)
+asset_add_tags(a_push_test, "attack", asset_object)
+asset_add_tags(a_oneshot_test, "attack", asset_object)
+
+asset_add_tags(a_block, "skill", asset_object)
+asset_add_tags(a_draw_test, "skill", asset_object)
+asset_add_tags(a_multi_status_test, "skill", asset_object)
+asset_add_tags(a_ritual_test, "skill", asset_object)
+asset_add_tags(a_siphon_test, "skill", asset_object)
+asset_add_tags(a_strength_test, "skill", asset_object)
+asset_add_tags(a_weak_test, "skill", asset_object)
+
+// no powers yet lol
 
 scroll_vel = 0
 scroll_accel = 16

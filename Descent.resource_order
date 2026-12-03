@@ -21,8 +21,11 @@
   "ResourceOrderSettings":[
     {"name":"a_block","order":1,"path":"objects/a_block/a_block.yy",},
     {"name":"a_draw_test","order":2,"path":"objects/a_draw_test/a_draw_test.yy",},
-    {"name":"a_multi_status_test","order":1,"path":"objects/a_multi_status_test/a_multi_status_test.yy",},
     {"name":"a_oneshot_test","order":3,"path":"objects/a_oneshot_test/a_oneshot_test.yy",},
+    {"name":"a_ritual_test","order":1,"path":"objects/a_ritual_test/a_ritual_test.yy",},
+    {"name":"a_siphon_test","order":3,"path":"objects/a_siphon_test/a_siphon_test.yy",},
+    {"name":"a_strength_test","order":2,"path":"objects/a_strength_test/a_strength_test.yy",},
+    {"name":"a_weak_test","order":4,"path":"objects/a_weak_test/a_weak_test.yy",},
     {"name":"base_card","order":5,"path":"objects/base_card/base_card.yy",},
     {"name":"base_junk_card","order":6,"path":"objects/base_junk_card/base_junk_card.yy",},
     {"name":"base_player_card","order":7,"path":"objects/base_player_card/base_player_card.yy",},

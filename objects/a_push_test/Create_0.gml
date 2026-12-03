@@ -2,7 +2,8 @@
 event_inherited();
 energy = 0;
 name = "Push";
-text = "Deal 10 damage. Push 2";
+text = "Deal X damage. Push 2";
+base_text = text
 atk_val = 10;
 push_val = 2;
 

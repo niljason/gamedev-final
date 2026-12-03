@@ -13,7 +13,6 @@ for (var i = 0; i < 5; i++) {
 	var _block = instance_create_depth(_deckx, -200, 0, a_block);
 	array_push(global.base_deck, _block);
 	
-	/* testing card effects
 	var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
 	array_push(global.base_deck, _draw);
 	var _weak = instance_create_depth(_deckx, -200, 0, a_weak_test)
@@ -30,6 +29,8 @@ for (var i = 0; i < 5; i++) {
 	array_push(global.base_deck, pull);
 	var push = instance_create_depth(_deckx, -200, 0, a_push_test);
 	array_push(global.base_deck, push);
+		/* testing card effects
+
 	*/
 
 }
@@ -89,7 +90,7 @@ function draw_cards(num_cards) {
 		var next_card = array_pop(draw);
 		next_card.y = hand_y;
 		next_card.card_original_y = hand_y;
-		next_card.target_y = hand_y - global.card_height / 2;
+		next_card.target_y = hand_y - global.card_height * 3 / 4;
 		next_card.in_hand = true;
 		array_push(hand, next_card);
 		hand_needs_reposition = true;

@@ -39,38 +39,48 @@ function play_card(_effects) {
 	array_delete(deck_manager.hand, array_get_index(deck_manager.hand, id), 1);
 }
 
-function attack(damage) {
+// calculates damage READ only so we can display it on cards
+function get_damage(_base_damage) {
 	var weakness_mult = 0.75;
 	var vulnerable_mult = 1.5
 	var dmg_falloff = 0.2;
+
 	var _target = global.target_enemy;
 	var _status = obj_player.status_effects;
 	var _idx = array_get_index(global.enemy_instances, _target);
-
+	var _damage = _base_damage
 	// Order:
-	// - pos, + str, - siphon, - weak, + vuln
-	damage = damage * (1 - dmg_falloff * _idx);
-	damage += max(0, _status.strength - _status.siphon);
-	_status.siphon = max(0, _status.siphon - 1);
+	// additive effects like strength/siphon, then multiplicative effects like weak/vuln
+	_damage += max(0, _status.strength - _status.siphon);
 
 	if (_status.weak > 0) {
-		damage *= weakness_mult;
+		_damage *= weakness_mult;
 	}
 	
-	if(_status.vulnerable > 0) {
-		damage *= vulnerable_mult;
+	if(_target.status_effects.vulnerable > 0) {
+		_damage *= vulnerable_mult;
 	}
 	
-	damage = floor(damage)
+	_damage *= (1 - dmg_falloff * _idx);
+	
+	_damage = floor(_damage)
+	return _damage
+}
+
+
+function attack(_base_damage) {
+	var _target = global.target_enemy;
+	var _damage = get_damage(_base_damage)
+	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 
 	if (_target != undefined) {
 		var _enemy_block = _target.status_effects.block;
 		if (_enemy_block > 0) {
-			var _remaining_damage = max(0, damage - _enemy_block);
-			_target.status_effects.block = max(0, _enemy_block - damage);
+			var _remaining_damage = max(0, _damage - _enemy_block);
+			_target.status_effects.block = max(0, _enemy_block - _damage);
 			_target.hp -= _remaining_damage;
 		} else {
-			_target.hp -= damage;
+			_target.hp -= _damage;
 		}
 
 		if (_target.hp <= 0) {

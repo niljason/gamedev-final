@@ -128,8 +128,6 @@ intent_descriptions = {
 description_instances = {}
 names = struct_get_names(descriptions);
 
-print("creating instances of hud")
-
 // create instances for each description
 for (var i = 0; i < array_length(names); i++) {
 	var _status_name = names[i]

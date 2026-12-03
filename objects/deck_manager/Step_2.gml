@@ -40,16 +40,35 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 	global.game_state = GAME_STATE.ENEMY_TURN;
 }
 
-// check if the card instances need to be repositioned, which just means a card has been played/drawn
+// check if the card instances need to be repositioned, which just means a card has been played/drawn/hovered
 if (hand_needs_reposition) {
 	var hand_size = array_length(hand);
 	hand_start_x =
 		room_width / 2
 		+ (hand_size - 1) * (global.card_width + global.card_offset) / 2;
+		
+	// get the hovered one's index if there is one
+	var _hovered_index = -1;
+	for (var i = 0; i < hand_size; i++) {
+		if (hand[i].hovered) {
+			_hovered_index = i
+			break
+		}
+	}
+	
 	for (var i = 0; i < hand_size; i++) {
 		var _card_x = hand_start_x - (global.card_width + global.card_offset) * i;
 		hand[i].state_moving = true;
 		hand[i].endx = _card_x;
+		
+		// move cards away from the card that's being hovered
+		if (_hovered_index != -1 and i != _hovered_index) {
+			if (_hovered_index < i) {
+				hand[i].endx -= 32;
+			} else {
+				hand[i].endx += 32;
+			}
+		}
 	}
 	hand_needs_reposition = false;
 }
