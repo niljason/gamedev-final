@@ -32,12 +32,12 @@ function draw_card_at(_card, _x, _y) {
 	draw_set_colour(c_white);
 	draw_set_alpha(1);
 	draw_text(
-		_x - global.card_width / 2 + 55,
-		_y - global.card_height / 2 + 15,
+		_x - (global.card_width / 2 - 55) * _card.image_xscale,
+		_y - (global.card_height / 2 - 15) * _card.image_yscale,
 		string(_card.energy)
 	);
-	draw_text_ext(_x, _y - global.card_height / 2 + 15, _card.name, -1, -1);
-	draw_text_ext(_x, _y - global.card_height / 2 + 147, _card.text, -1, global.card_width);
+	draw_text_ext(_x, _y - (global.card_height / 2 - 15) * _card.image_yscale, _card.name, -1, -1);
+	draw_text_ext(_x, _y - (global.card_height / 2 - 147) * _card.image_xscale, _card.text, -1, global.card_width);
 
 	draw_set_halign(_previous_halign);
 	draw_set_valign(_previous_valign);
