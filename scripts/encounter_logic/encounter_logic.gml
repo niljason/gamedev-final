@@ -41,25 +41,60 @@ function end_combat() {
 	with (map_node) {
 		y = ystart
 	}
-		
-	if(global.combat_reward == ENCOUNTER_REWARD.STANDARD) {
-		// reward
-	}
+	
+	// currently just gives you two cards right away
+	// 
+	array_push(global.base_deck, reward_combat())
+	array_push(global.base_deck, reward_combat())
 }
 
 function reward_combat() {
+	var _standard_odds = [60, 30, 10]
+	var _elite_odds = [40, 40, 20]
+	
 	switch global.combat_reward {
 		case ENCOUNTER_REWARD.STANDARD:
-			
-			break
+			return generate_card(weighted_choose(_standard_odds))
 		case ENCOUNTER_REWARD.ELITE:
-		
-			break
+			return generate_card(weighted_choose(_elite_odds))
 		case ENCOUNTER_REWARD.BOSS:
-		
-			break
+			print("end game")
+		default:
+			print("ERROR IN COMBAT REWARD")
 	}	
 }
+
+function reward_selection(_rarity) {
+	var _selection = []
+	
+	while(array_length(_selection)<3) {
+		var _card = generate_card(_rarity)
+		if(!array_contains(_selection, _card)) {
+			array_push(_selection, _card)
+		}
+	}
+	
+}
+
+function generate_card(_rarity) {
+	var _all_objects = asset_get_ids(asset_object)
+	var _common = is_rarity(_all_objects, base_common_card)
+	var _uncommon = is_rarity(_all_objects, base_uncommon_card)
+	var _rare = is_rarity(_all_objects, base_rare_card)
+	
+	switch _rarity {
+		case CARD_RARITY.COMMON: 
+			return _common[irandom(array_length(_common))]
+		case CARD_RARITY.UNCOMMON:
+			return _uncommon[irandom(array_length(_uncommon))]
+		case CARD_RARITY.RARE:
+			return _rare[irandom(array_length(_rare))]
+		default:
+			print("ERROR IN CARD GEN")
+	}
+
+}
+
 
 function random_encounter(_id) {
 	 if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
@@ -338,7 +373,6 @@ function create_merged_node(_x, _node, _other) {
 	
 	return _inst
 }
-
 
 function create_single_node(_x, _node) {
 	var _offset = 192

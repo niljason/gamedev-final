@@ -8,8 +8,8 @@
   "name":"a_push_test",
   "overriddenProperties":[],
   "parent":{
-    "name":"attack_cards",
-    "path":"folders/Objects/cards/player_cards/attack_cards.yy",
+    "name":"tests(cleanup_directory)",
+    "path":"folders/Objects/cards/player_cards/tests(cleanup_directory).yy",
   },
   "parentObjectId":{
     "name":"base_uncommon_card",

@@ -8,8 +8,8 @@
   "name":"a_multi_status_test",
   "overriddenProperties":[],
   "parent":{
-    "name":"skill_cards",
-    "path":"folders/Objects/cards/player_cards/skill_cards.yy",
+    "name":"tests(cleanup_directory)",
+    "path":"folders/Objects/cards/player_cards/tests(cleanup_directory).yy",
   },
   "parentObjectId":{
     "name":"base_player_card",

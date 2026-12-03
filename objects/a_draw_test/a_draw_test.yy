@@ -8,8 +8,8 @@
   "name":"a_draw_test",
   "overriddenProperties":[],
   "parent":{
-    "name":"starter_cards",
-    "path":"folders/Objects/cards/player_cards/starter_cards.yy",
+    "name":"tests(cleanup_directory)",
+    "path":"folders/Objects/cards/player_cards/tests(cleanup_directory).yy",
   },
   "parentObjectId":{
     "name":"base_starter_card",

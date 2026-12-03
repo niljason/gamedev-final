@@ -175,3 +175,13 @@ function pull(_val) {
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
 }
+
+function is_rarity(_list, _rarity) {
+	var _arr = []
+	for(var i = 0; i<array_length(_list); i++) {
+		if(object_is_ancestor(_list[i], _rarity)) {
+			array_push(_arr, _list[i])
+		}
+	}
+	return _arr
+}
