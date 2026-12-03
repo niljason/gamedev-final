@@ -27,6 +27,22 @@ font_enable_effects(
 
 draw_set_font(global.game_font);
 
+// add attack, skill, and power tags
+asset_add_tags(a_strike, "attack", asset_object)
+asset_add_tags(a_pull_test, "attack", asset_object)
+asset_add_tags(a_push_test, "attack", asset_object)
+asset_add_tags(a_oneshot_test, "attack", asset_object)
+
+asset_add_tags(a_block, "skill", asset_object)
+asset_add_tags(a_draw_test, "skill", asset_object)
+asset_add_tags(a_multi_status_test, "skill", asset_object)
+asset_add_tags(a_ritual_test, "skill", asset_object)
+asset_add_tags(a_siphon_test, "skill", asset_object)
+asset_add_tags(a_strength_test, "skill", asset_object)
+asset_add_tags(a_weak_test, "skill", asset_object)
+
+// no powers yet lol
+
 scroll_vel = 0
 scroll_accel = 4
 scroll_max = 24

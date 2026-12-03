@@ -1,5 +1,6 @@
 name = "DefaultN";
 text = "DefaultT";
+base_text = text
 energy = 0;
 art_sprite = noone;
 card_sprite = spr_card;

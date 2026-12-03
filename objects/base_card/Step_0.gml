@@ -17,7 +17,20 @@ if (hovered) {
 }
 
 if (hovered && !global.input_locked) {
+	// check enemy statuses and calculate damage if this is an attack card
+	if (array_contains(asset_get_tags(object_index, asset_object), "attack")) {
+		// find the damage in the effects
+		var _damage = 0;
+		for (var i = 0; i < array_length(card_effects); i++) {
+			if (struct_exists(card_effects[i], "attack")) {
+				_damage = get_damage(card_effects[i].attack)
+			}
+		}
+		// replace damage number in text with the new number
+		text = string_replace(base_text, "X", string(_damage))
+	}
 	if (mouse_check_button_pressed(mb_left)) {
+		
 		// play card
 		var can_play_card =
 			instance_exists(deck_manager)
