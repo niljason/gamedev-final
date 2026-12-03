@@ -1,9 +1,7 @@
 {
   "$GMObject":"",
   "%Name":"map_root_node",
-  "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-  ],
+  "eventList":[],
   "managed":true,
   "name":"map_root_node",
   "overriddenProperties":[],
@@ -37,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_map_node",
-    "path":"sprites/spr_map_node/spr_map_node.yy",
+    "name":"spr_map_easy",
+    "path":"sprites/spr_map_easy/spr_map_easy.yy",
   },
   "spriteMaskId":null,
   "visible":true,

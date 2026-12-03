@@ -387,3 +387,20 @@ function scroll_map() {
 		}
 	}
 }
+
+function visitable() {
+	if(is_undefined(global.current_encounter)) {
+		can_visit = false
+		if(object_get_name(object_index) == "map_root_node") {
+			can_visit = true
+		}
+		return
+	}
+	
+	if(!array_contains(global.current_encounter.next_node, id)) {
+		can_visit = false	
+		return
+	}
+	
+	can_visit = true
+}
