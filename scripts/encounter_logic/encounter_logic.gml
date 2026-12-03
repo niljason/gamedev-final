@@ -62,14 +62,19 @@ function random_encounter(_id) {
 			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
 			{two_puffs: [enemy_warrior_puff, enemy_wizard_puff]},
 			{demon_below: [enemy_demonic_projection]},
-			{poltergeist: [enemy_poltergeist]}
+			// {poltergeist: [enemy_poltergeist]}
 		];
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD
 		return _encounters[irandom(array_length(_encounters)-1)];
 	} 
 	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.HARD) {
 		var _encounters = [
-			{}
+			// {bones_and_wizard: [enemy_pile_bones, enemy_pile_bones, enemy_pile_bones, enemy_wizard_puff]},
+			{giant_skull: [enemy_giant_skull]},
+			// {void_portal: [enemy_void_portal]},
+			// randomize spawn too
+			// {grove_of_trees: [enemy_fake_tree, enemy_fake_tree, enemy_fake_tree, enemy_suspicious_tree]},
+			
 		];
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD
 		return _encounters[irandom(array_length(_encounters)-1)];

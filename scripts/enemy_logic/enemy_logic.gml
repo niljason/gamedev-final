@@ -83,8 +83,14 @@ function enemy_turn(_move, _actions) {
 				}
 				// naive multiplication of damage
 				_damage *= _value.hits;
+				
+				if(obj_player.status_effects.vulnerable > 0) {
+					_damage += 1.5	
+				}
+				
 				var _blocked = min(obj_player.status_effects.block, _damage);
 				_damage -= _blocked;
+				
 				obj_player.status_effects.block -= _blocked;
 				obj_player.hp -= _damage;
 				break;
@@ -95,6 +101,60 @@ function enemy_turn(_move, _actions) {
 				// this function lives in card_logic but it can also be used here
 				apply_statuses(_value);
 				break;
+			case "push":
+				enemy_move_back(_value)
+				break
+			case "pull":
+				enemy_move_up(_value)
+				break
 		}
 	}
+}
+
+function enemy_move_back(_val) {
+	var _idx = array_get_index(global.enemy_instances, id);
+	var enemy_count = array_length(global.enemy_instances);
+	var enemy_passed = min(_val, enemy_count - 1 - _idx);
+
+	for (var i = _idx + 1; i <= _idx + enemy_passed; i++) {
+		with (global.enemy_instances[i]) {
+			state = ENEMY_STATE.PULLED;
+			pulled_x = x - 128;
+		}
+	}
+
+	with (global.target_enemy) {
+		state = ENEMY_STATE.PUSHED;
+		pushed_x = x + 128 * enemy_passed;
+	}
+
+	var _type = global.enemy_types[_idx];
+	array_delete(global.enemy_instances, _idx, 1);
+	array_insert(global.enemy_instances, _idx + enemy_passed, global.target_enemy);
+	array_delete(global.enemy_types, _idx, 1);
+	array_insert(global.enemy_types, _idx + enemy_passed, _type);	
+}
+
+function enemy_move_up(_val) {
+	var _idx = array_get_index(global.enemy_instances, id);
+	var enemy_count = array_length(global.enemy_instances);
+	var enemy_passed = min(_val, _idx);
+
+	for (var i = _idx - 1; i >= _idx - enemy_passed; i--) {
+		with (global.enemy_instances[i]) {
+			state = ENEMY_STATE.PUSHED;
+			pushed_x = x + 128;
+		}
+	}
+
+	with (global.target_enemy) {
+		state = ENEMY_STATE.PULLED;
+		pulled_x = x - 128 * enemy_passed;
+	}
+
+	var _type = global.enemy_types[_idx];
+	array_delete(global.enemy_instances, _idx, 1);
+	array_insert(global.enemy_instances, _idx - enemy_passed, global.target_enemy);
+	array_delete(global.enemy_types, _idx, 1);
+	array_insert(global.enemy_types, _idx - enemy_passed, _type);	
 }

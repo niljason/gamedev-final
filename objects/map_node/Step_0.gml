@@ -10,7 +10,6 @@ if (_hover && mouse_check_button_pressed(mb_left)) {
 	}
 	
 	global.current_encounter = id
-	print()
 	var _encounter = random_encounter(id)
 	start_combat(_encounter);
 }
