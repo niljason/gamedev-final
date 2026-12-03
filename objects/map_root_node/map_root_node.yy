@@ -37,8 +37,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_map_easy",
-    "path":"sprites/spr_map_easy/spr_map_easy.yy",
+    "name":"spr_map_node",
+    "path":"sprites/spr_map_node/spr_map_node.yy",
   },
   "spriteMaskId":null,
   "visible":true,

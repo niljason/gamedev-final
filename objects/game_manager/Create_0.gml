@@ -33,8 +33,8 @@ font_enable_effects(
 draw_set_font(global.game_font);
 
 scroll_vel = 0
-scroll_accel = 4
-scroll_max = 24
-scroll_fric = 0.5
-scroll_min_y = 100  
-scroll_max_y = 2000
+scroll_accel = 16
+scroll_max = 64
+scroll_fric = 0.25
+scroll_min_y = -1000  
+scroll_max_y = 100

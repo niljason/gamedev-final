@@ -107,7 +107,8 @@ function random_encounter(_id) {
 }
 
 function build_map() {
-	var _x = 950
+	// setup a 8 block grid
+	var _x = [400, 550, 700, 850, 1000, 1150, 1300, 1450]
 
 	// rules im deciding on; subject to change
 	// 3-5 nodes a level
@@ -117,32 +118,32 @@ function build_map() {
 
 	// Level 1 - 4 nodes
 	var _l1 = []
-	array_push(_l1, create_root_node(_x - 450, map_root_node))
-	array_push(_l1, create_root_node(_x - 200, map_root_node))
-	array_push(_l1, create_root_node(_x + 150, map_root_node))
-	array_push(_l1, create_root_node(_x + 400, map_root_node))
+	array_push(_l1, create_root_node(_x[1], map_root_node))
+	array_push(_l1, create_root_node(_x[3], map_root_node))
+	array_push(_l1, create_root_node(_x[4], map_root_node))
+	array_push(_l1, create_root_node(_x[6], map_root_node))
 
 	// Level 2 - 5 nodes
 	var _l2 = []
 	with (_l1[0]) {
 		_l2 = array_concat(_l2, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x - 550 },
-			{ node_type: map_easy_node, x_pos: _x - 300 }
+			{ node_type: map_easy_node, x_pos: _x[0] },
+			{ node_type: map_easy_node, x_pos: _x[1] }
 		]))
 	}
 	with (_l1[1]) {
 		_l2 = array_concat(_l2, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x - 100 }
+			{ node_type: map_easy_node, x_pos: _x[3] }
 		]))
 	}
 	with (_l1[2]) {
 		_l2 = array_concat(_l2, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x + 100 }
+			{ node_type: map_easy_node, x_pos: _x[4] }
 		]))
 	}
 	with (_l1[3]) {
 		_l2 = array_concat(_l2, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x + 400 }
+			{ node_type: map_easy_node, x_pos: _x[6] }
 		]))
 	}
 
@@ -150,22 +151,22 @@ function build_map() {
 	var _l3 = []
 	with (_l2[0]) {
 		_l3 = array_concat(_l3, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x - 500 }
+			{ node_type: map_easy_node, x_pos: _x[0] }
 		]))
 	}
 	with (_l2[1]) {
 		_l3 = array_concat(_l3, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x - 160, other_node: _l2[2]}
+			{ node_type: map_easy_node, x_pos: _x[1], other_node: _l2[2]}
 		]))
 	}
 	with (_l2[3]) {
 		_l3 = array_concat(_l3, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x + 170, other_node: _l2[2]}
+			{ node_type: map_easy_node, x_pos: _x[4], other_node: _l2[2]}
 		]))
 	}
 	with (_l2[4]) {
 		_l3 = array_concat(_l3, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x + 380 }
+			{ node_type: map_easy_node, x_pos: _x[5] }
 		]))
 	}
 	
@@ -173,71 +174,158 @@ function build_map() {
 	var _l4 = []
 	with (_l3[0]) {
 		_l4 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x - 500 }
+			{ node_type: map_easy_node, x_pos: _x[0] }
 		]))
 	}
 	with (_l3[1]) {
 		_l4 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x - 160 }
+			{ node_type: map_easy_node, x_pos: _x[2] }
 		]))
 	}
 	with (_l3[2]) {
 		_l4 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x + 170 }
+			{ node_type: map_easy_node, x_pos: _x[4] }
 		]))
 	}
 	with (_l3[3]) {
 		_l4 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x + 380 }
+			{ node_type: map_easy_node, x_pos: _x[5] }
 		]))
 	}
 	
 	// level 5 - 4 nodes
 	var _l5 = []
 	with (_l4[0]) {
-		_l5 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x - 350 }
+		_l5 = array_concat(_l5, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[1] }
 		]))
 	}
 	with (_l4[1]) {
-		_l5 = array_concat(_l4, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x - 160, other_node: _l4[2] }
+		_l5 = array_concat(_l5, connect_merged_nodes([
+			{ node_type: map_easy_node, x_pos: _x[2], other_node: _l4[2] }
 		]))
 	}
 	with (_l4[2]) {
-		_l5 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x + 250 }
+		_l5 = array_concat(_l5, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[4] }
 		]))
 	}
 	with (_l4[3]) {
-		_l5 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x + 450 }
+		_l5 = array_concat(_l5, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[6] }
 		]))
 	}
+	
+	// level 6 - 5 nodes
+	var _l6 = []
+	with (_l5[0]) {
+		_l6 = array_concat(_l6, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[0] }
+		]))
+	}
+	with (_l5[1]) {
+		_l6 = array_concat(_l6, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[1] },
+			{ node_type: map_easy_node, x_pos: _x[2] }
+		]))
+	}
+	with (_l5[2]) {
+		_l6 = array_concat(_l6, connect_merged_nodes([
+			{ node_type: map_easy_node, x_pos: _x[4], other_node: _l5[3] }
+		]))
+	}
+	with (_l5[3]) {
+		_l6 = array_concat(_l6, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[7] }
+		]))
+	}
+	
+	// level 7 - 5 nodes
+	var _l7 = []
+	with (_l6[0]) {
+		_l7 = array_concat(_l7, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[1] }
+		]))
+	}
+	with (_l6[1]) {
+		_l7 = array_concat(_l7, connect_merged_nodes([
+			{ node_type: map_easy_node, x_pos: _x[2], other_node: _l6[2] }
+		]))
+	}
+	with (_l6[2]) {
+		_l7 = array_concat(_l7, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[3] }
+		]))
+	}
+	with (_l6[3]) {
+		_l7 = array_concat(_l7, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[5] }
+		]))
+	}
+	with (_l6[4]) {
+		_l7 = array_concat(_l7, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[7] }
+		]))
+	}
+	
+	// all campfires 
+	// level 8 - 4 nodes
+	var _l8 = []
+	with (_l7[0]) {
+		_l8 = array_concat(_l8, connect_merged_nodes([
+			{ node_type: map_easy_node, x_pos: _x[2], other_node: _l7[1]}
+		]))
+	}
+	with (_l7[2]) {
+		_l8 = array_concat(_l8, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x[3] }, 
+			{ node_type: map_easy_node, x_pos: _x[4] },
+		]))
+	}
+	with (_l7[3]) {
+		_l8 = array_concat(_l8, connect_merged_nodes([
+			{ node_type: map_easy_node, x_pos: _x[6], other_node: _l7[4] }
+		]))
+	}
+	
+	merga_all(_x[4], _l8)
 }
 	
-function connect_single_nodes(_nodes) {
+function connect_single_nodes(_node) {
 	var _new_nodes = [];
-	for (var i = 0; i < array_length(_nodes); i++) {
-		var _n = _nodes[i];
+	for (var i = 0; i < array_length(_node); i++) {
+		var _n = _node[i];
 		array_push(_new_nodes, create_single_node(_n.x_pos, _n.node_type));
 	}
 	return _new_nodes;
 }
 
-function connect_merged_nodes(_nodes) {
+function connect_merged_nodes(_node) {
 	var _new_nodes = [];
-	for (var i = 0; i < array_length(_nodes); i++) {
-		var _n = _nodes[i];
+	for (var i = 0; i < array_length(_node); i++) {
+		var _n = _node[i];
 		array_push(_new_nodes, create_merged_node(_n.x_pos, _n.node_type, _n.other_node));
 	}
 	return _new_nodes;
 }
 
+function merga_all(_x, _nodes) {
+	var _offset = 192
+	var _y = _nodes[0].y
+	var _boss = instance_create_depth(_x, _y + _offset, 1, map_boss_node)
+	_boss.prev_node = _nodes
+	
+	for(var i = 0; i<array_length(_nodes); i++) {
+			with(_nodes[i]) {
+				array_push(next_node, _boss)	
+			}
+	}
+}
+
 function create_merged_node(_x, _node, _other) {
 	var _offset = 192
-	var _random_y = irandom_range(-32, 32)
-	var _random_x = irandom_range(-32, 32)
+	var _random_y = irandom_range(-16, 16)
+	var _random_x = irandom_range(-16, 16)
 	var _inst = instance_create_depth(_x + _random_x, y + _offset + _random_y, 1, _node)
 	array_push(next_node, _inst)
 	array_push(_other.next_node, _inst)
@@ -252,10 +340,10 @@ function create_merged_node(_x, _node, _other) {
 }
 
 
-function create_single_node(_x, _node,) {
+function create_single_node(_x, _node) {
 	var _offset = 192
-	var _random_y = irandom_range(-32, 32)
-	var _random_x = irandom_range(-32, 32)
+	var _random_y = irandom_range(-16, 16)
+	var _random_x = irandom_range(-16, 16)
 	var _inst = instance_create_depth(_x + _random_x, y + _offset + _random_y, 1, _node)
 	array_push(next_node, _inst)
 	
@@ -268,7 +356,7 @@ function create_single_node(_x, _node,) {
 }
 
 function create_root_node(_x, _obj) {
-	var _random_x = irandom_range(-50, 50)
+	var _random_x = irandom_range(-32, 32)
 	return instance_create_depth(_x + _random_x, 100, 1, _obj)
 }
 
