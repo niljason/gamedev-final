@@ -233,7 +233,7 @@ function create_merged_node(_x, _node, _other) {
 	var _offset = 192
 	var _random_y = irandom_range(-32, 32)
 	var _random_x = irandom_range(-32, 32)
-	var _inst = instance_create_depth(_x + _random_x, y + _offset + _random_y, 1, _node)
+	var _inst = instance_create_depth(_x + _random_x, y - _offset + _random_y, 1, _node)
 	array_push(next_node, _inst)
 	array_push(_other.next_node, _inst)
 
@@ -251,7 +251,7 @@ function create_single_node(_x, _node,) {
 	var _offset = 192
 	var _random_y = irandom_range(-32, 32)
 	var _random_x = irandom_range(-32, 32)
-	var _inst = instance_create_depth(_x + _random_x, y + _offset + _random_y, 1, _node)
+	var _inst = instance_create_depth(_x + _random_x, y - _offset + _random_y, 1, _node)
 	array_push(next_node, _inst)
 	
 	var _original_node = id
@@ -264,5 +264,5 @@ function create_single_node(_x, _node,) {
 
 function create_root_node(_x, _obj) {
 	var _random_x = irandom_range(-50, 50)
-	return instance_create_depth(_x + _random_x, 100, 1, _obj)
+	return instance_create_depth(_x + _random_x, 900, 1, _obj)
 }

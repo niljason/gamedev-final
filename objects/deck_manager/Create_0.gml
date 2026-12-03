@@ -3,16 +3,15 @@
 global.base_deck = [];
 
 var _deckx = draw_pile_hud.x;
-var _decky = draw_pile_hud.y;
 
 for (var i = 0; i < 5; i++) {
-	var _strike = instance_create_depth(_deckx, _decky, 0, a_strike);
+	var _strike = instance_create_depth(_deckx, -200, 0, a_strike);
 	array_push(global.base_deck, _strike);
-	var _block = instance_create_depth(_deckx, _decky, 0, a_block);
+	var _block = instance_create_depth(_deckx, -200, 0, a_block);
 	array_push(global.base_deck, _block);
-	var _draw = instance_create_depth(_deckx, _decky, 0, a_draw_test);
+	var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
 	array_push(global.base_deck, _draw);
-	var _test = instance_create_depth(_deckx, _decky, 0, a_oneshot_test);
+	var _test = instance_create_depth(_deckx, -200, 0, a_oneshot_test);
 	array_push(global.base_deck, _test);
 }
 
@@ -22,7 +21,7 @@ discard = [];
 exhaust = [];
 
 hand_needs_reposition = false;
-hand_y = 1080;
+hand_y = room_height;
 turn_start_draw = 5;
 // for now hand just draw 5 from draw and removes those from the draw
 

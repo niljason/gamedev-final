@@ -27,7 +27,7 @@ function spawn_enemies() {
 	global.enemy_instances = [];
 
 	var _x = room_width / 2 + 100;
-	var _y = camera_get_view_height(global.camera)/2;
+	var _y = room_height / 2;
 	var _offset = 128;
 
 	for (var i = 0; i < array_length(global.enemy_types); i++) {
