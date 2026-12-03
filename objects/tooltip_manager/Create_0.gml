@@ -1,6 +1,38 @@
 // description for enemies/yourself
 // card_description for hovering over card
 descriptions = {
+	intent: {
+		attack: {
+			title: "Attacking",
+			icon: noone,
+			description: "This enemy intends to attack."
+		},
+		block: {
+			title: "Blocking",
+			icon: noone,
+			description: "This enemy intends to put Status cards in your deck."
+		},
+		buff: {
+			title: "Buffing",
+			icon: noone,
+			description: "This enemy intends to apply a buff to itself."
+		},
+		debuff: {
+			title: "Debuffing",
+			icon: noone,
+			description: "This enemy intends to appy a debuff to you."
+		},
+		status: {
+			title: "Cards",
+			icon: noone,
+			description: "This enemy intends to put Status cards in your deck."
+		},
+		stun: {
+			title: "Stunned",
+			icon: noone,
+			description: "This enemy is stunned this turn!"
+		}
+	},
 	block: {
 		title: "Block",
 		icon: noone,
@@ -49,6 +81,42 @@ descriptions = {
 		description: "Moves an enemy to the left.",
 		card_description: "Moves an enemy to the left.",
 	},
+	freeze:  {
+		title: "Pull",
+		icon: noone,
+		description: "Retain your hand at the end of your turn. Draw one less card per turn.",
+		card_description: "Retain your hand at the end of your turn. Draw one less card per turn.",
+	},
+	shackled:  {
+		title: "Shackled",
+		icon: noone,
+		description: "You can only play X card(s) per turn. Increases every turn.",
+		card_description: "You can only play X card(s) per turn. Increases every turn.",
+	},
+	extra_turn:  {
+		title: "Extra turn",
+		icon: noone,
+		description: "You get an extra turn after this one.",
+		card_description: "You get an extra turn after this one.",
+	},
+	flames_of_hell:  {
+		title: "Flames of Hell",
+		icon: noone,
+		description: "The first card you play each turn is Exhausted.",
+		card_description: "The first card you play each turn is Exhausted.",
+	},
+	sharpen: {
+		title: "Sharpen",
+		icon: noone,
+		description: "The next attack deals X% more damage.",
+		card_description: "The next attack deals X% more damage.",
+	},
+	camouflage: {
+		title: "Sharpen",
+		icon: noone,
+		description: "This enemy is camouflaged. Loses 1 stack on hit.",
+		card_description: "This enemy is camouflaged. Loses 1 stack on hit.",
+	}
 }
 
 description_instances = {}

@@ -33,6 +33,11 @@ if (_hovered_entity != noone) {
 	if (_x_direction != 1) {
 		_box_x -= _box_width
 	}
+	
+	// specific code for enemy intent
+	if (object_is_ancestor(_hovered_entity.object_index, enemy_base)) {
+	}
+	
 	for (var i = 0; i < array_length(_status_names); i++) {
 		var _val = struct_get(_hovered_entity.status_effects, _status_names[i]);
 		if (_val == 0) { // don't show statuses they don't have
