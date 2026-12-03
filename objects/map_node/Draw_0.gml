@@ -10,3 +10,4 @@ if(_prev_count>0) {
 		draw_line_width_colour(x, y, _prev.x, _prev.y, 8, c_white, c_white)
 	}
 }
+

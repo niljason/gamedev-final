@@ -3,4 +3,7 @@ prev_node = [];
 next_node = [];
 
 encounter_difficulty = ENCOUNTER_DIFFICULTY.TEST;
-//print(string(x))
+can_visit = false
+time = 0
+
+base_scale = image_xscale
