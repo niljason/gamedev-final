@@ -6,7 +6,6 @@ hp = max_hp;
 moveset = [
 	{attack: {damage: 2, hits: 7}},
 	{
-		name: "statuses",
 		statuses: [
 			{
 				name: "strength",

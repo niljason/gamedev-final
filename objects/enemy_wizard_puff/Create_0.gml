@@ -4,7 +4,7 @@ max_hp = 13
 hp = max_hp
 
 moveset = [
-	{ name: "statuses", statuses: 
+	{ statuses: 
 		[{ name: "weak", value: 1, targets: { enemy: false, all_enemies: false, player: true }}]
 	},
 	{attack:  {damage: 10, hits: 1}}

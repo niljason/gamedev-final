@@ -13,7 +13,7 @@ moveset = [
 
 enraged_moveset = [
 	{}, // shuffle move
-	{attack: {damage: 10, hits: 1}, name: "statuses", statuses: 
+	{attack: {damage: 10, hits: 1}, statuses: 
 		[{ name: "strength", value: 3, targets: { enemy: true, all_enemies: false, player: false }}]
 	},
 	{attack: {damage: 10, hits: 2}}

@@ -51,9 +51,9 @@ function move_enemy(endx) {
 
 function draw_enemy_info() {
 	var _offy = 24;
-	var _starty = y + sprite_height + 16;
+	var _starty = y - sprite_height / 2 + sprite_height + 16;
 	draw_self();
-	draw_text(x, y - 24, string(hp) + "/" + string(max_hp));
+	draw_text(x - sprite_width / 2, y - sprite_height / 2 - 24, string(hp) + "/" + string(max_hp));
 
 	var _line = 0;
 	var _keys = struct_get_names(status_effects);
@@ -62,7 +62,7 @@ function draw_enemy_info() {
 		var _amount = status_effects[$ _status];
 
 		if (_amount > 0) {
-			draw_text(x, _starty + _line * _offy, _status + ": " + string(_amount));
+			draw_text(x - sprite_width / 2, _starty + _line * _offy, _status + ": " + string(_amount));
 			_line++;
 		}
 		// display icon and number for future

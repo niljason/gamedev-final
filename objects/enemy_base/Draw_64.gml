@@ -35,8 +35,8 @@ for (var i = 0; i < array_length(_keys); i++) {
 			var _status_name = _statuses[j].name;
 			var _add_val = _statuses[j].value;
 			draw_text(
-				x,
-				y - 48 - _item_number * _line_height,
+				x - sprite_width / 2,
+				y - sprite_height / 2 - 48 - _item_number * _line_height,
 				_status_name + ": " + string(_add_val)
 			);
 			_item_number++;
@@ -44,6 +44,6 @@ for (var i = 0; i < array_length(_keys); i++) {
 		continue;
 	}
 
-	draw_text(x, y - 48 - _item_number * _line_height, _key + ": " + string(_value));
+	draw_text(x - sprite_width / 2, y - sprite_height / 2 - 48 - _item_number * _line_height, _key + ": " + string(_value));
 	_item_number++;
 }

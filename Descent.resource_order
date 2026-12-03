@@ -39,6 +39,8 @@
     {"name":"map_hard_node","order":3,"path":"objects/map_hard_node/map_hard_node.yy",},
     {"name":"map_hud","order":1,"path":"objects/map_hud/map_hud.yy",},
     {"name":"map_root_node","order":4,"path":"objects/map_root_node/map_root_node.yy",},
+    {"name":"tooltip_hud","order":1,"path":"objects/tooltip_hud/tooltip_hud.yy",},
+    {"name":"tooltip_manager","order":1,"path":"objects/tooltip_manager/tooltip_manager.yy",},
     {"name":"encounter_logic","order":1,"path":"scripts/encounter_logic/encounter_logic.yy",},
     {"name":"spr_map_boss","order":5,"path":"sprites/spr_map_boss/spr_map_boss.yy",},
     {"name":"spr_map_easy","order":1,"path":"sprites/spr_map_easy/spr_map_easy.yy",},
