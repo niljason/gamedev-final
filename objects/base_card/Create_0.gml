@@ -28,3 +28,4 @@ ritual
 retain
 */
 card_effects = [];
+rarity = CARD_RARITY.STARTER

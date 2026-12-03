@@ -1,3 +1,7 @@
+if(global.game_state == GAME_STATE.MAP) {
+	exit
+}
+
 var _blend = c_white;
 if (hovered) {
 	_blend = c_aqua;

@@ -9,11 +9,11 @@
   "overriddenProperties":[],
   "parent":{
     "name":"attack_cards",
-    "path":"folders/Objects/cards/attack_cards.yy",
+    "path":"folders/Objects/cards/player_cards/attack_cards.yy",
   },
   "parentObjectId":{
-    "name":"base_card_skill",
-    "path":"objects/base_card_skill/base_card_skill.yy",
+    "name":"base_uncommon_card",
+    "path":"objects/base_uncommon_card/base_uncommon_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

@@ -41,27 +41,27 @@ function play_card(_effects) {
 
 function attack(damage) {
 	var weakness_mult = 0.75;
+	var vulnerable_mult = 1.5
 	var dmg_falloff = 0.1;
 	var _target = global.target_enemy;
 	var _status = obj_player.status_effects;
 	var _idx = array_get_index(global.enemy_instances, _target);
 
-	// positioning dmg fall off
-	damage = floor(damage * (1 - dmg_falloff * _idx));
-	// status effects
-	// strength 1st
-	damage += _status.strength;
-
-	// siphon is applied before weak
-	var _siphon_stacks = _status.siphon;
-	if (_siphon_stacks > 0) {
-		damage = max(0, damage - _siphon_stacks);
-		_status.siphon = max(0, _siphon_stacks - 1);
-	}
+	// Order:
+	// - pos, + str, - siphon, - weak, + vuln
+	damage = damage * (1 - dmg_falloff * _idx);
+	damage += max(0, _status.strength - _status.siphon);
+	_status.siphon = max(0, _status.siphon - 1);
 
 	if (_status.weak > 0) {
-		damage = floor(damage * weakness_mult);
+		damage *= weakness_mult;
 	}
+	
+	if(_status.vulnerable > 0) {
+		damage *= vulnerable_mult;
+	}
+	
+	damage = floor(damage)
 
 	if (_target != undefined) {
 		var _enemy_block = _target.status_effects.block;
