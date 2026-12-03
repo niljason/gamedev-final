@@ -74,21 +74,24 @@ function random_encounter(_id) {
 			// {void_portal: [enemy_void_portal]},
 			// randomize spawn too
 			// {grove_of_trees: [enemy_fake_tree, enemy_fake_tree, enemy_fake_tree, enemy_suspicious_tree]},
-			
+			{hellhound_duo: [enemy_hellhound, enemy_hellhound]},
+			{giant_puff: [enemy_giant_puff]}
 		];
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD
 		return _encounters[irandom(array_length(_encounters)-1)];
 	}
 	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.ELITE) {
 		var _encounters = [
-			{}
+			{duelist: [enemy_duelist, enemy_cover, enemy_cover, enemy_cover]},
+			// {guardians: [enemy_guardian_of_hell_1, enemy_guardian_of_hell_2, enemy_guardian_of_hell_3]},
+			// {corrupted_slime: [enemy_corrupted_slime]}
 		];
 		global.combat_reward = ENCOUNTER_REWARD.ELITE
 		return _encounters[irandom(array_length(_encounters)-1)];
 	} 
 	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.BOSS) {
 		var _encounters = [
-			{}
+			{boss_1: [enemy_boss_placeholder]}, 
 		];
 		global.combat_reward = ENCOUNTER_REWARD.BOSS
 		return _encounters[irandom(array_length(_encounters)-1)];
@@ -181,6 +184,29 @@ function build_map() {
 	with (_l3[3]) {
 		_l4 = array_concat(_l4, connect_single_nodes([
 			{ node_type: map_easy_node, x_pos: _x + 380 }
+		]))
+	}
+	
+	// level 5 - 4 nodes
+	var _l5 = []
+	with (_l4[0]) {
+		_l5 = array_concat(_l4, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x - 350 }
+		]))
+	}
+	with (_l4[1]) {
+		_l5 = array_concat(_l4, connect_merged_nodes([
+			{ node_type: map_easy_node, x_pos: _x - 160, other_node: _l4[2] }
+		]))
+	}
+	with (_l4[2]) {
+		_l5 = array_concat(_l4, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x + 250 }
+		]))
+	}
+	with (_l4[3]) {
+		_l5 = array_concat(_l4, connect_single_nodes([
+			{ node_type: map_easy_node, x_pos: _x + 450 }
 		]))
 	}
 }

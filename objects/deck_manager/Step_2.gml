@@ -26,12 +26,17 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 		array_push(discard, discarded_card);
 	}
 
-	// decrement ritual
-	var _ritual = obj_player.status_effects.ritual - 10;
-	if (_ritual > 0) {
-		obj_player.status_effects.ritual = 10 + floor(_ritual * 0.75);
+	// decrement
+	with(obj_player) {
+		var _ritual = status_effects.ritual - 10;
+		if (_ritual > 0) {
+			status_effects.ritual = 10 + floor(_ritual * 0.75);
+		}
+		
+		status_effects.weak = max(0, status_effects.weak - 1)
+		status_effects.vulnerable = max(0, status_effects.vulnerable - 1)
 	}
-
+	
 	global.game_state = GAME_STATE.ENEMY_TURN;
 }
 

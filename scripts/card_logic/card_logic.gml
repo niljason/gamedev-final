@@ -49,22 +49,19 @@ function attack(damage) {
 
 	// Order:
 	// - pos, + str, - siphon, - weak, + vuln
-	damage = floor(damage * (1 - dmg_falloff * _idx));
-	damage += _status.strength;
-
-	var _siphon_stacks = _status.siphon;
-	if (_siphon_stacks > 0) {
-		damage = max(0, damage - _siphon_stacks);
-		_status.siphon = max(0, _siphon_stacks - 1);
-	}
+	damage = damage * (1 - dmg_falloff * _idx);
+	damage += max(0, _status.strength - _status.siphon);
+	_status.siphon = max(0, _status.siphon - 1);
 
 	if (_status.weak > 0) {
-		damage = floor(damage * weakness_mult);
+		damage *= weakness_mult;
 	}
 	
 	if(_status.vulnerable > 0) {
-		damage = floor(damage * vulnerable_mult);
+		damage *= vulnerable_mult;
 	}
+	
+	damage = floor(damage)
 
 	if (_target != undefined) {
 		var _enemy_block = _target.status_effects.block;

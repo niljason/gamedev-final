@@ -8,6 +8,6 @@ moveset = [
 	{block: 20, pull: 1}, // implement sharpen here
 	{pull: 1, name: "statuses", statuses: 
 		[{ name: "vulnerable", value: 2, targets: { enemy: false, all_enemies: false, player: true }}]
-	}, // applied but no effect
+	},
 	{pull: 1} // sharpen
 ]

@@ -76,17 +76,13 @@ function enemy_turn(_move, _actions) {
 
 		switch (_action) {
 			case "attack":
-				var _damage = calculate_damage(_value);
+				var _damage = calculate_enemy_damage(_value);
 				if (status_effects.siphon > 0) {
 					// need to decrement siphon here because calculation is read only
 					status_effects.siphon -= 1;
 				}
 				// naive multiplication of damage
 				_damage *= _value.hits;
-				
-				if(obj_player.status_effects.vulnerable > 0) {
-					_damage += 1.5	
-				}
 				
 				var _blocked = min(obj_player.status_effects.block, _damage);
 				_damage -= _blocked;
@@ -157,4 +153,25 @@ function enemy_move_up(_val) {
 	array_insert(global.enemy_instances, _idx - enemy_passed, global.target_enemy);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);	
+}
+
+// value is a struct with damage & hits
+// doesn't actually use hits though for display reasons
+// this function ONLY calculates the damage, doesn't modify anything
+// so siphon needs to be decremented in enemy logic
+function calculate_enemy_damage(_value) {
+	var weakness_mult = 0.75;
+	var vulnerable_mult = 1.5;
+	var _damage = _value.damage + status_effects.strength - status_effects.siphon;
+	if (_damage < 0) {
+		_damage = 0;
+	}
+	if (status_effects.weak > 0) {
+		_damage *= weakness_mult;
+	}
+	if (instance_exists(obj_player) && obj_player.status_effects.vulnerable > 0) {
+		_damage *= vulnerable_mult;
+	}
+	_damage = floor(_damage)
+	return _damage;
 }
