@@ -180,7 +180,7 @@ if (_hovered_entity != noone) {
 			// so adjust the x and go to a new column
 			if (_box_y >= room_height) {
 				_box_x += _x_direction * (_box_width + _x_offset)
-				_box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
+				_box_y = _hovered_card.y - _hovered_card.sprite_height / 2
 				_instance.y = _box_y
 				_instance.x = _box_x
 				_box_y += _instance.height + _y_offset
