@@ -1,38 +1,6 @@
 // description for enemies/yourself
 // card_description for hovering over card
 descriptions = {
-	intent: {
-		attack: {
-			title: "Attacking",
-			icon: noone,
-			description: "This enemy intends to attack."
-		},
-		block: {
-			title: "Blocking",
-			icon: noone,
-			description: "This enemy intends to put Status cards in your deck."
-		},
-		buff: {
-			title: "Buffing",
-			icon: noone,
-			description: "This enemy intends to apply a buff to itself."
-		},
-		debuff: {
-			title: "Debuffing",
-			icon: noone,
-			description: "This enemy intends to appy a debuff to you."
-		},
-		status: {
-			title: "Cards",
-			icon: noone,
-			description: "This enemy intends to put Status cards in your deck."
-		},
-		stun: {
-			title: "Stunned",
-			icon: noone,
-			description: "This enemy is stunned this turn!"
-		}
-	},
 	block: {
 		title: "Block",
 		icon: noone,
@@ -119,18 +87,69 @@ descriptions = {
 	}
 }
 
-description_instances = {}
+intent_descriptions = {
+	attack: {
+		title: "Attacking",
+		icon: noone,
+		description: "This enemy intends to attack."
+	},
+	block: {
+		title: "Blocking",
+		icon: noone,
+		description: "This enemy intends to block."
+	},
+	buff: {
+		title: "Buffing",
+		icon: noone,
+		description: "This enemy intends to use a buff."
+	},
+	debuff: {
+		title: "Debuff",
+		icon: noone,
+		description: "This enemy intends to debuff you."
+	},
+	buff_debuff: {
+		title: "Buffing & Debuffing",
+		icon: noone,
+		description: "This enemy intends to use a buff and debuff you."
+	},
+	cards: {
+		title: "Status Cards",
+		icon: noone,
+		description: "This enemy intends to put Status cards in your deck."
+	},
+	stun: {
+		title: "Stunned",
+		icon: noone,
+		description: "This enemy is stunned this turn!"
+	}
+}
 
+description_instances = {}
 names = struct_get_names(descriptions);
 
 // create instances for each description
 for (var i = 0; i < array_length(names); i++) {
-	status_name = names[i]
+	var _status_name = names[i]
 	var _box = instance_create_depth(x, y, 0, tooltip_hud)
-	var _title = struct_get(descriptions, status_name).title
-	var _desc = struct_get(descriptions, status_name).description
-	var _icon = struct_get(descriptions, status_name).icon
+	var _title = struct_get(descriptions, _status_name).title
+	var _desc = struct_get(descriptions, _status_name).description
+	var _icon = struct_get(descriptions, _status_name).icon
 	var _x_val = -1
 	_box.reset_text(_title, _desc, _icon, _x_val)
-	struct_set(description_instances, status_name, _box)
+	struct_set(description_instances, _status_name, _box)
+}
+
+intent_description_instances = {}
+intent_names = struct_get_names(intent_descriptions);
+
+for (var i = 0; i < array_length(intent_names); i++) {
+	var _intent_name = intent_names[i]
+	var _box = instance_create_depth(x, y, 0, tooltip_hud)
+	var _title = struct_get(intent_descriptions, _intent_name).title
+	var _desc = struct_get(intent_descriptions, _intent_name).description
+	var _icon = struct_get(intent_descriptions, _intent_name).icon
+	var _x_val = -1
+	_box.reset_text(_title, _desc, _icon, _x_val)
+	struct_set(intent_description_instances, _intent_name, _box)
 }

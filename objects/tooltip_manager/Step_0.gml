@@ -11,6 +11,11 @@ for (var i = 0; i < array_length(_status_names); i++) {
 	struct_get(description_instances, _status_names[i]).visible = false
 }
 
+var _intent_names = struct_get_names(intent_description_instances)
+for (var i = 0; i < array_length(_intent_names); i++) {
+	struct_get(intent_description_instances, _intent_names[i]).visible = false
+}
+
 var _box_width = 340
 var _x_offset = 8
 var _y_offset = 16
@@ -34,8 +39,58 @@ if (_hovered_entity != noone) {
 		_box_x -= _box_width
 	}
 	
-	// specific code for enemy intent
+	// is this entity an enemy?
 	if (object_is_ancestor(_hovered_entity.object_index, enemy_base)) {
+		// get the moveset of the enemy
+		var _move = _hovered_entity.moveset[_hovered_entity.move_index];
+		// if there are statuses, must iterate through status and look at the targets
+		var _move_names = struct_get_names(_move);
+		for (var i = 0; i < array_length(_move_names); i++) {
+			var _move_name = _move_names[i]
+			if (_move_name == "statuses") {
+				var _targets_player = false
+				var _targets_enemies = false
+				var _targets_both = false
+				for (var j = 0; j < array_length(_move.statuses); j++) {
+					var _targets = _move.statuses[j].targets
+					if (_targets.player) {
+						_targets_player = true;
+					}
+					if (_targets.enemy or _targets.all_enemies) {
+						_targets_enemies = true;
+					}
+				}
+				_targets_both = _targets_player and _targets_enemies
+				if (_targets_both) {
+					_move_name = "buff_debuff"
+				} else if (_targets_player) {
+					_move_name = "debuff"
+				} else if (_targets_enemies) {
+					_move_name = "buff"
+				}
+			}
+			var _instance = struct_get(intent_description_instances, _move_name)
+
+			_instance.x = _box_x
+			_instance.y = _box_y
+
+			var _description = struct_get(intent_descriptions, _move_name)
+			_instance.reset_text(_description.title, _description.description, _description.icon, -1)
+			// now increment the y by the height of this instance plus some offset for the next box
+			
+			_instance.visible = true
+			_box_y += _instance.height + _y_offset
+			
+			// this might overflow to the cards in the hand, so we have to look at the y value of the hand
+			// and adjust the x to show the box in another column if there's too many statuses
+			if (_box_y >= deck_manager.hand_y - base_card.sprite_height) {
+				_box_x += _x_direction * (_box_width + _x_offset)
+				_box_y = _hovered_entity.y - _hovered_entity.sprite_height / 2
+				_instance.y = _box_y
+				_instance.x = _box_x
+				_box_y += _instance.height + _y_offset
+			}
+		}
 	}
 	
 	for (var i = 0; i < array_length(_status_names); i++) {
