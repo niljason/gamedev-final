@@ -1,5 +1,3 @@
-print("game manager create")
-
 global.card_width = 256;
 global.card_height = 256;
 global.card_offset = -64;
@@ -9,11 +7,8 @@ global.current_encounter = undefined
 randomize()
 build_map()
 
-
-print("adding fonts")
 global.game_font = font_add("Roboto-Medium.ttf", 18, false, false, 32, 128);
 global.small_font = font_add("Roboto-Medium.ttf", 12, false, false, 32, 128);
-print("fonts added")
 
 font_enable_sdf(global.game_font, true);
 font_enable_sdf(global.small_font, true);
@@ -27,7 +22,7 @@ font_enable_effects(
 font_enable_effects(
 	global.small_font,
 	true,
-	{outlineEnable: true, outlineDistance: 1, outlineColour: c_dkgray}
+	{outlineEnable: true, outlineDistance: 1.5, outlineColour: c_black}
 );
 
 draw_set_font(global.game_font);
