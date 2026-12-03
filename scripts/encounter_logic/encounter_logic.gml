@@ -174,22 +174,22 @@ function build_map() {
 	var _l4 = []
 	with (_l3[0]) {
 		_l4 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[0] }
+			{ node_type: map_hard_node, x_pos: _x[0] }
 		]))
 	}
 	with (_l3[1]) {
 		_l4 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[2] }
+			{ node_type: map_hard_node, x_pos: _x[2] }
 		]))
 	}
 	with (_l3[2]) {
 		_l4 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[4] }
+			{ node_type: map_hard_node, x_pos: _x[4] }
 		]))
 	}
 	with (_l3[3]) {
 		_l4 = array_concat(_l4, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[5] }
+			{ node_type: map_hard_node, x_pos: _x[5] }
 		]))
 	}
 	
@@ -197,22 +197,22 @@ function build_map() {
 	var _l5 = []
 	with (_l4[0]) {
 		_l5 = array_concat(_l5, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[1] }
+			{ node_type: map_elite_node, x_pos: _x[1] }
 		]))
 	}
 	with (_l4[1]) {
 		_l5 = array_concat(_l5, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x[2], other_node: _l4[2] }
+			{ node_type: map_elite_node, x_pos: _x[2], other_node: _l4[2] }
 		]))
 	}
 	with (_l4[2]) {
 		_l5 = array_concat(_l5, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[4] }
+			{ node_type: map_hard_node, x_pos: _x[4] }
 		]))
 	}
 	with (_l4[3]) {
 		_l5 = array_concat(_l5, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[6] }
+			{ node_type: map_hard_node, x_pos: _x[6] }
 		]))
 	}
 	
@@ -220,23 +220,23 @@ function build_map() {
 	var _l6 = []
 	with (_l5[0]) {
 		_l6 = array_concat(_l6, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[0] }
+			{ node_type: map_hard_node, x_pos: _x[0] }
 		]))
 	}
 	with (_l5[1]) {
 		_l6 = array_concat(_l6, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[1] },
-			{ node_type: map_easy_node, x_pos: _x[2] }
+			{ node_type: map_hard_node, x_pos: _x[1] },
+			{ node_type: map_elite_node, x_pos: _x[2] }
 		]))
 	}
 	with (_l5[2]) {
 		_l6 = array_concat(_l6, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x[4], other_node: _l5[3] }
+			{ node_type: map_elite_node, x_pos: _x[4], other_node: _l5[3] }
 		]))
 	}
 	with (_l5[3]) {
 		_l6 = array_concat(_l6, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[7] }
+			{ node_type: map_elite_node, x_pos: _x[7] }
 		]))
 	}
 	
@@ -244,27 +244,27 @@ function build_map() {
 	var _l7 = []
 	with (_l6[0]) {
 		_l7 = array_concat(_l7, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[1] }
+			{ node_type: map_hard_node, x_pos: _x[1] }
 		]))
 	}
 	with (_l6[1]) {
 		_l7 = array_concat(_l7, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x[2], other_node: _l6[2] }
+			{ node_type: map_hard_node, x_pos: _x[2], other_node: _l6[2] }
 		]))
 	}
 	with (_l6[2]) {
 		_l7 = array_concat(_l7, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[3] }
+			{ node_type: map_elite_node, x_pos: _x[3] }
 		]))
 	}
 	with (_l6[3]) {
 		_l7 = array_concat(_l7, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[5] }
+			{ node_type: map_hard_node, x_pos: _x[5] }
 		]))
 	}
 	with (_l6[4]) {
 		_l7 = array_concat(_l7, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[7] }
+			{ node_type: map_elite_node, x_pos: _x[7] }
 		]))
 	}
 	
