@@ -75,7 +75,7 @@ if (_hovered_entity != noone) {
 				print("!!!!!!!!!!!!!!!!!")
 				print("!!!!!!!!!!!!!!!!!")
 				print("Something is wrong with the move names. Did you forget to remove the 'name' field? or is the moveset name different than what was expected?")
-				print("!!!!!!!!!!!!!!!!!")
+				print("Bad name: " + string(_move_name))
 				print("!!!!!!!!!!!!!!!!!")
 				print("!!!!!!!!!!!!!!!!!")
 				print("!!!!!!!!!!!!!!!!!")
@@ -158,32 +158,70 @@ if (_hovered_entity != noone) {
 	for (var i = 0; i < array_length(_effects); i++) {
 		if (struct_exists(_effects[i], "statuses")) {
 			_statuses = _effects[i].statuses
-		}
-	}
-	for (var i = 0; i < array_length(_statuses); i++) {
-		// if we actually have a description for the status effect (mostly cuz it's incomplete rn)
-		if (struct_exists(description_instances, _statuses[i].name)) {
-			// now set the x y positions of the instance
-			// also change the description to the enemy version
-			var _instance = struct_get(description_instances, _statuses[i].name)
-			_instance.x = _box_x
-			_instance.y = _box_y
+			for (var j = 0; j < array_length(_statuses); j++) {
+				// if we actually have a description for the status effect (mostly cuz it's incomplete rn)
+				if (struct_exists(description_instances, _statuses[j].name)) {
+					// now set the x y positions of the instance
+					// also change the description to the enemy version
+					var _instance = struct_get(description_instances, _statuses[j].name)
+					_instance.x = _box_x
+					_instance.y = _box_y
 
-			var _description = struct_get(descriptions, _statuses[i].name)
-			_instance.reset_text(_description.title, _description.card_description, _description.icon, 0)
-			// now increment the y by the height of this instance plus some offset for the next box
+					var _description = struct_get(descriptions, _statuses[j].name)
+					_instance.reset_text(_description.title, _description.card_description, _description.icon, 0)
+					// now increment the y by the height of this instance plus some offset for the next box
 
-			_instance.visible = true
-			_box_y += _instance.height + _y_offset
+					_instance.visible = true
+					_box_y += _instance.height + _y_offset
 			
-			// might overflow to more than room height and be invisible
-			// so adjust the x and go to a new column
-			if (_box_y >= room_height) {
-				_box_x += _x_direction * (_box_width + _x_offset)
-				_box_y = _hovered_card.y - _hovered_card.sprite_height / 2
-				_instance.y = _box_y
+					// might overflow to more than room height and be invisible
+					// so adjust the x and go to a new column
+					if (_box_y >= room_height) {
+						_box_x += _x_direction * (_box_width + _x_offset)
+						_box_y = _hovered_card.y - _hovered_card.sprite_height / 2
+						_instance.y = _box_y
+						_instance.x = _box_x
+						_box_y += _instance.height + _y_offset
+					}
+				}
+			}
+		} else {
+			var _effect_names = struct_get_names(_effects[i]);
+			for (var j = 0; j < array_length(_effect_names); j++) {
+				if (_effect_names[j] == "attack" || _effect_names[j] == "draw") {
+					continue
+				}
+				var _instance = struct_get(description_instances, _effect_names[j])
+				if (!struct_exists(description_instances, _effect_names[j])) {
+					print("!!!!!!!!!!!!!!!!!")
+					print("!!!!!!!!!!!!!!!!!")
+					print("!!!!!!!!!!!!!!!!!")
+					print("Something is wrong with the effect names. Is the effect supposed to have a tooltip (attack doesn't)? Did you add a tooltip to tooltip manager?")
+					print("Bad name: " + string(_effect_names[j]));
+					print("!!!!!!!!!!!!!!!!!")
+					print("!!!!!!!!!!!!!!!!!")
+					print("!!!!!!!!!!!!!!!!!")
+				}
+			
 				_instance.x = _box_x
+				_instance.y = _box_y
+
+				var _description = struct_get(descriptions, _effect_names[j])
+				_instance.reset_text(_description.title, _description.card_description, _description.icon, 0)
+				// now increment the y by the height of this instance plus some offset for the next box
+
+				_instance.visible = true
 				_box_y += _instance.height + _y_offset
+			
+				// might overflow to more than room height and be invisible
+				// so adjust the x and go to a new column
+				if (_box_y >= room_height) {
+					_box_x += _x_direction * (_box_width + _x_offset)
+					_box_y = _hovered_card.y - _hovered_card.sprite_height / 2
+					_instance.y = _box_y
+					_instance.x = _box_x
+					_box_y += _instance.height + _y_offset
+				}
 			}
 		}
 	}
