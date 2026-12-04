@@ -1,3 +1,7 @@
+if (global.game_state != GAME_STATE.MAP) {
+	exit;
+}
+
 var _hover = hover();
 visitable()
 

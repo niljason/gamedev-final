@@ -14,7 +14,7 @@ enum ENCOUNTER_EVENT {
 	COUNT
 }
 
-global.event = 0
+global.event = ENCOUNTER_EVENT.NONE
 global.enemy_types = [];
 global.enemy_instances = [];
 global.target_enemy = undefined;

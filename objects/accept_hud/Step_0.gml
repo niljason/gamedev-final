@@ -1,3 +1,7 @@
+if(global.game_state != GAME_STATE.END_BATTLE or global.event == ENCOUNTER_EVENT.NONE) {
+	exit
+}
+
 event_inherited();
 
 hud_x = display_get_gui_width() / 2 + gui_x_offset;

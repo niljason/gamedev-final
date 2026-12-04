@@ -15,11 +15,6 @@ function start_combat(_encounter) {
 	}
 }
 
-function start_event(_event) {
-	global.game_state = GAME_STATE.END_BATTLE
-	global.event = _event
-}
-
 function end_combat() {
 	global.game_state = GAME_STATE.END_BATTLE
 	global.target_enemy = undefined
@@ -173,7 +168,7 @@ function build_map() {
 	var _l2 = []
 	with (_l1[0]) {
 		_l2 = array_concat(_l2, connect_single_nodes([
-			{ node_type: map_event_node, x_pos: _x[0] },
+			{ node_type: map_easy_node, x_pos: _x[0] },
 			{ node_type: map_easy_node, x_pos: _x[1] }
 		]))
 	}

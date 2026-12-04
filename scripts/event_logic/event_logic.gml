@@ -12,7 +12,16 @@ function accept_handling(){
 	}
 }
 
+function start_event(_event) {
+	global.game_state = GAME_STATE.END_BATTLE
+	global.event = _event
+}
+
 function end_event() {
-	global.event = 0
+	global.event = ENCOUNTER_EVENT.NONE
 	global.game_state = GAME_STATE.MAP
+	
+	with (map_node) {
+		y = ystart
+	}
 }
