@@ -48,7 +48,8 @@ function get_damage(_base_damage) {
 	var _target = global.target_enemy;
 	var _status = obj_player.status_effects;
 	var _idx = array_get_index(global.enemy_instances, _target);
-	var _damage = _base_damage
+	print(string(_base_damage))
+	var _damage = _base_damage.damage
 	// Order:
 	// additive effects like strength/siphon, then multiplicative effects like weak/vuln
 	_damage += max(0, _status.strength - _status.siphon);
@@ -64,7 +65,7 @@ function get_damage(_base_damage) {
 	_damage *= (1 - dmg_falloff * _idx);
 	
 	_damage = floor(_damage)
-	return _damage
+	return _damage * _base_damage.hits
 }
 
 

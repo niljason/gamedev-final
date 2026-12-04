@@ -73,14 +73,18 @@ function add_card(_card) {
 	array_push(global.base_deck, instance_create_depth(draw_pile_hud.x, -200, 0, _card))
 }
 
+// originally selects 3 unique cards, too buggy though
 function reward_selection(_rarity) {
 	var _selection = []
 	
 	while(array_length(_selection)<3) {
 		var _card = generate_card(_rarity)
+		array_push(_selection, _card)
+		/*
 		if(!array_contains(_selection, _card)) {
 			array_push(_selection, _card)
 		}
+		*/
 	}
 	
 	return _selection
