@@ -7,7 +7,9 @@ base_text = text
 
 card_effects = [
 	{
-		draw: 3,
+		draw: 3
+	},
+	{
 		statuses: [{
 			name: "ritual",
 			value: 1,

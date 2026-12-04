@@ -6,8 +6,8 @@ text = "Gain 6 block and 1 Ritual";
 base_text = text
 
 card_effects = [
+		{block: 6},
 	{
-		block: 6,
 		statuses: [{
 			name: "ritual",
 			value: 1,

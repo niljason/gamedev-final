@@ -6,8 +6,8 @@ text = "Deal 13 damage. Apply 2 Siphon";
 base_text = text
 
 card_effects = [
+		{attack: {damage:13, hits: 1}},
 	{
-		attack: {damage:13, hits: 1},
 		statuses: [{
 			name: "siphon",
 			value: 2,
