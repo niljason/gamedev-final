@@ -8,12 +8,12 @@
   "name":"a_strike",
   "overriddenProperties":[],
   "parent":{
-    "name":"attack_cards",
-    "path":"folders/Objects/cards/attack_cards.yy",
+    "name":"starter_cards",
+    "path":"folders/Objects/cards/player_cards/starter_cards.yy",
   },
   "parentObjectId":{
-    "name":"base_card_attack",
-    "path":"objects/base_card_attack/base_card_attack.yy",
+    "name":"base_starter_card",
+    "path":"objects/base_starter_card/base_starter_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

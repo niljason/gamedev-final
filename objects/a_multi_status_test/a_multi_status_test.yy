@@ -8,12 +8,12 @@
   "name":"a_multi_status_test",
   "overriddenProperties":[],
   "parent":{
-    "name":"status_cards",
-    "path":"folders/Objects/cards/status_cards.yy",
+    "name":"skill_cards",
+    "path":"folders/Objects/cards/player_cards/skill_cards.yy",
   },
   "parentObjectId":{
-    "name":"base_card_skill",
-    "path":"objects/base_card_skill/base_card_skill.yy",
+    "name":"base_player_card",
+    "path":"objects/base_player_card/base_player_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

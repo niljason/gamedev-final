@@ -8,12 +8,12 @@
   "name":"a_weak_test",
   "overriddenProperties":[],
   "parent":{
-    "name":"status_cards",
-    "path":"folders/Objects/cards/status_cards.yy",
+    "name":"skill_cards",
+    "path":"folders/Objects/cards/player_cards/skill_cards.yy",
   },
   "parentObjectId":{
-    "name":"base_card_skill",
-    "path":"objects/base_card_skill/base_card_skill.yy",
+    "name":"base_rare_card",
+    "path":"objects/base_rare_card/base_rare_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
