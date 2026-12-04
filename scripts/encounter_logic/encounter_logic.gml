@@ -15,6 +15,11 @@ function start_combat(_encounter) {
 	}
 }
 
+function start_event(_event) {
+	global.game_state = GAME_STATE.END_BATTLE
+	global.event = _event
+}
+
 function end_combat() {
 	global.game_state = GAME_STATE.END_BATTLE
 	global.target_enemy = undefined
@@ -100,7 +105,10 @@ function get_rarity_pool(_rarity) {
 }
 
 function random_encounter(_id) {
-	 if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
+	if(_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EVENT) {
+		return irandom_range(1, ENCOUNTER_EVENT.COUNT-1)
+	} 
+	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
 		var _encounters = [
 			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
 			{two_puffs: [enemy_warrior_puff, enemy_wizard_puff]},
@@ -165,7 +173,7 @@ function build_map() {
 	var _l2 = []
 	with (_l1[0]) {
 		_l2 = array_concat(_l2, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[0] },
+			{ node_type: map_event_node, x_pos: _x[0] },
 			{ node_type: map_easy_node, x_pos: _x[1] }
 		]))
 	}
@@ -311,18 +319,18 @@ function build_map() {
 	var _l8 = []
 	with (_l7[0]) {
 		_l8 = array_concat(_l8, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x[2], other_node: _l7[1]}
+			{ node_type: map_campfire_node, x_pos: _x[2], other_node: _l7[1]}
 		]))
 	}
 	with (_l7[2]) {
 		_l8 = array_concat(_l8, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[3] }, 
-			{ node_type: map_easy_node, x_pos: _x[4] },
+			{ node_type: map_campfire_node, x_pos: _x[3] }, 
+			{ node_type: map_campfire_node, x_pos: _x[4] },
 		]))
 	}
 	with (_l7[3]) {
 		_l8 = array_concat(_l8, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x[6], other_node: _l7[4] }
+			{ node_type: map_campfire_node, x_pos: _x[6], other_node: _l7[4] }
 		]))
 	}
 	

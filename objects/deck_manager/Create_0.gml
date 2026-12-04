@@ -143,11 +143,24 @@ function move_reward_states(_selected_index) {
 	// don't delete the instance that got selected
 	for (var i = 0; i < array_length(selection); i++) {
 		if (i != _selected_index) {
-			print("destroying " + string(selection[i]) + " which is the " + string(i) + "th card reward")
 			instance_destroy(selection[i])
-		} else {
-			print("instance " + string(selection[i]) + " was added to the deck")
-		}
+		} 
 	}
 	selection = []
+}
+
+function display_event() {
+	if(global.event == ENCOUNTER_EVENT.CAMPFIRE) {
+		draw_sprite_ext(
+		spr_campfire,
+		0,
+		display_get_gui_width() / 2 + 228,
+		display_get_gui_height() / 2,
+		2,
+		2,
+		0,
+		c_white,
+		1
+	);
+	}
 }

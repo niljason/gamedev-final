@@ -1,0 +1,9 @@
+if(global.game_state != GAME_STATE.END_BATTLE or global.event == ENCOUNTER_EVENT.NONE) {
+	exit
+}
+
+event_inherited();
+draw_text(hud_x, hud_y, "ACCEPT");
+draw_set_halign(fa_left); 
+draw_set_valign(fa_top);
+

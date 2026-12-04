@@ -1,11 +1,20 @@
 enum ENCOUNTER_DIFFICULTY {
 	TEST,
+	EVENT,
 	EASY,
 	HARD,
 	ELITE,
 	BOSS
 }
 
+enum ENCOUNTER_EVENT {
+	NONE,
+	CAMPFIRE,
+	// build upon
+	COUNT
+}
+
+global.event = 0
 global.enemy_types = [];
 global.enemy_instances = [];
 global.target_enemy = undefined;
