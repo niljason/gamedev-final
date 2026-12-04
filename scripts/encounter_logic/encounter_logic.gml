@@ -39,6 +39,13 @@ function end_combat() {
 		reward_state = REWARD_STATE.CARD1
 	}
 	
+	with(obj_player) {
+		var _status = struct_get_names(status_effects)
+		for (var i = 0; i < array_length(_names); i++) {
+			status_effects._status[i] = 0
+		}
+	}
+	
 	with (map_node) {
 		y = ystart
 	}
