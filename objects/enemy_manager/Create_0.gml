@@ -20,3 +20,8 @@ enum ENCOUNTER_REWARD {
 }
 global.combat_reward = 0
 combat_state = false
+
+var _all_objects = asset_get_ids(asset_object)
+common = is_rarity(_all_objects, base_common_card)
+uncommon = is_rarity(_all_objects, base_uncommon_card)
+rare = is_rarity(_all_objects, base_rare_card)

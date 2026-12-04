@@ -41,7 +41,7 @@ var _skills = [
 	a_block, a_covet, a_prepare, a_rites_of_passage
 ]
 
-for(var i = 0; i<array_length(_attacks); i++) {
+for(var i = 0; i<array_length(_skills); i++) {
 	asset_add_tags(_skills[i], "skill", asset_object)
 }
 

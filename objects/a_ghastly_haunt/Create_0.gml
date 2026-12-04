@@ -3,6 +3,7 @@ event_inherited();
 energy = 1;
 name = "Ghastly Haunt";
 text = "Deal 13 damage. Apply 2 Siphon";
+base_text = text
 
 card_effects = [
 	{

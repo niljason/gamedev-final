@@ -3,6 +3,7 @@ event_inherited();
 energy = 1;
 name = "Rites of Passage";
 text = "Gain 3 Ritual. Draw 3 cards";
+base_text = text
 
 card_effects = [
 	{

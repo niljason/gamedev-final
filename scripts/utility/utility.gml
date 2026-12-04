@@ -16,7 +16,7 @@ function hover() {
 }
 
 function weighted_choose(_odds) {
-	var _random = irandom(100)
+	var _random = irandom_range(1, 100)
 	var _sum = 0
 	for(var i = 0; i<array_length(_odds); i++) {
 		_sum += _odds[i]

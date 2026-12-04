@@ -3,6 +3,7 @@ event_inherited();
 energy = 1;
 name = "Possess";
 text = "Deal 9 damage. Gain 9 Block and 2 Ritual";
+base_text = text
 
 card_effects = [
 	{

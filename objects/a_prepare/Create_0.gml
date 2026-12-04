@@ -3,6 +3,7 @@ event_inherited();
 energy = 1;
 name = "Prepare";
 text = "Gain 6 block and 1 Ritual";
+base_text = text
 
 card_effects = [
 	{

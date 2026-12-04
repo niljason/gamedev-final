@@ -43,9 +43,8 @@ function end_combat() {
 	}
 	
 	// currently just gives you two cards right away
-	// 
-	array_push(global.base_deck, reward_combat())
-	array_push(global.base_deck, reward_combat())
+	add_card(reward_combat())
+	add_card(reward_combat())
 }
 
 function reward_combat() {
@@ -64,6 +63,10 @@ function reward_combat() {
 	}	
 }
 
+function add_card(_card) {
+	array_push(global.base_deck, instance_create_depth(draw_pile_hud.x, -200, 0, _card))
+}
+
 function reward_selection(_rarity) {
 	var _selection = []
 	
@@ -74,21 +77,17 @@ function reward_selection(_rarity) {
 		}
 	}
 	
+	return _selection
 }
 
 function generate_card(_rarity) {
-	var _all_objects = asset_get_ids(asset_object)
-	var _common = is_rarity(_all_objects, base_common_card)
-	var _uncommon = is_rarity(_all_objects, base_uncommon_card)
-	var _rare = is_rarity(_all_objects, base_rare_card)
-	
 	switch _rarity {
 		case CARD_RARITY.COMMON: 
-			return _common[irandom(array_length(_common))]
+			return common[irandom(array_length(common)-1)]
 		case CARD_RARITY.UNCOMMON:
-			return _uncommon[irandom(array_length(_uncommon))]
+			return uncommon[irandom(array_length(uncommon)-1)]
 		case CARD_RARITY.RARE:
-			return _rare[irandom(array_length(_rare))]
+			return rare[irandom(array_length(rare)-1)]
 		default:
 			print("ERROR IN CARD GEN")
 	}

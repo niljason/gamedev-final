@@ -13,6 +13,7 @@ for (var i = 0; i < 5; i++) {
 	var _block = instance_create_depth(_deckx, -200, 0, a_block);
 	array_push(global.base_deck, _block);
 	
+	/*
 	var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
 	array_push(global.base_deck, _draw);
 	var _weak = instance_create_depth(_deckx, -200, 0, a_weak_test)
@@ -30,7 +31,6 @@ for (var i = 0; i < 5; i++) {
 	var push = instance_create_depth(_deckx, -200, 0, a_push_test);
 	array_push(global.base_deck, push);
 		/* testing card effects
-
 	*/
 
 }
