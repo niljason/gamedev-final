@@ -3,13 +3,11 @@ event_inherited();
 energy = 1;
 name = "Covet";
 text = "Gain 7 Block. Apply 1 Siphon. Pull 1";
-base_text = text
 
 card_effects = [
 	{block: 7},
 	{pull: 1},
 	{
-
 		statuses: [{
 				name: "siphon",
 				value: 1,

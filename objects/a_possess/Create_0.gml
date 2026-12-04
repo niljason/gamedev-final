@@ -2,8 +2,6 @@
 event_inherited();
 energy = 1;
 name = "Possess";
-text = "Deal 9 damage. Gain 9 Block and 2 Ritual";
-base_text = text
 
 card_effects = [
 		{attack: {damage:9, hits: 1}},
@@ -17,3 +15,6 @@ card_effects = [
 		}]
 	}
 ];
+
+text = $"Deal {card_effects[0].attack.damage} damage. Gain 9 Block and 2 Ritual.";
+base_text = "Deal X damage. Gain 9 Block and 2 Ritual.";

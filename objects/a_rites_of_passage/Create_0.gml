@@ -3,7 +3,6 @@ event_inherited();
 energy = 1;
 name = "Rites of Passage";
 text = "Gain 3 Ritual. Draw 3 cards";
-base_text = text
 
 card_effects = [
 	{
@@ -12,7 +11,7 @@ card_effects = [
 	{
 		statuses: [{
 			name: "ritual",
-			value: 1,
+			value: 3,
 			targets: {player: true, enemy: false, all_enemies: false},
 		}]
 	}

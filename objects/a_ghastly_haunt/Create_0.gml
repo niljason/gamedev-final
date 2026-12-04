@@ -2,11 +2,10 @@
 event_inherited();
 energy = 1;
 name = "Ghastly Haunt";
-text = "Deal 13 damage. Apply 2 Siphon";
-base_text = text
+
 
 card_effects = [
-		{attack: {damage:13, hits: 1}},
+	{attack: {damage:13, hits: 1}},
 	{
 		statuses: [{
 			name: "siphon",
@@ -15,3 +14,6 @@ card_effects = [
 		}]
 	}
 ];
+
+text = $"Deal {card_effects[0].attack.damage} damage. Apply 2 Siphon.";
+base_text = "Deal X damage. Apply 2 Siphon."
