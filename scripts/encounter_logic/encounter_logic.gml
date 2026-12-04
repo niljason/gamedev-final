@@ -53,15 +53,14 @@ function end_combat() {
 }
 
 function reward_combat() {
-	var _rarities = [CARD_RARITY.COMMON, CARD_RARITY.UNCOMMON, CARD_RARITY.RARE]
 	var _standard_odds = [60, 30, 10]
 	var _elite_odds = [40, 40, 20]
 
 	switch (global.combat_reward) {
 		case ENCOUNTER_REWARD.STANDARD:
-			return reward_selection(_rarities[weighted_choose(_standard_odds)])
+			return reward_selection(_standard_odds)
 		case ENCOUNTER_REWARD.ELITE:
-			return reward_selection(_rarities[weighted_choose(_elite_odds)])
+			return reward_selection(_elite_odds)
 		case ENCOUNTER_REWARD.BOSS:
 			print("end game")
 			return []
@@ -76,40 +75,41 @@ function add_card(_card) {
 }
 
 // originally selects 3 unique cards, too buggy though
-function reward_selection(_rarity) {
+function reward_selection(_odds) {
+	var _rarities = [CARD_RARITY.COMMON, CARD_RARITY.UNCOMMON, CARD_RARITY.RARE]
 	var _selection = []
-	
 	while(array_length(_selection)<3) {
-		var _card = generate_card(_rarity)
-		array_push(_selection, _card)
-		/*
+		var _card = generate_card(_rarities[weighted_choose(_odds)])
 		if(!array_contains(_selection, _card)) {
 			array_push(_selection, _card)
 		}
-		*/
 	}
 	
 	return _selection
 }
 
 function generate_card(_rarity) {
-	var _pool = []
-	switch (_rarity) {
-		case CARD_RARITY.COMMON:   
-			_pool = global.common
-			break
-		case CARD_RARITY.UNCOMMON: 
-			_pool = global.uncommon
-			break;
-		case CARD_RARITY.RARE:     
-			_pool = global.rare 
-			break
-		default:
-			print("ERROR IN CARD GEN: " + string(_rarity))
-			return undefined
+	var _pool = get_rarity_pool(_rarity)
+	
+	if (array_length(_pool) == 0) {
+		return undefined
 	}
 	
 	return _pool[irandom(array_length(_pool) - 1)]
+}
+
+function get_rarity_pool(_rarity) {
+	switch (_rarity) {
+		case CARD_RARITY.COMMON:
+			return global.common
+		case CARD_RARITY.UNCOMMON: 
+			return global.uncommon
+		case CARD_RARITY.RARE: 
+			return global.rare
+		default:
+			print("ERROR IN GET RARITY: " + string(_rarity))
+			return []
+	}
 }
 
 function random_encounter(_id) {
