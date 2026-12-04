@@ -177,6 +177,24 @@ function pull(_val) {
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
 }
 
+function reset_status() {
+	with(obj_player) {
+			status_effects = {
+			block: 0,
+			strength: 0,
+			siphon: 0,
+			weak: 0,
+			ritual: 0,
+			vulnerable: 0,
+			freeze: 0,
+			shackled: 0,
+			extra_turn: 0,
+			flames_of_hell: 0,
+		};
+	}
+	
+}
+
 function is_rarity(_list, _rarity) {
 	var _arr = []
 	for(var i = 0; i<array_length(_list); i++) {
