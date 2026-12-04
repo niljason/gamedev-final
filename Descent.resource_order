@@ -29,6 +29,7 @@
     {"name":"a_pull_test","order":1,"path":"objects/a_pull_test/a_pull_test.yy",},
     {"name":"a_rare_1","order":8,"path":"objects/a_rare_1/a_rare_1.yy",},
     {"name":"a_rare_2","order":9,"path":"objects/a_rare_2/a_rare_2.yy",},
+    {"name":"a_reaper","order":3,"path":"objects/a_reaper/a_reaper.yy",},
     {"name":"a_rites_of_passage","order":2,"path":"objects/a_rites_of_passage/a_rites_of_passage.yy",},
     {"name":"a_ritual_test","order":3,"path":"objects/a_ritual_test/a_ritual_test.yy",},
     {"name":"a_siphon_test","order":4,"path":"objects/a_siphon_test/a_siphon_test.yy",},
