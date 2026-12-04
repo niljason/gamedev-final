@@ -38,6 +38,12 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 	}
 	
 	global.game_state = GAME_STATE.ENEMY_TURN;
+} else if (global.game_state == GAME_STATE.END_BATTLE) {
+	if(reward_state == REWARD_STATE.CARD1 || reward_state == REWARD_STATE.CARD2) {
+		reward_state = REWARD_STATE.NONE	
+		reward_count++
+		handle_card_selection(reward_combat())
+	}
 }
 
 // check if the card instances need to be repositioned, which just means a card has been played/drawn/hovered

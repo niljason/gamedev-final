@@ -7,11 +7,12 @@ var _deckx = draw_pile_hud.x;
 for (var i = 0; i < 5; i++) {
 	// var _strike = instance_create_depth(_deckx, -200, 0, a_strike)
 	// tetsing
-	var _strike = instance_create_depth(_deckx, -200, 0, a_oneshot_test);
-	array_push(global.base_deck, _strike);
+	// teto???
+	var _oneshot = instance_create_depth(_deckx, -200, 0, a_oneshot_test);
+	array_push(global.base_deck, _oneshot);
 
 	var _block = instance_create_depth(_deckx, -200, 0, a_block);
-	array_push(global.base_deck, _block);
+	array_push(global.base_deck, _block.id);
 	
 	/*
 	var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
@@ -111,4 +112,42 @@ function draw_cards(num_cards) {
 		array_push(hand, next_card);
 		hand_needs_reposition = true;
 	}
+}
+
+function handle_card_selection(_card_types) {
+	var _gap = 480
+	var _startx = room_width / 2 - _gap
+	var _starty = room_height / 2
+	var _count = array_length(selection)
+	
+	for (var i = 0; i < array_length(_card_types); i++) {
+		var _x = _startx + _gap * i 
+		var _card = instance_create_depth(_x, room_height / 2, 0, _card_types[i]);
+		_card.selection_index = i
+		_card.in_card_reward = true
+		_card.image_xscale = 2
+		_card.image_yscale = 2
+		array_push(selection, _card)
+	}
+}
+
+function move_reward_states(_selected_index) {	
+	if (reward_count == 1) {
+		reward_state = REWARD_STATE.CARD2
+	}
+	if (reward_count == 2) {
+		global.game_state = GAME_STATE.MAP
+		reward_state = REWARD_STATE.NONE
+		reward_count = 0
+	}
+	// don't delete the instance that got selected
+	for (var i = 0; i < array_length(selection); i++) {
+		if (i != _selected_index) {
+			print("destroying " + string(selection[i]) + " which is the " + string(i) + "th card reward")
+			instance_destroy(selection[i])
+		} else {
+			print("instance " + string(selection[i]) + " was added to the deck")
+		}
+	}
+	selection = []
 }
