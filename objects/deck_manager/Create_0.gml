@@ -85,6 +85,7 @@ enum REWARD_STATE {
 	CARD2
 }
 reward_state = REWARD_STATE.NONE
+reward_count = 0
 selection = []
 
 function draw_cards(num_cards) {

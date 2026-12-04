@@ -102,9 +102,17 @@ function draw_card_selection(_selection) {
 			_card_scales[i] = lerp(_card_scales[i], _hover_scale, 0.2)
 			if(mouse_check_button_pressed(mb_left)) {
 				add_card(_selection[i])
-				global.game_state = GAME_STATE.MAP
-				reward_state = REWARD_STATE.NONE
-				selection = []
+				
+				if(reward_count == 1) {
+					reward_state = REWARD_STATE.CARD2
+					selection = []
+				}
+				if(reward_count == 2) {
+					global.game_state = GAME_STATE.MAP
+					reward_state = REWARD_STATE.NONE
+					selection = []
+					reward_count = 0
+				}
 			}
 		}
 		else {
