@@ -38,6 +38,20 @@
     {"name":"map","order":1,"path":"folders/Sprites/map.yy",},
   ],
   "ResourceOrderSettings":[
+    {"name":"a_multi_status_test","order":1,"path":"objects/a_multi_status_test/a_multi_status_test.yy",},
+    {"name":"spr_attack","order":1,"path":"sprites/spr_attack/spr_attack.yy",},
+    {"name":"spr_enemy_armored","order":3,"path":"sprites/spr_enemy_armored/spr_enemy_armored.yy",},
+    {"name":"spr_enemy_status","order":2,"path":"sprites/spr_enemy_status/spr_enemy_status.yy",},
+    {"name":"spr_enemy_strengthen","order":1,"path":"sprites/spr_enemy_strengthen/spr_enemy_strengthen.yy",},
+    {"name":"spr_energy","order":4,"path":"sprites/spr_energy/spr_energy.yy",},
+    {"name":"spr_hud_circle","order":3,"path":"sprites/spr_hud_circle/spr_hud_circle.yy",},
+    {"name":"spr_hud_rectangle","order":2,"path":"sprites/spr_hud_rectangle/spr_hud_rectangle.yy",},
+    {"name":"spr_hud_target","order":1,"path":"sprites/spr_hud_target/spr_hud_target.yy",},
+    {"name":"spr_ritual","order":2,"path":"sprites/spr_ritual/spr_ritual.yy",},
+    {"name":"spr_siphon","order":5,"path":"sprites/spr_siphon/spr_siphon.yy",},
+    {"name":"spr_slime","order":4,"path":"sprites/spr_slime/spr_slime.yy",},
+    {"name":"spr_warrior_puff","order":5,"path":"sprites/spr_warrior_puff/spr_warrior_puff.yy",},
+    {"name":"spr_weak","order":3,"path":"sprites/spr_weak/spr_weak.yy",},
     {"name":"a_block","order":1,"path":"objects/a_block/a_block.yy",},
     {"name":"a_draw_test","order":2,"path":"objects/a_draw_test/a_draw_test.yy",},
     {"name":"a_oneshot_test","order":3,"path":"objects/a_oneshot_test/a_oneshot_test.yy",},
@@ -69,5 +83,9 @@
     {"name":"spr_map_elite","order":4,"path":"sprites/spr_map_elite/spr_map_elite.yy",},
     {"name":"spr_map_hard","order":3,"path":"sprites/spr_map_hard/spr_map_hard.yy",},
     {"name":"spr_map_token","order":2,"path":"sprites/spr_map_token/spr_map_token.yy",},
+<<<<<<< HEAD
+=======
+>>>>>>> eb0c125e975589b8058bd837168dde65a7a5735c
+>>>>>>> refs/remotes/origin/features/status-icons
   ],
 }
