@@ -6,16 +6,9 @@ function start_combat(_encounter) {
 	
 	global.enemy_types = struct_get(_encounter, _key[0]);
 	global.game_state = GAME_STATE.START_BATTLE
-	
-	with(deck_manager) {
-		draw = array_create(array_length(global.base_deck));
-		array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
-		array_shuffle_ext(draw);
-	}
-	
+
 	if (global.game_state == GAME_STATE.START_BATTLE and 
 		array_length(global.enemy_instances) != array_length(global.enemy_types)) {
-			
 		spawn_enemies();
 		enemy_manager.combat_state = true
 		global.target_enemy = global.enemy_instances[0];
@@ -25,7 +18,7 @@ function start_combat(_encounter) {
 function end_combat() {
 	global.game_state = GAME_STATE.END_BATTLE
 	global.target_enemy = undefined
-		
+
 	with(deck_manager) {
 		for(var i = 0; i<array_length(hand); i++) {
 			var _card = hand[i]
@@ -44,12 +37,6 @@ function end_combat() {
 	with (map_node) {
 		y = ystart
 	}
-	
-	// simply add 2 ranodm card
-	/*
-	add_card(reward_combat())
-	add_card(reward_combat())
-	*/
 }
 
 function reward_combat() {
@@ -71,7 +58,7 @@ function reward_combat() {
 }
 
 function add_card(_card) {
-	array_push(global.base_deck, instance_create_depth(draw_pile_hud.x, -200, 0, _card))
+	array_push(global.base_deck, _card)
 }
 
 // originally selects 3 unique cards, too buggy though
