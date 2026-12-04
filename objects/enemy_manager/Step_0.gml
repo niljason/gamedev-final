@@ -6,9 +6,9 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && global.enemy_actions_remaining
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 }
 
-if(combat_state) {
-	if(array_length(global.enemy_instances)==0) {
-		end_combat()	
+if (combat_state) {
+	if (array_length(global.enemy_instances) == 0) {
+		end_combat()
 		combat_state = false
 	}
 }

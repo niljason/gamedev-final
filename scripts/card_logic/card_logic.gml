@@ -4,6 +4,9 @@ function play_card(_effects) {
 		// gets the name of the field so there's no redundant "name" field
 		var _key = struct_get_names(_effects[i])[0];
 		switch (_key) {
+			case "heal":
+				heal(struct_get(_effects[i], _key));
+				break;
 			case "attack":
 				attack(struct_get(_effects[i], _key));
 				break;
@@ -65,13 +68,13 @@ function get_damage(_base_damage) {
 	_damage *= (1 - dmg_falloff * _idx);
 	
 	_damage = floor(_damage)
-	return _damage * _base_damage.hits
+	return _damage
 }
 
 
 function attack(_base_damage) {
 	var _target = global.target_enemy;
-	var _damage = get_damage(_base_damage)
+	var _damage = get_damage(_base_damage)  * _base_damage.hits
 	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 
 	if (_target != undefined) {
@@ -88,6 +91,12 @@ function attack(_base_damage) {
 			_target.state = ENEMY_STATE.DEAD;
 		}
 	}
+}
+
+function heal(_) {
+	var _target = global.target_enemy;
+	obj_player.hp += _target.status_effects.siphon
+	obj_player.hp = min(obj_player.hp, obj_player.max_hp)
 }
 
 function gain_block(_val) {
@@ -178,21 +187,10 @@ function pull(_val) {
 }
 
 function reset_status() {
-	with(obj_player) {
-			status_effects = {
-			block: 0,
-			strength: 0,
-			siphon: 0,
-			weak: 0,
-			ritual: 0,
-			vulnerable: 0,
-			freeze: 0,
-			shackled: 0,
-			extra_turn: 0,
-			flames_of_hell: 0,
-		};
+	var status_names = struct_get_names(obj_player.status_effects)
+	for (var i = 0; i < array_length(status_names); i++) {
+		struct_set(obj_player.status_effects, status_names[i], 0)
 	}
-	
 }
 
 function is_rarity(_list, _rarity) {
