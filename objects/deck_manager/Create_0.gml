@@ -48,6 +48,8 @@ turn_start_draw = 5;
 base_energy = 3;
 combat_energy = base_energy;
 energy_count = base_energy;
+
+
 enum GAME_STATE {
 	MAP,
 	START_BATTLE,
@@ -71,6 +73,19 @@ enum CARD_RARITY {
 	UNCOMMON,
 	RARE
 }
+
+var _all_objects = asset_get_ids(asset_object)
+global.common = is_rarity(_all_objects, base_common_card)
+global.uncommon = is_rarity(_all_objects, base_uncommon_card)
+global.rare = is_rarity(_all_objects, base_rare_card)
+
+enum REWARD_STATE {
+	NONE,
+	CARD1,
+	CARD2
+}
+reward_state = REWARD_STATE.NONE
+selection = []
 
 function draw_cards(num_cards) {
 	for (var i = 0; i < num_cards; i++) {

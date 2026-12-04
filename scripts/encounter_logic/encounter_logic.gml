@@ -23,7 +23,7 @@ function start_combat(_encounter) {
 }
 
 function end_combat() {
-	global.game_state = GAME_STATE.MAP
+	global.game_state = GAME_STATE.END_BATTLE
 	global.target_enemy = undefined
 		
 	with(deck_manager) {
@@ -36,31 +36,37 @@ function end_combat() {
 		hand = [];
 		discard = [];
 		exhaust = [];
+		reward_state = REWARD_STATE.CARD1
 	}
 	
 	with (map_node) {
 		y = ystart
 	}
 	
-	// currently just gives you two cards right away
+	// simply add 2 ranodm card
+	/*
 	add_card(reward_combat())
 	add_card(reward_combat())
+	*/
 }
 
 function reward_combat() {
+	var _rarities = [CARD_RARITY.COMMON, CARD_RARITY.UNCOMMON, CARD_RARITY.RARE]
 	var _standard_odds = [60, 30, 10]
 	var _elite_odds = [40, 40, 20]
-	
-	switch global.combat_reward {
+
+	switch (global.combat_reward) {
 		case ENCOUNTER_REWARD.STANDARD:
-			return generate_card(weighted_choose(_standard_odds))
+			return reward_selection(_rarities[weighted_choose(_standard_odds)])
 		case ENCOUNTER_REWARD.ELITE:
-			return generate_card(weighted_choose(_elite_odds))
+			return reward_selection(_rarities[weighted_choose(_elite_odds)])
 		case ENCOUNTER_REWARD.BOSS:
 			print("end game")
+			return []
 		default:
 			print("ERROR IN COMBAT REWARD")
-	}	
+			return []
+	}
 }
 
 function add_card(_card) {
@@ -81,19 +87,24 @@ function reward_selection(_rarity) {
 }
 
 function generate_card(_rarity) {
-	switch _rarity {
-		case CARD_RARITY.COMMON: 
-			return common[irandom(array_length(common)-1)]
-		case CARD_RARITY.UNCOMMON:
-			return uncommon[irandom(array_length(uncommon)-1)]
-		case CARD_RARITY.RARE:
-			return rare[irandom(array_length(rare)-1)]
+	var _pool = []
+	switch (_rarity) {
+		case CARD_RARITY.COMMON:   
+			_pool = global.common
+			break
+		case CARD_RARITY.UNCOMMON: 
+			_pool = global.uncommon
+			break;
+		case CARD_RARITY.RARE:     
+			_pool = global.rare 
+			break
 		default:
-			print("ERROR IN CARD GEN")
+			print("ERROR IN CARD GEN: " + string(_rarity))
+			return undefined
 	}
-
+	
+	return _pool[irandom(array_length(_pool) - 1)]
 }
-
 
 function random_encounter(_id) {
 	 if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
