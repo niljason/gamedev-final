@@ -1,11 +1,17 @@
 event_inherited();
 
-max_hp = 13
-hp = max_hp
+max_hp = 13;
+hp = max_hp;
 
 moveset = [
-	{ statuses: 
-		[{ name: "weak", value: 1, targets: { enemy: false, all_enemies: false, player: true }}]
+	{
+		statuses: [
+			{
+				name: "weak",
+				value: 1,
+				targets: {enemy: false, all_enemies: false, player: true},
+			}
+		],
 	},
-	{attack:  {damage: 10, hits: 1}}
-]
+	{attack: {damage: 10, hits: 1}}
+];

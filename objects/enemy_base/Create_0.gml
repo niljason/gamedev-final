@@ -18,7 +18,7 @@ status_effects = {
 	vulnerable: 0,
 };
 
-phase = 0
+phase = 0;
 state = ENEMY_STATE.IDLE;
 enum ENEMY_STATE {
 	IDLE,

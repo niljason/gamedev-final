@@ -1,4 +1,4 @@
 // Inherit the parent event
 event_inherited();
 
-rarity = CARD_RARITY.STARTER
+rarity = CARD_RARITY.STARTER;

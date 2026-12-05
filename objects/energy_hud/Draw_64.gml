@@ -1,5 +1,5 @@
-if(global.game_state == GAME_STATE.MAP or global.game_state == GAME_STATE.END_BATTLE) {
-	exit
+if (global.game_state == GAME_STATE.MAP || global.game_state == GAME_STATE.END_BATTLE) {
+	exit;
 }
 
 event_inherited();
