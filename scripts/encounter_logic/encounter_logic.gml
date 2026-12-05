@@ -41,66 +41,6 @@ function end_combat() {
 	}
 }
 
-function reward_combat() {
-	var _standard_odds = [60, 30, 10];
-	var _elite_odds = [40, 40, 20];
-
-	switch (global.combat_reward) {
-		case ENCOUNTER_REWARD.STANDARD:
-			return reward_selection(_standard_odds);
-		case ENCOUNTER_REWARD.ELITE:
-			return reward_selection(_elite_odds);
-		case ENCOUNTER_REWARD.BOSS:
-			print("end game");
-			return [];
-		default:
-			print("ERROR IN COMBAT REWARD");
-			return [];
-	}
-}
-
-function add_card(_card) {
-	array_push(global.base_deck, _card);
-}
-
-// originally selects 3 unique cards, too buggy though
-function reward_selection(_odds) {
-	var _rarities = [CARD_RARITY.COMMON, CARD_RARITY.UNCOMMON, CARD_RARITY.RARE];
-	var _selection = [];
-	while (array_length(_selection) < 3) {
-		var _card = generate_card(_rarities[weighted_choose(_odds)]);
-		if (!array_contains(_selection, _card)) {
-			array_push(_selection, _card);
-		}
-	}
-
-	return _selection;
-}
-
-function generate_card(_rarity) {
-	var _pool = get_rarity_pool(_rarity);
-
-	if (array_length(_pool) == 0) {
-		return undefined;
-	}
-
-	return _pool[irandom(array_length(_pool) - 1)];
-}
-
-function get_rarity_pool(_rarity) {
-	switch (_rarity) {
-		case CARD_RARITY.COMMON:
-			return global.common;
-		case CARD_RARITY.UNCOMMON:
-			return global.uncommon;
-		case CARD_RARITY.RARE:
-			return global.rare;
-		default:
-			print("ERROR IN GET RARITY: " + string(_rarity));
-			return [];
-	}
-}
-
 function random_encounter(_id) {
 	if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EVENT) {
 		return irandom_range(1, ENCOUNTER_EVENT.COUNT - 1);
@@ -166,7 +106,7 @@ function build_map() {
 			_l2,
 			connect_single_nodes(
 				[
-					{node_type: map_easy_node, x_pos: _x[0]},
+					{node_type: map_event_node, x_pos: _x[0]},
 					{node_type: map_easy_node, x_pos: _x[1]}
 				]
 			)

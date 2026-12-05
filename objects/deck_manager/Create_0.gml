@@ -114,64 +114,12 @@ function draw_cards(num_cards) {
 	}
 }
 
-function handle_card_selection(_card_types) {
-	var _gap = 480
-	var _startx = room_width / 2 - _gap
-	var _starty = room_height / 2
-	var _count = array_length(selection)
-	
-	for (var i = 0; i < array_length(_card_types); i++) {
-		var _x = _startx + _gap * i 
-		var _card = instance_create_depth(_x, room_height / 2, 0, _card_types[i]);
-		_card.selection_index = i
-		_card.in_card_reward = true
-		_card.image_xscale = 2
-		_card.image_yscale = 2
-		array_push(selection, _card)
-	}
-}
-
-function move_reward_states(_selected_index) {	
-	if (reward_count == 1) {
-		reward_state = REWARD_STATE.CARD2
-	}
-	if (reward_count == 2) {
-		global.game_state = GAME_STATE.MAP
-		reward_state = REWARD_STATE.NONE
-		reward_count = 0
-	}
-	// don't delete the instance that got selected
-	for (var i = 0; i < array_length(selection); i++) {
-		if (i != _selected_index) {
-			instance_destroy(selection[i])
-		} 
-	}
-	selection = []
-}
-
-function display_event() {
-	if(global.event == ENCOUNTER_EVENT.CAMPFIRE) {
-		draw_sprite_ext(
-		spr_campfire,
-		0,
-		display_get_gui_width() / 2 + 228,
-		display_get_gui_height() / 2,
-		2,
-		2,
-		0,
-		c_white,
-		1
-	);
-	}
-}
-
-
-
 function player_death() {
     if (instance_exists(death_screen_hud)){
 		return	
 	}
 	global.game_state = GAME_STATE.NOTHING
+	// change this if we dont want everything deleted
 	instance_deactivate_all(true)
     instance_create_depth(0, 0, -1000, death_screen_hud)
 }

@@ -41,6 +41,7 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 	if (reward_state == REWARD_STATE.CARD1 || reward_state == REWARD_STATE.CARD2) {
 		reward_state = REWARD_STATE.NONE;
 		reward_count++;
+		decline_hud.state = true
 		handle_card_selection(reward_combat());
 	}
 }
