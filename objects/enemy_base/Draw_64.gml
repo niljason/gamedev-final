@@ -18,28 +18,42 @@ array_sort(_keys, true);
 var _line_height = 24;
 
 var _item_number = 0;
+var _intent_icons = [];
 for (var i = 0; i < array_length(_keys); i++) {
 	var _key = _keys[i];
 	var _value = struct_get(_next_move, _key);
 
 	if (_key == "attack") {
 		var _damage = shown_damage;
+		var _display_damage = string(_damage);
 		if (_value.hits > 1) {
-			_value = string(_damage) + "x" + string(_value.hits);
-		} else {
-			_value = string(_damage);
+			_display_damage += "x" + string(_value.hits);
 		}
+		array_push(_intent_icons, {name: "attack", value: _damage, display_value: _display_damage});
+		continue;
 	} else if (_key == "statuses") {
-		var _statuses = _value;
-		for (var j = 0; j < array_length(_statuses); j++) {
-			var _status_name = _statuses[j].name;
-			var _add_val = _statuses[j].value;
-			draw_text(
-				x - sprite_width / 2,
-				y - sprite_height / 2 - 48 - _item_number * _line_height,
-				_status_name + ": " + string(_add_val)
-			);
-			_item_number++;
+		var _has_enemy_buff = false;
+		var _has_player_debuff = false;
+		for (var j = 0; j < array_length(_value); j++) {
+			var _status = _value[j];
+			if (struct_exists(_status, "targets")) {
+				if (_status.targets.enemy || _status.targets.all_enemies) {
+					_has_enemy_buff = true;
+				}
+				if (_status.targets.player) {
+					_has_player_debuff = true;
+				}
+			} else {
+				array_push(_intent_icons, _status);
+			}
+		}
+		if (_has_enemy_buff) {
+			// Do not reveal the specific effect an enemy intends to apply to itself.
+			array_push(_intent_icons, {name: "buff", value: 1, display_value: ""});
+		}
+		if (_has_player_debuff) {
+			// Do not reveal the specific effect an enemy intends to apply to the player.
+			array_push(_intent_icons, {name: "debuff", value: 1, display_value: ""});
 		}
 		continue;
 	}
@@ -47,3 +61,6 @@ for (var i = 0; i < array_length(_keys); i++) {
 	draw_text(x - sprite_width / 2, y - sprite_height / 2 - 48 - _item_number * _line_height, _key + ": " + string(_value));
 	_item_number++;
 }
+
+// Intent icons stay above the enemy; active buffs and debuffs are drawn below it.
+draw_status_intent_icons(_intent_icons, x, y - sprite_height / 2 - 80);
