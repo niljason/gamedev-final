@@ -155,6 +155,8 @@
     {"id":{"name":"spr_map_node","path":"sprites/spr_map_node/spr_map_node.yy",},},
     {"id":{"name":"spr_map_token","path":"sprites/spr_map_token/spr_map_token.yy",},},
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
+    {"id":{"name":"spr_pull","path":"sprites/spr_pull/spr_pull.yy",},},
+    {"id":{"name":"spr_push","path":"sprites/spr_push/spr_push.yy",},},
     {"id":{"name":"spr_ritual","path":"sprites/spr_ritual/spr_ritual.yy",},},
     {"id":{"name":"spr_shackle","path":"sprites/spr_shackle/spr_shackle.yy",},},
     {"id":{"name":"spr_sharpen","path":"sprites/spr_sharpen/spr_sharpen.yy",},},

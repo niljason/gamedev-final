@@ -73,6 +73,8 @@
     {"name":"spr_map_event","order":6,"path":"sprites/spr_map_event/spr_map_event.yy",},
     {"name":"spr_map_hard","order":3,"path":"sprites/spr_map_hard/spr_map_hard.yy",},
     {"name":"spr_map_token","order":2,"path":"sprites/spr_map_token/spr_map_token.yy",},
+    {"name":"spr_pull","order":11,"path":"sprites/spr_pull/spr_pull.yy",},
+    {"name":"spr_push","order":12,"path":"sprites/spr_push/spr_push.yy",},
     {"name":"spr_shackle","order":3,"path":"sprites/spr_shackle/spr_shackle.yy",},
     {"name":"spr_sharpen","order":5,"path":"sprites/spr_sharpen/spr_sharpen.yy",},
     {"name":"spr_stun","order":4,"path":"sprites/spr_stun/spr_stun.yy",},
