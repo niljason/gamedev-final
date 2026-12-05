@@ -27,8 +27,9 @@ function draw_status_icons(_status_effects, _center_x, _top_y) {
 		shackled: spr_shackle,
 		sharpen: spr_sharpen,
 		flames_of_hell: spr_flames_of_hell,
+		extra_turn: spr_extra_turn,
 	};
-	var _status_names = ["block", "weak", "vulnerable", "stunned", "siphon", "ritual", "freeze", "shackled", "sharpen", "flames_of_hell"];
+	var _status_names = ["block", "weak", "vulnerable", "stunned", "siphon", "ritual", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn"];
 	var _active_status_names = [];
 
 	for (var i = 0; i < array_length(_status_names); i++) {

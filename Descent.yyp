@@ -122,6 +122,7 @@
     {"id":{"name":"spr_enemy_status","path":"sprites/spr_enemy_status/spr_enemy_status.yy",},},
     {"id":{"name":"spr_enemy_strengthen","path":"sprites/spr_enemy_strengthen/spr_enemy_strengthen.yy",},},
     {"id":{"name":"spr_energy","path":"sprites/spr_energy/spr_energy.yy",},},
+    {"id":{"name":"spr_extra_turn","path":"sprites/spr_extra_turn/spr_extra_turn.yy",},},
     {"id":{"name":"spr_flames_of_hell","path":"sprites/spr_flames_of_hell/spr_flames_of_hell.yy",},},
     {"id":{"name":"spr_freeze","path":"sprites/spr_freeze/spr_freeze.yy",},},
     {"id":{"name":"spr_hud_circle","path":"sprites/spr_hud_circle/spr_hud_circle.yy",},},
