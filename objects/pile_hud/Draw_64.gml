@@ -1,7 +1,3 @@
-if (global.game_state == GAME_STATE.END_BATTLE || global.game_state == GAME_STATE.MAP) {
-	exit;
-}
-
 var _deck_manager = instance_find(deck_manager, 0);
 var _amount = 0;
 if (instance_exists(_deck_manager)) {
@@ -11,6 +7,9 @@ if (instance_exists(_deck_manager)) {
 			break;
 		case "discard":
 			_amount = array_length(_deck_manager.discard);
+			break;
+		case "deck":
+			_amount = array_length(global.base_deck);
 			break;
 	}
 }

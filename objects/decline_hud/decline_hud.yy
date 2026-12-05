@@ -10,8 +10,8 @@
   "name":"decline_hud",
   "overriddenProperties":[],
   "parent":{
-    "name":"hud",
-    "path":"folders/Objects/managers/hud.yy",
+    "name":"event hud",
+    "path":"folders/Objects/managers/hud/event hud.yy",
   },
   "parentObjectId":{
     "name":"base_hud",

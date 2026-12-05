@@ -10,8 +10,8 @@
   "name":"map_hud",
   "overriddenProperties":[],
   "parent":{
-    "name":"hud",
-    "path":"folders/Objects/managers/hud.yy",
+    "name":"map hud",
+    "path":"folders/Objects/managers/hud/map hud.yy",
   },
   "parentObjectId":null,
   "persistent":false,

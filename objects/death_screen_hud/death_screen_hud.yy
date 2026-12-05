@@ -11,8 +11,8 @@
   "name":"death_screen_hud",
   "overriddenProperties":[],
   "parent":{
-    "name":"hud",
-    "path":"folders/Objects/managers/hud.yy",
+    "name":"combat hud",
+    "path":"folders/Objects/managers/hud/combat hud.yy",
   },
   "parentObjectId":{
     "name":"base_hud",

@@ -65,6 +65,8 @@ if (hovered && !global.input_locked) {
 			&& global.game_state == GAME_STATE.PLAYER_TURN
 			&& deck_manager.energy_count >= energy;
 		if (can_play_card) {
+			image_xscale = 1;
+			image_yscale = 1;
 			var _hand_index = -1;
 			// find card id in hand so we can remove it later
 			for (var i = 0; i < array_length(deck_manager.hand); i++) {

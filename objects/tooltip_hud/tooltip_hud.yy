@@ -9,8 +9,8 @@
   "name":"tooltip_hud",
   "overriddenProperties":[],
   "parent":{
-    "name":"combat_huds",
-    "path":"folders/Objects/managers/hud/combat_huds.yy",
+    "name":"combat hud",
+    "path":"folders/Objects/managers/hud/combat hud.yy",
   },
   "parentObjectId":null,
   "persistent":false,
