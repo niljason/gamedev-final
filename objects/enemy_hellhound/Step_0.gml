@@ -1,5 +1,5 @@
-event_inherited()
+event_inherited();
 
-if(phase) {
-	moveset = enraged_moveset	
+if (phase) {
+	moveset = enraged_moveset;
 }

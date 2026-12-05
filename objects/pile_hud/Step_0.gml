@@ -1,6 +1,6 @@
-if (global.game_state == GAME_STATE.MAP or global.game_state == GAME_STATE.END_BATTLE) {
-	hovered = false
-	exit
+if (global.game_state == GAME_STATE.MAP || global.game_state == GAME_STATE.END_BATTLE) {
+	hovered = false;
+	exit;
 }
 
 var _viewer = instance_find(pile_viewer, 0);

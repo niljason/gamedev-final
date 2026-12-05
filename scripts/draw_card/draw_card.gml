@@ -34,16 +34,26 @@ function draw_card_at(_card, _x, _y) {
 	draw_text_transformed(
 		_x - (global.card_width / 2 - 55) * _card.image_xscale,
 		_y - (global.card_height / 2) * _card.image_yscale,
-		string(_card.energy), _card.image_xscale, _card.image_yscale, 0
+		string(_card.energy),
+		_card.image_xscale,
+		_card.image_yscale,
+		0
 	);
-	draw_text_transformed(_x, _y - (global.card_height / 2) * _card.image_yscale, _card.name, _card.image_xscale, _card.image_yscale, 0);
-	
+	draw_text_transformed(
+		_x,
+		_y - (global.card_height / 2) * _card.image_yscale,
+		_card.name,
+		_card.image_xscale,
+		_card.image_yscale,
+		0
+	);
+
 	// kinda hardcoded value because when the card is hovered, the text wrapping messes up for somet reason
-	var _width = (global.card_width - 90)
+	var _width = global.card_width - 90;
 	if (_card.hovered) {
-		_width = _width * 1.5 - 85
+		_width = _width * 1.5 - 85;
 	}
-	draw_set_font(global.small_font)
+	draw_set_font(global.small_font);
 	draw_text_ext_transformed(
 		_x,
 		_y - (global.card_height / 2 - 130) * _card.image_yscale,
@@ -54,7 +64,7 @@ function draw_card_at(_card, _x, _y) {
 		_card.image_yscale,
 		0
 	);
-	draw_set_font(global.game_font)
+	draw_set_font(global.game_font);
 	draw_set_halign(_previous_halign);
 	draw_set_valign(_previous_valign);
 	draw_set_colour(_previous_colour);

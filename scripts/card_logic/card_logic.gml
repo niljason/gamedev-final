@@ -45,35 +45,36 @@ function play_card(_effects) {
 // calculates damage READ only so we can display it on cards
 function get_damage(_base_damage) {
 	var weakness_mult = 0.75;
-	var vulnerable_mult = 1.5
+	var vulnerable_mult = 1.5;
 	var dmg_falloff = 0.2;
 
 	var _target = global.target_enemy;
 	var _status = obj_player.status_effects;
 	var _idx = array_get_index(global.enemy_instances, _target);
-	var _damage = _base_damage.damage
+	var _damage = _base_damage.damage;
 	// Order:
 	// additive effects like strength/siphon, then multiplicative effects like weak/vuln
-	_damage += max(0, _status.strength - _status.siphon);
+	_damage += _status.strength - _status.siphon;
+	// can't do negative damage
+	_damage = max(0, _damage);
 
 	if (_status.weak > 0) {
 		_damage *= weakness_mult;
 	}
-	
-	if(_target.status_effects.vulnerable > 0) {
+
+	if (_target.status_effects.vulnerable > 0) {
 		_damage *= vulnerable_mult;
 	}
-	
-	_damage *= (1 - dmg_falloff * _idx);
-	
-	_damage = floor(_damage)
-	return _damage
-}
 
+	_damage *= 1 - dmg_falloff * _idx;
+
+	_damage = floor(_damage);
+	return _damage;
+}
 
 function attack(_base_damage) {
 	var _target = global.target_enemy;
-	var _damage = get_damage(_base_damage)  * _base_damage.hits
+	var _damage = get_damage(_base_damage) * _base_damage.hits;
 	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 
 	if (_target != undefined) {
@@ -94,8 +95,8 @@ function attack(_base_damage) {
 
 function heal(_) {
 	var _target = global.target_enemy;
-	obj_player.hp += _target.status_effects.siphon
-	obj_player.hp = min(obj_player.hp, obj_player.max_hp)
+	obj_player.hp += _target.status_effects.siphon;
+	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
 }
 
 function gain_block(_val) {
@@ -186,18 +187,18 @@ function pull(_val) {
 }
 
 function reset_status() {
-	var status_names = struct_get_names(obj_player.status_effects)
+	var status_names = struct_get_names(obj_player.status_effects);
 	for (var i = 0; i < array_length(status_names); i++) {
-		struct_set(obj_player.status_effects, status_names[i], 0)
+		struct_set(obj_player.status_effects, status_names[i], 0);
 	}
 }
 
 function is_rarity(_list, _rarity) {
-	var _arr = []
-	for(var i = 0; i<array_length(_list); i++) {
-		if(object_is_ancestor(_list[i], _rarity)) {
-			array_push(_arr, _list[i])
+	var _arr = [];
+	for (var i = 0; i < array_length(_list); i++) {
+		if (object_is_ancestor(_list[i], _rarity)) {
+			array_push(_arr, _list[i]);
 		}
 	}
-	return _arr
+	return _arr;
 }

@@ -1,4 +1,4 @@
-if(global.game_state != GAME_STATE.MAP) {
+if (global.game_state != GAME_STATE.MAP) {
 	draw_self();
 	var _hud_x = x - sprite_width / 2;
 	var _hud_y = y - sprite_height / 2;

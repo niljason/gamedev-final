@@ -8,10 +8,12 @@ card_effects = [
 	{block: 7},
 	{pull: 1},
 	{
-		statuses: [{
+		statuses: [
+			{
 				name: "siphon",
 				value: 1,
 				targets: {player: false, enemy: true, all_enemies: false},
-				}]
+			}
+		],
 	}
 ];
