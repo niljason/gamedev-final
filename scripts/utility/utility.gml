@@ -19,10 +19,14 @@ function draw_status_icons(_status_effects, _center_x, _top_y) {
 	var _status_icons = {
 		block: spr_block,
 		weak: spr_weak,
+		vulnerable: spr_vuln,
+		stunned: spr_stun,
 		siphon: spr_siphon,
 		ritual: spr_ritual,
+		freeze: spr_freeze,
+		shackled: spr_shackle,
 	};
-	var _status_names = ["block", "weak", "siphon", "ritual"];
+	var _status_names = ["block", "weak", "vulnerable", "stunned", "siphon", "ritual", "freeze", "shackled"];
 	var _active_status_names = [];
 
 	for (var i = 0; i < array_length(_status_names); i++) {
@@ -32,7 +36,8 @@ function draw_status_icons(_status_effects, _center_x, _top_y) {
 		}
 	}
 
-	var _status_item_width = 52;
+	// 32px icon + gap + room for a three-digit stack count.
+	var _status_item_width = 64;
 	var _status_start_x = _center_x - array_length(_active_status_names) * _status_item_width / 2;
 	for (var i = 0; i < array_length(_active_status_names); i++) {
 		var _status_name = _active_status_names[i];
@@ -41,6 +46,6 @@ function draw_status_icons(_status_effects, _center_x, _top_y) {
 
 		// Each icon has its own origin; use it to align every icon to the same top-left point.
 		draw_sprite(_icon, 0, _icon_x + sprite_get_xoffset(_icon), _top_y + sprite_get_yoffset(_icon));
-		draw_text(_icon_x + 34, _top_y + 8, string(_status_effects[$ _status_name]));
+		draw_text(_icon_x + 36, _top_y + 8, string(_status_effects[$ _status_name]));
 	}
 }
