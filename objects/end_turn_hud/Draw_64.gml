@@ -1,4 +1,4 @@
-if(global.game_state == GAME_STATE.MAP) {
+if(global.game_state == GAME_STATE.MAP or global.game_state == GAME_STATE.END_BATTLE) {
 	exit
 }
 

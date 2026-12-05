@@ -1,2 +1,3 @@
-// Card instances are maintained in the Step event, not while rendering.
-// print(string(hand)) 
+if (global.game_state == GAME_STATE.END_BATTLE and global.event != ENCOUNTER_EVENT.NONE) {
+	display_event()
+}	

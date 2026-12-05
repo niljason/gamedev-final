@@ -5,5 +5,5 @@ hp = max_hp
 
 moveset = [
 	{attack:  {damage: 30, hits: 1}, block: 30},
-	{}
+	{stun: true}
 ]

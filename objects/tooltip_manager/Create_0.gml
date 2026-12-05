@@ -122,6 +122,16 @@ intent_descriptions = {
 		title: "Stunned",
 		icon: noone,
 		description: "This enemy is stunned this turn!"
+	},
+	pull: {
+		title: "Moving",
+		icon: noone,
+		description: "This enemy intends to move left.",
+	},
+	push: {
+		title: "Moving",
+		icon: noone,
+		description: "This enemy intends to move right.",
 	}
 }
 

@@ -10,7 +10,7 @@ moveset = [
 			{
 				name: "strength",
 				value: 1,
-				targets: {enemy: false, all_enemies: false, player: true},
+				targets: {enemy: true, all_enemies: false, player: false},
 			}
 		],
 	},

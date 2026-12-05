@@ -9,6 +9,11 @@ card_original_y = y;
 target_y = y - 64;
 
 in_hand = false;
+in_card_reward = false;
+in_hand_hover_scale = 1.5
+in_card_reward_scale = 2
+in_card_reward_hover_scale = 2.5 
+selection_index = -1
 state_moving = false;
 endx = x;
 hovered = false

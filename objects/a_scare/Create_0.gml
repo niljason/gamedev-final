@@ -1,0 +1,14 @@
+// Inherit the parent event
+event_inherited();
+energy = 1;
+name = "Scare";
+
+card_effects = [
+		{attack: {damage:4, hits: 1}},
+	{
+		push: 2
+	}
+];
+
+text = $"Deal {card_effects[0].attack.damage} damage. Push 2";
+base_text = "Deal X damage. Push 2"

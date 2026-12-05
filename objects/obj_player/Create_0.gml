@@ -1,4 +1,4 @@
-max_hp = 30;
+max_hp = 66;
 hp = max_hp;
 
 x = room_width / 2 - 400;
