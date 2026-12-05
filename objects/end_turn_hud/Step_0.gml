@@ -8,6 +8,7 @@ if (
 	&& hovered
 	&& mouse_check_button_pressed(mb_left)
 	&& global.game_state == GAME_STATE.PLAYER_TURN
+	&& click_timer <= 0
 ) {
 	global.game_state = GAME_STATE.END_TURN;
 }
