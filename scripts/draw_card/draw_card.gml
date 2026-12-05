@@ -3,7 +3,6 @@ function move_card(endx) {
 	if (abs(endx - x) < 0.5) {
 		x = endx;
 	}
-
 	if (x == endx) {
 		state_moving = false;
 	}

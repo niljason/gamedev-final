@@ -2,9 +2,10 @@
 event_inherited();
 energy = 0;
 name = "Push";
-text = "Deal X damage. Push 2";
-base_text = text
 atk_val = 10;
 push_val = 2;
 
-card_effects = [{attack: atk_val}, {push: push_val}];
+card_effects = [{attack: {damage: atk_val, hits: 1}}, {push: push_val}];
+
+text = $"Deal {card_effects[0].attack.damage} damage. Pull 2.";
+base_text = "Deal X damage. Pull 2.";

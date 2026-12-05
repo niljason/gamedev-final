@@ -1,4 +1,4 @@
-if(global.game_state = GAME_STATE.MAP) {
+if(global.game_state == GAME_STATE.MAP or global.game_state == GAME_STATE.END_BATTLE) {
 	exit
 }
 
@@ -11,7 +11,6 @@ if (instance_exists(_deck_manager)) {
 	_max_amount = _deck_manager.combat_energy;
 }
 
-event_inherited();
 draw_text(hud_x, hud_y + label_y_offset, "ENERGY");
 draw_text(hud_x, hud_y + amount_y_offset, string(_amount) + "/" + string(_max_amount));
 draw_set_halign(fa_left);

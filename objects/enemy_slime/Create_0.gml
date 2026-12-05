@@ -3,6 +3,8 @@ event_inherited();
 max_hp = 11;
 hp = max_hp;
 
+// TODO: in encounters and not here probably make each slime start with a different move
+
 moveset = [
 	{attack: {damage: 3, hits: 1}},
 	{

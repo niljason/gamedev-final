@@ -1,19 +1,48 @@
-if (!in_hand) {
+if (!in_hand and !in_card_reward) {
 	return;
 }
 
 var _prev_hover_state = hovered
 hovered = hover();
-if (_prev_hover_state != hovered) {
+if (in_hand and _prev_hover_state != hovered) {
 	deck_manager.hand_needs_reposition = true
 }
 
-if (hovered) {
-	image_xscale = lerp(image_xscale, 1.5, 0.9)
-	image_yscale = lerp(image_yscale, 1.5, 0.9)
+var _target_scale = 1
+var _current_scale = 1
+if (in_hand) {
+	_target_scale = 1.5
+} else if (in_card_reward) {
+	_current_scale = 2
+	_target_scale = 2.5
 } else {
-	image_xscale = lerp(image_xscale, 1, 0.15)
-	image_yscale = lerp(image_yscale, 1, 0.15)
+	_current_scale = 1
+	_target_scale = 1.2
+}
+
+if (hovered) {
+	image_xscale = lerp(image_xscale, _target_scale, 0.9)
+	image_yscale = lerp(image_xscale, _target_scale, 0.9)
+} else {
+	image_xscale = lerp(image_xscale, _current_scale, 0.15)
+	image_yscale = lerp(image_yscale, _current_scale, 0.15)
+}
+
+if (in_card_reward and hovered and mouse_check_button_pressed(mb_left)) {
+	add_card(id)
+	var _selection_index = selection_index
+	selection_index = -1
+	in_card_reward = false
+	image_xscale = 1
+	image_yscale = 1
+	with (deck_manager) {
+		move_reward_states(_selection_index)
+	}
+	return
+}
+
+if (in_card_reward) {
+	return;
 }
 
 if (hovered && !global.input_locked) {

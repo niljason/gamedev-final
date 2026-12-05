@@ -188,7 +188,7 @@ if (_hovered_entity != noone) {
 		} else {
 			var _effect_names = struct_get_names(_effects[i]);
 			for (var j = 0; j < array_length(_effect_names); j++) {
-				if (_effect_names[j] == "attack" || _effect_names[j] == "draw") {
+				if (_effect_names[j] == "attack" || _effect_names[j] == "draw" || _effect_names[j] == "heal") {
 					continue
 				}
 				var _instance = struct_get(description_instances, _effect_names[j])

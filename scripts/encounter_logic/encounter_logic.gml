@@ -6,16 +6,9 @@ function start_combat(_encounter) {
 	
 	global.enemy_types = struct_get(_encounter, _key[0]);
 	global.game_state = GAME_STATE.START_BATTLE
-	
-	with(deck_manager) {
-		draw = array_create(array_length(global.base_deck));
-		array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
-		array_shuffle_ext(draw);
-	}
-	
+
 	if (global.game_state == GAME_STATE.START_BATTLE and 
 		array_length(global.enemy_instances) != array_length(global.enemy_types)) {
-			
 		spawn_enemies();
 		enemy_manager.combat_state = true
 		global.target_enemy = global.enemy_instances[0];
@@ -23,9 +16,9 @@ function start_combat(_encounter) {
 }
 
 function end_combat() {
-	global.game_state = GAME_STATE.MAP
+	global.game_state = GAME_STATE.END_BATTLE
 	global.target_enemy = undefined
-		
+
 	with(deck_manager) {
 		for(var i = 0; i<array_length(hand); i++) {
 			var _card = hand[i]
@@ -36,33 +29,81 @@ function end_combat() {
 		hand = [];
 		discard = [];
 		exhaust = [];
+		reward_state = REWARD_STATE.CARD1
 	}
+	
+	reset_status()
 	
 	with (map_node) {
 		y = ystart
 	}
-		
-	if(global.combat_reward == ENCOUNTER_REWARD.STANDARD) {
-		// reward
-	}
 }
 
 function reward_combat() {
-	switch global.combat_reward {
+	var _standard_odds = [60, 30, 10]
+	var _elite_odds = [40, 40, 20]
+
+	switch (global.combat_reward) {
 		case ENCOUNTER_REWARD.STANDARD:
-			
-			break
+			return reward_selection(_standard_odds)
 		case ENCOUNTER_REWARD.ELITE:
-		
-			break
+			return reward_selection(_elite_odds)
 		case ENCOUNTER_REWARD.BOSS:
-		
-			break
-	}	
+			print("end game")
+			return []
+		default:
+			print("ERROR IN COMBAT REWARD")
+			return []
+	}
+}
+
+function add_card(_card) {
+	array_push(global.base_deck, _card)
+}
+
+// originally selects 3 unique cards, too buggy though
+function reward_selection(_odds) {
+	var _rarities = [CARD_RARITY.COMMON, CARD_RARITY.UNCOMMON, CARD_RARITY.RARE]
+	var _selection = []
+	while(array_length(_selection)<3) {
+		var _card = generate_card(_rarities[weighted_choose(_odds)])
+		if(!array_contains(_selection, _card)) {
+			array_push(_selection, _card)
+		}
+	}
+	
+	return _selection
+}
+
+function generate_card(_rarity) {
+	var _pool = get_rarity_pool(_rarity)
+	
+	if (array_length(_pool) == 0) {
+		return undefined
+	}
+	
+	return _pool[irandom(array_length(_pool) - 1)]
+}
+
+function get_rarity_pool(_rarity) {
+	switch (_rarity) {
+		case CARD_RARITY.COMMON:
+			return global.common
+		case CARD_RARITY.UNCOMMON: 
+			return global.uncommon
+		case CARD_RARITY.RARE: 
+			return global.rare
+		default:
+			print("ERROR IN GET RARITY: " + string(_rarity))
+			return []
+	}
 }
 
 function random_encounter(_id) {
-	 if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
+	if(_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EVENT) {
+		return irandom_range(1, ENCOUNTER_EVENT.COUNT-1)
+	} 
+	else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
 		var _encounters = [
 			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
 			{two_puffs: [enemy_warrior_puff, enemy_wizard_puff]},
@@ -273,18 +314,18 @@ function build_map() {
 	var _l8 = []
 	with (_l7[0]) {
 		_l8 = array_concat(_l8, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x[2], other_node: _l7[1]}
+			{ node_type: map_campfire_node, x_pos: _x[2], other_node: _l7[1]}
 		]))
 	}
 	with (_l7[2]) {
 		_l8 = array_concat(_l8, connect_single_nodes([
-			{ node_type: map_easy_node, x_pos: _x[3] }, 
-			{ node_type: map_easy_node, x_pos: _x[4] },
+			{ node_type: map_campfire_node, x_pos: _x[3] }, 
+			{ node_type: map_campfire_node, x_pos: _x[4] },
 		]))
 	}
 	with (_l7[3]) {
 		_l8 = array_concat(_l8, connect_merged_nodes([
-			{ node_type: map_easy_node, x_pos: _x[6], other_node: _l7[4] }
+			{ node_type: map_campfire_node, x_pos: _x[6], other_node: _l7[4] }
 		]))
 	}
 	
@@ -338,7 +379,6 @@ function create_merged_node(_x, _node, _other) {
 	
 	return _inst
 }
-
 
 function create_single_node(_x, _node) {
 	var _offset = 192

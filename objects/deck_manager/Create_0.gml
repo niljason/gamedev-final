@@ -7,12 +7,14 @@ var _deckx = draw_pile_hud.x;
 for (var i = 0; i < 5; i++) {
 	// var _strike = instance_create_depth(_deckx, -200, 0, a_strike)
 	// tetsing
-	var _strike = instance_create_depth(_deckx, -200, 0, a_oneshot_test);
-	array_push(global.base_deck, _strike);
+	// teto???
+	var _oneshot = instance_create_depth(_deckx, -200, 0, a_oneshot_test);
+	array_push(global.base_deck, _oneshot);
 
 	var _block = instance_create_depth(_deckx, -200, 0, a_block);
-	array_push(global.base_deck, _block);
+	array_push(global.base_deck, _block.id);
 	
+	/*
 	var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
 	array_push(global.base_deck, _draw);
 	var _weak = instance_create_depth(_deckx, -200, 0, a_weak_test)
@@ -30,7 +32,6 @@ for (var i = 0; i < 5; i++) {
 	var push = instance_create_depth(_deckx, -200, 0, a_push_test);
 	array_push(global.base_deck, push);
 		/* testing card effects
-
 	*/
 
 }
@@ -48,6 +49,8 @@ turn_start_draw = 5;
 base_energy = 3;
 combat_energy = base_energy;
 energy_count = base_energy;
+
+
 enum GAME_STATE {
 	MAP,
 	START_BATTLE,
@@ -72,6 +75,20 @@ enum CARD_RARITY {
 	RARE
 }
 
+var _all_objects = asset_get_ids(asset_object)
+global.common = is_rarity(_all_objects, base_common_card)
+global.uncommon = is_rarity(_all_objects, base_uncommon_card)
+global.rare = is_rarity(_all_objects, base_rare_card)
+
+enum REWARD_STATE {
+	NONE,
+	CARD1,
+	CARD2
+}
+reward_state = REWARD_STATE.NONE
+reward_count = 0
+selection = []
+
 function draw_cards(num_cards) {
 	for (var i = 0; i < num_cards; i++) {
 		if (array_length(draw) <= 0 && array_length(discard) > 0) {
@@ -94,5 +111,56 @@ function draw_cards(num_cards) {
 		next_card.in_hand = true;
 		array_push(hand, next_card);
 		hand_needs_reposition = true;
+	}
+}
+
+function handle_card_selection(_card_types) {
+	var _gap = 480
+	var _startx = room_width / 2 - _gap
+	var _starty = room_height / 2
+	var _count = array_length(selection)
+	
+	for (var i = 0; i < array_length(_card_types); i++) {
+		var _x = _startx + _gap * i 
+		var _card = instance_create_depth(_x, room_height / 2, 0, _card_types[i]);
+		_card.selection_index = i
+		_card.in_card_reward = true
+		_card.image_xscale = 2
+		_card.image_yscale = 2
+		array_push(selection, _card)
+	}
+}
+
+function move_reward_states(_selected_index) {	
+	if (reward_count == 1) {
+		reward_state = REWARD_STATE.CARD2
+	}
+	if (reward_count == 2) {
+		global.game_state = GAME_STATE.MAP
+		reward_state = REWARD_STATE.NONE
+		reward_count = 0
+	}
+	// don't delete the instance that got selected
+	for (var i = 0; i < array_length(selection); i++) {
+		if (i != _selected_index) {
+			instance_destroy(selection[i])
+		} 
+	}
+	selection = []
+}
+
+function display_event() {
+	if(global.event == ENCOUNTER_EVENT.CAMPFIRE) {
+		draw_sprite_ext(
+		spr_campfire,
+		0,
+		display_get_gui_width() / 2 + 228,
+		display_get_gui_height() / 2,
+		2,
+		2,
+		0,
+		c_white,
+		1
+	);
 	}
 }

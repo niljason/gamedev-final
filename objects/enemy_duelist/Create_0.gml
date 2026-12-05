@@ -9,5 +9,5 @@ moveset = [
 	{pull: 1, statuses: 
 		[{ name: "vulnerable", value: 2, targets: { enemy: false, all_enemies: false, player: true }}]
 	},
-	{pull: 1} // sharpen
+	{pull: 1} // TODO: add sharpen
 ]

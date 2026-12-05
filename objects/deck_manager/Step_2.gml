@@ -35,9 +35,16 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 		
 		status_effects.weak = max(0, status_effects.weak - 1)
 		status_effects.vulnerable = max(0, status_effects.vulnerable - 1)
+		status_effects.block = 0
 	}
 	
 	global.game_state = GAME_STATE.ENEMY_TURN;
+} else if (global.game_state == GAME_STATE.END_BATTLE) {
+	if(reward_state == REWARD_STATE.CARD1 || reward_state == REWARD_STATE.CARD2) {
+		reward_state = REWARD_STATE.NONE	
+		reward_count++
+		handle_card_selection(reward_combat())
+	}
 }
 
 // check if the card instances need to be repositioned, which just means a card has been played/drawn/hovered
