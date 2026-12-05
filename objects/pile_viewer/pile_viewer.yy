@@ -10,8 +10,8 @@
   "name":"pile_viewer",
   "overriddenProperties":[],
   "parent":{
-    "name":"hud",
-    "path":"folders/Objects/managers/hud.yy",
+    "name":"combat_huds",
+    "path":"folders/Objects/managers/hud/combat_huds.yy",
   },
   "parentObjectId":null,
   "persistent":false,

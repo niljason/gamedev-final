@@ -9,8 +9,8 @@
   "name":"draw_pile_hud",
   "overriddenProperties":[],
   "parent":{
-    "name":"hud",
-    "path":"folders/Objects/managers/hud.yy",
+    "name":"combat_huds",
+    "path":"folders/Objects/managers/hud/combat_huds.yy",
   },
   "parentObjectId":{
     "name":"pile_hud",

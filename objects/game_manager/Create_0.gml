@@ -2,10 +2,10 @@ global.card_width = 256;
 global.card_height = 256;
 global.card_offset = -64;
 global.input_locked = false;
-global.current_encounter = undefined;
+global.current_encounter = undefined
 
-randomize();
-build_map();
+randomize()
+build_map()
 
 global.game_font = font_add("Roboto-Medium.ttf", 18, false, false, 32, 128);
 global.small_font = font_add("Roboto-Medium.ttf", 12, false, false, 32, 128);
@@ -28,33 +28,39 @@ font_enable_effects(
 draw_set_font(global.game_font);
 
 // add attack, skill, and power tags
-var _attacks = [a_strike, a_ghastly_haunt, a_possess, a_scare, a_slap_around];
+var _attacks = [
+	a_strike, a_ghastly_haunt, a_possess, a_scare, a_slap_around
 
-for (var i = 0; i < array_length(_attacks); i++) {
-	asset_add_tags(_attacks[i], "attack", asset_object);
+]
+
+for(var i = 0; i<array_length(_attacks); i++) {
+	asset_add_tags(_attacks[i], "attack", asset_object)
 }
 
-var _skills = [a_block, a_covet, a_prepare, a_rites_of_passage];
+var _skills = [
+	a_block, a_covet, a_prepare, a_rites_of_passage
+]
 
-for (var i = 0; i < array_length(_skills); i++) {
-	asset_add_tags(_skills[i], "skill", asset_object);
+for(var i = 0; i<array_length(_skills); i++) {
+	asset_add_tags(_skills[i], "skill", asset_object)
 }
 
 // just gonna leave the tests as manuals
-asset_add_tags(a_pull_test, "attack", asset_object);
-asset_add_tags(a_push_test, "attack", asset_object);
-asset_add_tags(a_oneshot_test, "attack", asset_object);
-asset_add_tags(a_draw_test, "skill", asset_object);
-asset_add_tags(a_multi_status_test, "skill", asset_object);
-asset_add_tags(a_ritual_test, "skill", asset_object);
-asset_add_tags(a_siphon_test, "skill", asset_object);
-asset_add_tags(a_strength_test, "skill", asset_object);
-asset_add_tags(a_weak_test, "skill", asset_object);
+asset_add_tags(a_pull_test, "attack", asset_object)
+asset_add_tags(a_push_test, "attack", asset_object)
+asset_add_tags(a_oneshot_test, "attack", asset_object)
+asset_add_tags(a_draw_test, "skill", asset_object)
+asset_add_tags(a_multi_status_test, "skill", asset_object)
+asset_add_tags(a_ritual_test, "skill", asset_object)
+asset_add_tags(a_siphon_test, "skill", asset_object)
+asset_add_tags(a_strength_test, "skill", asset_object)
+asset_add_tags(a_weak_test, "skill", asset_object)
 // no powers yet lol
 
-scroll_vel = 0;
-scroll_accel = 16;
-scroll_max = 64;
-scroll_fric = 0.25;
-scroll_min_y = -1000;
-scroll_max_y = 100;
+scroll_vel = 0
+scroll_accel = 16
+scroll_max = 64
+scroll_fric = 0.25
+scroll_min_y = -1000  
+scroll_max_y = 100
+
