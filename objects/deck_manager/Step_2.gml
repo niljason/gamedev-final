@@ -9,7 +9,7 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 	// move all cards to the deck so it looks like drawing
 	base_card.x = draw_pile_hud.x;
 	draw_cards(turn_start_draw);
-	obj_player.block = 0;
+	obj_player.status_effects.block = 0;
 	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10);
 	energy_count = combat_energy;
 	global.enemy_turn += 1;
@@ -35,7 +35,6 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 		
 		status_effects.weak = max(0, status_effects.weak - 1)
 		status_effects.vulnerable = max(0, status_effects.vulnerable - 1)
-		status_effects.block = 0
 	}
 	
 	global.game_state = GAME_STATE.ENEMY_TURN;
