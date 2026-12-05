@@ -4,15 +4,16 @@ energy = 1;
 name = "Possess";
 
 card_effects = [
-		{attack: {damage:9, hits: 1}},
-
+	{attack: {damage: 9, hits: 1}},
 	{
 		block: 9,
-		statuses: [{
-			name: "ritual",
-			value: 1,
-			targets: {player: true, enemy: false, all_enemies: false},
-		}]
+		statuses: [
+			{
+				name: "ritual",
+				value: 1,
+				targets: {player: true, enemy: false, all_enemies: false},
+			}
+		],
 	}
 ];
 

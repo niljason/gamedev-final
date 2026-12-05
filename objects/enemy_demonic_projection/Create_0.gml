@@ -15,4 +15,4 @@ moveset = [
 		],
 	},
 	{attack: {damage: 8, hits: 1}}
-]
+];

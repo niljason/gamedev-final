@@ -50,23 +50,13 @@ function move_enemy(endx) {
 }
 
 function draw_enemy_info() {
-	var _offy = 24;
-	var _starty = y - sprite_height / 2 + sprite_height + 16;
 	draw_self();
-	draw_text(x - sprite_width / 2, y - sprite_height / 2 - 24, string(hp) + "/" + string(max_hp));
-
-	var _line = 0;
-	var _keys = struct_get_names(status_effects);
-	for (var i = 0; i < array_length(_keys); i++) {
-		var _status = _keys[i];
-		var _amount = status_effects[$ _status];
-
-		if (_amount > 0) {
-			draw_text(x - sprite_width / 2, _starty + _line * _offy, _status + ": " + string(_amount));
-			_line++;
-		}
-		// display icon and number for future
-	}
+	draw_text(
+		x - sprite_width / 2,
+		y - sprite_height / 2 - 24,
+		string(hp) + "/" + string(max_hp)
+	);
+	draw_status_icons(status_effects, x, y + sprite_height / 2 + 8);
 }
 
 function enemy_turn(_move, _actions) {
@@ -83,10 +73,10 @@ function enemy_turn(_move, _actions) {
 				}
 				// naive multiplication of damage
 				_damage *= _value.hits;
-				
+
 				var _blocked = min(obj_player.status_effects.block, _damage);
 				_damage -= _blocked;
-				
+
 				obj_player.status_effects.block -= _blocked;
 				obj_player.hp -= _damage;
 				break;
@@ -98,11 +88,11 @@ function enemy_turn(_move, _actions) {
 				apply_statuses(_value);
 				break;
 			case "push":
-				enemy_move_back(_value)
-				break
+				enemy_move_back(_value);
+				break;
 			case "pull":
-				enemy_move_up(_value)
-				break
+				enemy_move_up(_value);
+				break;
 		}
 	}
 }
@@ -128,7 +118,7 @@ function enemy_move_back(_val) {
 	array_delete(global.enemy_instances, _idx, 1);
 	array_insert(global.enemy_instances, _idx + enemy_passed, global.target_enemy);
 	array_delete(global.enemy_types, _idx, 1);
-	array_insert(global.enemy_types, _idx + enemy_passed, _type);	
+	array_insert(global.enemy_types, _idx + enemy_passed, _type);
 }
 
 function enemy_move_up(_val) {
@@ -152,7 +142,7 @@ function enemy_move_up(_val) {
 	array_delete(global.enemy_instances, _idx, 1);
 	array_insert(global.enemy_instances, _idx - enemy_passed, global.target_enemy);
 	array_delete(global.enemy_types, _idx, 1);
-	array_insert(global.enemy_types, _idx - enemy_passed, _type);	
+	array_insert(global.enemy_types, _idx - enemy_passed, _type);
 }
 
 // value is a struct with damage & hits
@@ -172,6 +162,6 @@ function calculate_enemy_damage(_value) {
 	if (instance_exists(obj_player) && obj_player.status_effects.vulnerable > 0) {
 		_damage *= vulnerable_mult;
 	}
-	_damage = floor(_damage)
+	_damage = floor(_damage);
 	return _damage;
 }

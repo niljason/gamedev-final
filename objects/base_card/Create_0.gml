@@ -1,6 +1,6 @@
 name = "DefaultN";
 text = "DefaultT";
-base_text = text
+base_text = text;
 energy = 0;
 art_sprite = noone;
 card_sprite = spr_card;
@@ -10,13 +10,13 @@ target_y = y - 64;
 
 in_hand = false;
 in_card_reward = false;
-in_hand_hover_scale = 1.5
-in_card_reward_scale = 2
-in_card_reward_hover_scale = 2.5 
-selection_index = -1
+in_hand_hover_scale = 1.5;
+in_card_reward_scale = 2;
+in_card_reward_hover_scale = 2.5;
+selection_index = -1;
 state_moving = false;
 endx = x;
-hovered = false
+hovered = false;
 
 // card_effects will be object with key from CARD_EFFECTS:Int
 // affects with no need for number will just be 0
@@ -35,4 +35,4 @@ ritual
 retain
 */
 card_effects = [];
-rarity = CARD_RARITY.STARTER
+rarity = CARD_RARITY.STARTER;

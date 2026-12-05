@@ -1,3 +1,3 @@
-if (in_hand and not hovered) {
+if (in_hand && !hovered) {
 	draw_card_at(id, x, y);
 }

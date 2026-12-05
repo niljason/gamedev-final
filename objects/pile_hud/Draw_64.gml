@@ -1,7 +1,6 @@
-if(global.game_state == GAME_STATE.END_BATTLE or global.game_state == GAME_STATE.MAP) {
-	exit
+if (global.game_state == GAME_STATE.END_BATTLE || global.game_state == GAME_STATE.MAP) {
+	exit;
 }
-
 
 var _deck_manager = instance_find(deck_manager, 0);
 var _amount = 0;

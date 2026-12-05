@@ -1,5 +1,5 @@
-if(global.game_state == GAME_STATE.END_BATTLE or global.game_state == GAME_STATE.MAP) {
-	exit
+if (global.game_state == GAME_STATE.END_BATTLE || global.game_state == GAME_STATE.MAP) {
+	exit;
 }
 
 hud_x = display_get_gui_width() - gui_right_margin;
