@@ -9,5 +9,5 @@ gui_right_margin = 144;
 end_text_y_offset = -10;
 turn_text_y_offset = 12;
 
-click_timer = 0;
-click_flash_duration = 30;
+click_cooldown = 0
+cooldown_duration = 45
