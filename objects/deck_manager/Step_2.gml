@@ -79,3 +79,8 @@ if (hand_needs_reposition) {
 	}
 	hand_needs_reposition = false;
 }
+
+// end game handling
+if (instance_exists(obj_player) && obj_player.hp <= 0) {
+    player_death()
+}
