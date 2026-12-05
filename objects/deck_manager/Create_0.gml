@@ -172,6 +172,6 @@ function player_death() {
 		return	
 	}
 	global.game_state = GAME_STATE.NOTHING
-    global.input_locked = true
+	instance_deactivate_all(true)
     instance_create_depth(0, 0, -1000, death_screen_hud)
 }
