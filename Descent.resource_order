@@ -17,6 +17,7 @@
     {"name":"combat","order":5,"path":"folders/Objects/map/combat.yy",},
     {"name":"event","order":6,"path":"folders/Objects/map/event.yy",},
     {"name":"event","order":3,"path":"folders/Sprites/event.yy",},
+    {"name":"hud","order":4,"path":"folders/Sprites/hud.yy",},
     {"name":"map","order":1,"path":"folders/Sprites/map.yy",},
   ],
   "ResourceOrderSettings":[
@@ -62,6 +63,7 @@
     {"name":"spr_buff","order":9,"path":"sprites/spr_buff/spr_buff.yy",},
     {"name":"spr_camouflaged","order":7,"path":"sprites/spr_camouflaged/spr_camouflaged.yy",},
     {"name":"spr_debuff","order":10,"path":"sprites/spr_debuff/spr_debuff.yy",},
+    {"name":"spr_deck_draw","order":1,"path":"sprites/spr_deck_draw/spr_deck_draw.yy",},
     {"name":"spr_extra_turn","order":8,"path":"sprites/spr_extra_turn/spr_extra_turn.yy",},
     {"name":"spr_flames_of_hell","order":6,"path":"sprites/spr_flames_of_hell/spr_flames_of_hell.yy",},
     {"name":"spr_freeze","order":2,"path":"sprites/spr_freeze/spr_freeze.yy",},
