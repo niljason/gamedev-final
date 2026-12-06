@@ -1,0 +1,7 @@
+var _prev_alpha = draw_get_alpha()
+var _prev_color = draw_get_colour()
+draw_set_alpha(alpha)
+draw_set_colour(c_black)
+draw_rectangle(0, 0, room_width, room_height, false)
+draw_set_alpha(_prev_alpha)
+draw_set_colour(_prev_color)
