@@ -451,11 +451,11 @@ function create_root_node(_x, _obj) {
 
 function scroll_map() {
 	if (mouse_wheel_down()) {
-		scroll_vel += scroll_accel;
+		scroll_vel -= scroll_accel * 3;
 	}
 
 	if (mouse_wheel_up()) {
-		scroll_vel -= scroll_accel;
+		scroll_vel += scroll_accel * 3;
 	}
 
 	if (scroll_vel != 0) {
@@ -463,6 +463,10 @@ function scroll_map() {
 		var _move = clamp(_root_y + scroll_vel, scroll_min_y, scroll_max_y) - _root_y;
 
 		with (map_node) {
+			y += _move;
+		}
+		
+		with (map) {
 			y += _move;
 		}
 
