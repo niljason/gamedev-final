@@ -18,6 +18,10 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 } else if (global.game_state == GAME_STATE.PLAY_CARD) {
 	global.game_state = GAME_STATE.PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.END_TURN) {
+	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
+	with (enemy_base) {
+		status_effects.block = 0;
+	}
 
 	// discard hand (might need more code for retain cards)
 	while (array_length(hand) > 0) {
