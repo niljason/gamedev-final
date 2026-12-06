@@ -1,7 +1,5 @@
 event_inherited();
 sprite_index = spr_energy;
-image_xscale = 2.25;
-image_yscale = 2.25;
 radius = 32;
 gui_left_margin = 88;
 gui_bottom_margin = 216;
