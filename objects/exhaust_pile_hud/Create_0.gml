@@ -13,3 +13,11 @@ gui_right_margin = 64;
 gui_bottom_margin = 216;
 hud_x = 0;
 hud_y = 0;
+
+exhaust_pile_tooltip = instance_create_depth(0, 0, -1, tooltip_hud);
+exhaust_pile_tooltip.reset_text(
+	"Exhaust Pile",
+	"Exhausted cards are removed from combat and cannot be drawn again this battle.",
+	noone,
+	-1
+);
