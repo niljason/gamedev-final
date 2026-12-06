@@ -115,7 +115,7 @@ intent_descriptions = {
 	},
 	cards: {
 		title: "Status Cards",
-		icon: spr_card,
+		icon: spr_status,
 		description: "This enemy intends to put Status cards in your deck.",
 	},
 	stun: {

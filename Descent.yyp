@@ -52,7 +52,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"Descent",
   "resources":[
@@ -167,6 +167,7 @@
     {"id":{"name":"spr_sharpen","path":"sprites/spr_sharpen/spr_sharpen.yy",},},
     {"id":{"name":"spr_siphon","path":"sprites/spr_siphon/spr_siphon.yy",},},
     {"id":{"name":"spr_slime","path":"sprites/spr_slime/spr_slime.yy",},},
+    {"id":{"name":"spr_status","path":"sprites/spr_status/spr_status.yy",},},
     {"id":{"name":"spr_stun","path":"sprites/spr_stun/spr_stun.yy",},},
     {"id":{"name":"spr_vuln","path":"sprites/spr_vuln/spr_vuln.yy",},},
     {"id":{"name":"spr_warrior_puff","path":"sprites/spr_warrior_puff/spr_warrior_puff.yy",},},

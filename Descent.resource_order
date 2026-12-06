@@ -87,6 +87,7 @@
     {"name":"spr_push","order":12,"path":"sprites/spr_push/spr_push.yy",},
     {"name":"spr_shackle","order":3,"path":"sprites/spr_shackle/spr_shackle.yy",},
     {"name":"spr_sharpen","order":5,"path":"sprites/spr_sharpen/spr_sharpen.yy",},
+    {"name":"spr_status","order":13,"path":"sprites/spr_status/spr_status.yy",},
     {"name":"spr_stun","order":4,"path":"sprites/spr_stun/spr_stun.yy",},
     {"name":"spr_vuln","order":1,"path":"sprites/spr_vuln/spr_vuln.yy",},
   ],
