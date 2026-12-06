@@ -81,6 +81,7 @@
     {"name":"spr_buff","order":9,"path":"sprites/spr_buff/spr_buff.yy",},
     {"name":"spr_camouflaged","order":7,"path":"sprites/spr_camouflaged/spr_camouflaged.yy",},
     {"name":"spr_debuff","order":10,"path":"sprites/spr_debuff/spr_debuff.yy",},
+    {"name":"spr_deck_icon","order":13,"path":"sprites/spr_deck_icon/spr_deck_icon.yy",},
     {"name":"spr_discard_icon","order":11,"path":"sprites/spr_discard_icon/spr_discard_icon.yy",},
     {"name":"spr_draw_icon","order":10,"path":"sprites/spr_draw_icon/spr_draw_icon.yy",},
     {"name":"spr_end_turn","order":2,"path":"sprites/spr_end_turn/spr_end_turn.yy",},
