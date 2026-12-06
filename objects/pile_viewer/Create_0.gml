@@ -45,6 +45,9 @@ function get_pile_cards() {
 		case "discard":
 			cards = _deck_manager.discard;
 			break;
+		case "exhaust":
+			cards = _deck_manager.exhaust;
+			break;
 		case "oops":
 			return; // implement later
 	}

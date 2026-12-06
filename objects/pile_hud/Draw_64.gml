@@ -12,6 +12,9 @@ if (instance_exists(_deck_manager)) {
 		case "discard":
 			_amount = array_length(_deck_manager.discard);
 			break;
+		case "exhaust":
+			_amount = array_length(_deck_manager.exhaust);
+			break;
 	}
 }
 
