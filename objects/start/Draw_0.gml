@@ -6,7 +6,7 @@ var _previous_draw_color = draw_get_colour()
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 if (hovered) {
-	draw_set_colour(c_gray)
+	draw_set_colour(c_yellow)
 }
 draw_text_transformed(x, y, "New Run", image_xscale, image_yscale, 0)
 draw_set_halign(_previous_halign);
