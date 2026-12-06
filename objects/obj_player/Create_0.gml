@@ -2,7 +2,7 @@ max_hp = 66;
 hp = max_hp;
 
 x = room_width / 2 - 400;
-y = room_height / 2;
+y = room_height / 2 + 100;
 
 status_effects = {
 	block: 0,

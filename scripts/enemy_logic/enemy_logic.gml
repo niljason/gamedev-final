@@ -26,8 +26,8 @@ function update_enemy_pos(idx) {
 function spawn_enemies() {
 	global.enemy_instances = [];
 
-	var _x = room_width / 2 + 100;
-	var _y = room_height / 2;
+	var _x = room_width / 2 + 200;
+	var _y = room_height / 2 + 100;
 	var _offset = 128;
 
 	for (var i = 0; i < array_length(global.enemy_types); i++) {
