@@ -4,17 +4,17 @@ enum ENCOUNTER_DIFFICULTY {
 	EASY,
 	HARD,
 	ELITE,
-	BOSS
+	BOSS,
 }
 
 enum ENCOUNTER_EVENT {
 	NONE,
 	CAMPFIRE,
 	// build upon
-	COUNT
+	COUNT,
 }
 
-global.event = ENCOUNTER_EVENT.NONE
+global.event = ENCOUNTER_EVENT.NONE;
 global.enemy_types = [];
 global.enemy_instances = [];
 global.target_enemy = undefined;
@@ -25,7 +25,7 @@ global.target_enemy = undefined;
 enum ENCOUNTER_REWARD {
 	STANDARD,
 	ELITE,
-	BOSS
+	BOSS,
 }
-global.combat_reward = 0
-combat_state = false
+global.combat_reward = 0;
+combat_state = false;

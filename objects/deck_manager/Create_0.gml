@@ -164,3 +164,14 @@ function display_event() {
 	);
 	}
 }
+
+
+
+function player_death() {
+    if (instance_exists(death_screen_hud)){
+		return
+	}
+	global.game_state = GAME_STATE.NOTHING
+	instance_deactivate_all(true)
+    instance_create_depth(0, 0, -1000, death_screen_hud)
+}

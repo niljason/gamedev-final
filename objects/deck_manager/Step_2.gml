@@ -3,7 +3,7 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 	draw = array_create(array_length(global.base_deck));
 	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
 	array_shuffle_ext(draw);
-	
+
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
 	// move all cards to the deck so it looks like drawing
@@ -31,22 +31,22 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 	}
 
 	// decrement
-	with(obj_player) {
+	with (obj_player) {
 		var _ritual = status_effects.ritual - 10;
 		if (_ritual > 0) {
 			status_effects.ritual = 10 + floor(_ritual * 0.75);
 		}
-		
-		status_effects.weak = max(0, status_effects.weak - 1)
-		status_effects.vulnerable = max(0, status_effects.vulnerable - 1)
+
+		status_effects.weak = max(0, status_effects.weak - 1);
+		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 	}
-	
+
 	global.game_state = GAME_STATE.ENEMY_TURN;
 } else if (global.game_state == GAME_STATE.END_BATTLE) {
-	if(reward_state == REWARD_STATE.CARD1 || reward_state == REWARD_STATE.CARD2) {
-		reward_state = REWARD_STATE.NONE	
-		reward_count++
-		handle_card_selection(reward_combat())
+	if (reward_state == REWARD_STATE.CARD1 || reward_state == REWARD_STATE.CARD2) {
+		reward_state = REWARD_STATE.NONE;
+		reward_count++;
+		handle_card_selection(reward_combat());
 	}
 }
 
@@ -56,23 +56,23 @@ if (hand_needs_reposition) {
 	hand_start_x =
 		room_width / 2
 		+ (hand_size - 1) * (global.card_width + global.card_offset) / 2;
-		
+
 	// get the hovered one's index if there is one
 	var _hovered_index = -1;
 	for (var i = 0; i < hand_size; i++) {
 		if (hand[i].hovered) {
-			_hovered_index = i
-			break
+			_hovered_index = i;
+			break;
 		}
 	}
-	
+
 	for (var i = 0; i < hand_size; i++) {
 		var _card_x = hand_start_x - (global.card_width + global.card_offset) * i;
 		hand[i].state_moving = true;
 		hand[i].endx = _card_x;
-		
+
 		// move cards away from the card that's being hovered
-		if (_hovered_index != -1 and i != _hovered_index) {
+		if (_hovered_index != -1 && i != _hovered_index) {
 			if (_hovered_index < i) {
 				hand[i].endx -= 32;
 			} else {
@@ -81,4 +81,9 @@ if (hand_needs_reposition) {
 		}
 	}
 	hand_needs_reposition = false;
+}
+
+// end game handling
+if (instance_exists(obj_player) && obj_player.hp <= 0) {
+    player_death()
 }

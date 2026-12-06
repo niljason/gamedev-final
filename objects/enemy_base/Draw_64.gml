@@ -29,7 +29,10 @@ for (var i = 0; i < array_length(_keys); i++) {
 		if (_value.hits > 1) {
 			_display_damage += "x" + string(_value.hits);
 		}
-		array_push(_intent_icons, {name: "attack", value: _damage, display_value: _display_damage});
+		array_push(
+			_intent_icons,
+			{name: "attack", value: _damage, display_value: _display_damage}
+		);
 		continue;
 	} else if (_key == "statuses") {
 		var _has_enemy_buff = false;
@@ -70,7 +73,11 @@ for (var i = 0; i < array_length(_keys); i++) {
 		}
 	}
 
-	draw_text(x - sprite_width / 2, y - sprite_height / 2 - 48 - _item_number * _line_height, _key + ": " + string(_value));
+	draw_text(
+		x - sprite_width / 2,
+		y - sprite_height / 2 - 48 - _item_number * _line_height,
+		_key + ": " + string(_value)
+	);
 	_item_number++;
 }
 

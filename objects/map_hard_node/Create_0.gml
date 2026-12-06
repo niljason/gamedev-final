@@ -1,4 +1,4 @@
 // Inherit the parent event
-event_inherited()
+event_inherited();
 
-encounter_difficulty = ENCOUNTER_DIFFICULTY.HARD
+encounter_difficulty = ENCOUNTER_DIFFICULTY.HARD;
