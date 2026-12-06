@@ -4,8 +4,9 @@ global.card_offset = -64;
 global.input_locked = false;
 global.current_encounter = undefined
 
+map_built = false
+
 randomize()
-build_map()
 
 global.game_font = font_add("Roboto-Medium.ttf", 18, false, false, 32, 128);
 global.small_font = font_add("Roboto-Medium.ttf", 12, false, false, 32, 128);
