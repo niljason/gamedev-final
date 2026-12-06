@@ -4,22 +4,22 @@
   "bboxMode":0,
   "bbox_bottom":53,
   "bbox_left":4,
-  "bbox_right":61,
-  "bbox_top":4,
+  "bbox_right":58,
+  "bbox_top":5,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"57f1f323-a574-4378-94e8-a07faa3281ca","name":"57f1f323-a574-4378-94e8-a07faa3281ca","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"024f7bd7-d64b-4c94-a5b3-6109f157b659","name":"024f7bd7-d64b-4c94-a5b3-6109f157b659","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":64,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"2813a202-a126-4360-873f-69c1f1eba594","blendMode":0,"displayName":"default","isLocked":false,"name":"2813a202-a126-4360-873f-69c1f1eba594","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"0a8fa58d-fb24-445d-880d-b5aa1e1302c2","blendMode":0,"displayName":"default","isLocked":false,"name":"0a8fa58d-fb24-445d-880d-b5aa1e1302c2","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_deck_icon",
   "nineSlice":null,
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"57f1f323-a574-4378-94e8-a07faa3281ca","path":"sprites/spr_deck_icon/spr_deck_icon.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"6a52a615-ff59-4d1e-b136-4f0cee19f3b8","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"024f7bd7-d64b-4c94-a5b3-6109f157b659","path":"sprites/spr_deck_icon/spr_deck_icon.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"8d03eec4-c1e8-4e90-b636-00fa3e0c97e0","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
