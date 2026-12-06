@@ -21,6 +21,10 @@ function get_status_icon(_status_name) {
 		case "buff": return spr_buff;
 		case "debuff": return spr_debuff;
 		case "block": return spr_block;
+		case "push": return spr_push;
+		case "pull": return spr_pull;
+		case "stun": return spr_stun;
+		case "cards": return spr_card;
 		case "strength": return spr_attack;
 		case "weak": return spr_weak;
 		case "vulnerable": return spr_vuln;
