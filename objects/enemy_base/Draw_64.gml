@@ -59,6 +59,18 @@ for (var i = 0; i < array_length(_keys); i++) {
 			array_push(_intent_icons, {name: "debuff", value: 1, display_value: ""});
 		}
 		continue;
+	} else {
+		var _intent_icon = get_status_icon(_key);
+		if (_intent_icon != -1) {
+			var _display_value = "";
+			var _intent_value = 1;
+			if (_key == "block" || _key == "push" || _key == "pull") {
+				_intent_value = _value;
+				_display_value = string(_value);
+			}
+			array_push(_intent_icons, {name: _key, value: _intent_value, display_value: _display_value});
+			continue;
+		}
 	}
 
 	draw_text(

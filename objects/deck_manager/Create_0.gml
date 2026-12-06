@@ -177,7 +177,7 @@ function display_event() {
 
 function player_death() {
     if (instance_exists(death_screen_hud)){
-		return	
+		return
 	}
 	global.game_state = GAME_STATE.NOTHING
 	instance_deactivate_all(true)

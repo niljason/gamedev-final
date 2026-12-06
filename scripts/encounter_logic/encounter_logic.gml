@@ -465,7 +465,7 @@ function scroll_map() {
 		with (map_node) {
 			y += _move;
 		}
-		
+
 		with (map) {
 			y += _move;
 		}
