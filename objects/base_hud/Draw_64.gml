@@ -1,5 +1,5 @@
 var _blend = c_white;
-if (hovered) {
+if (hovered && hover_blend) {
 	_blend = c_aqua;
 }
 if (click_timer > 0) {

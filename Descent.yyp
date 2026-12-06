@@ -138,6 +138,7 @@
     {"id":{"name":"spr_card","path":"sprites/spr_card/spr_card.yy",},},
     {"id":{"name":"spr_debuff","path":"sprites/spr_debuff/spr_debuff.yy",},},
     {"id":{"name":"spr_deck_draw","path":"sprites/spr_deck_draw/spr_deck_draw.yy",},},
+    {"id":{"name":"spr_end_turn","path":"sprites/spr_end_turn/spr_end_turn.yy",},},
     {"id":{"name":"spr_enemy_armored","path":"sprites/spr_enemy_armored/spr_enemy_armored.yy",},},
     {"id":{"name":"spr_enemy_base","path":"sprites/spr_enemy_base/spr_enemy_base.yy",},},
     {"id":{"name":"spr_enemy_status","path":"sprites/spr_enemy_status/spr_enemy_status.yy",},},
