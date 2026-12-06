@@ -27,26 +27,30 @@ function draw_card_at(_card, _x, _y) {
 	);
 
 	draw_set_halign(fa_center);
-	// don't set valign because this messes up the spacing of the text when there is wrapping
-	// draw_set_valign(fa_middle)
+	draw_set_valign(fa_middle)
 	draw_set_colour(c_white);
 	draw_set_alpha(1);
+	var _text_height = string_height(_card.energy)
 	draw_text_transformed(
 		_x - (global.card_width / 2 - 55) * _card.image_xscale,
-		_y - (global.card_height / 2) * _card.image_yscale,
+		_y - (global.card_height / 2 - _text_height / 2) * _card.image_yscale,
 		string(_card.energy),
 		_card.image_xscale,
 		_card.image_yscale,
 		0
 	);
+	var _max_text_width = 115
+	var _scale = min(1, _max_text_width / string_width(_card.name)) * _card.image_xscale
 	draw_text_transformed(
 		_x,
-		_y - (global.card_height / 2) * _card.image_yscale,
+		_y - (global.card_height / 2 - _text_height / 2) * _card.image_yscale,
 		_card.name,
-		_card.image_xscale,
-		_card.image_yscale,
+		_scale,
+		_scale,
 		0
 	);
+	// reset valign because this messes up the spacing of the text when there is wrapping
+	draw_set_valign(_previous_valign)
 
 	// kinda hardcoded value because when the card is hovered, the text wrapping messes up for somet reason
 	var _width = global.card_width - 90;

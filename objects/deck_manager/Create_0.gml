@@ -88,6 +88,10 @@ enum REWARD_STATE {
 reward_state = REWARD_STATE.NONE
 reward_count = 0
 selection = []
+skip_button = instance_create_depth(room_width / 2, room_height / 2 + 400, 0, skip)
+skip_button.image_xscale = 2
+skip_button.image_yscale = 2
+
 
 function draw_cards(num_cards) {
 	for (var i = 0; i < num_cards; i++) {
@@ -129,6 +133,9 @@ function handle_card_selection(_card_types) {
 		_card.image_yscale = 2
 		array_push(selection, _card)
 	}
+	
+	// show the skip button
+	skip.visible = true
 }
 
 function move_reward_states(_selected_index) {	
@@ -139,6 +146,7 @@ function move_reward_states(_selected_index) {
 		global.game_state = GAME_STATE.MAP
 		reward_state = REWARD_STATE.NONE
 		reward_count = 0
+		skip.visible = false
 	}
 	// don't delete the instance that got selected
 	for (var i = 0; i < array_length(selection); i++) {
