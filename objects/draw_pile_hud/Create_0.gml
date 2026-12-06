@@ -1,6 +1,13 @@
 event_inherited();
 pile_key = "draw";
 pile_label = "DRAW";
+show_pile_label = false;
+show_pile_amount = false;
+sprite_index = spr_draw_icon;
+image_xscale = 2;
+image_yscale = 2;
+pile_width = 128;
+pile_height = 128;
 gui_left_margin = 144;
 gui_bottom_margin = 96;
 hud_x = pile_width / 2 + gui_left_margin;

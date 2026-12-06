@@ -9,3 +9,5 @@ amount_y_offset = 14;
 // children vars
 pile_key = "";
 pile_label = "";
+show_pile_label = true;
+show_pile_amount = true;
