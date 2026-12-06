@@ -6,7 +6,7 @@ function reset() {
 	with (all) {
 		instance_destroy();
 	}
-	room_goto(rm_main);
+	move_to_room(rm_main);
 }
 
 function hover() {
