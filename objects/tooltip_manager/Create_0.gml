@@ -51,9 +51,9 @@ descriptions = {
 	},
 	freeze:  {
 		title: "Freeze",
-		icon: spr_extra_turn,
-		description: "Retain your hand at the end of your turn. Draw one less card per turn.",
-		card_description: "Retain your hand at the end of your turn. Draw one less card per turn.",
+		icon: spr_freeze,
+		description: "You no longer discard your hand at the end of your turn. You draw 1 less card at the start of your turn.",
+		card_description: "You no longer discard your hand at the end of your turn. You draw 1 less card at the start of your turn.",
 	},
 	shackled:  {
 		title: "Shackled",
@@ -64,8 +64,8 @@ descriptions = {
 	extra_turn:  {
 		title: "Extra turn",
 		icon: spr_extra_turn,
-		description: "You get an extra turn after this one.",
-		card_description: "You get an extra turn after this one.",
+		description: "Gives player an Extra Turn when destroyed.",
+		card_description: "Gives player an Extra Turn when destroyed.",
 	},
 	flames_of_hell:  {
 		title: "Flames of Hell",

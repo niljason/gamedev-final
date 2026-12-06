@@ -31,7 +31,7 @@ function get_status_icon(_status_name) {
 		case "stunned": return spr_stun;
 		case "siphon": return spr_siphon;
 		case "ritual": return spr_ritual;
-		case "freeze": return spr_extra_turn;
+		case "freeze": return spr_freeze;
 		case "shackled": return spr_shackle;
 		case "sharpen": return spr_sharpen;
 		case "flames_of_hell": return spr_flames_of_hell;
