@@ -8,7 +8,7 @@ moveset = [
 		statuses: [
 			{
 				name: "weak",
-				value: 1,
+				value: 2,
 				targets: {enemy: false, all_enemies: false, player: true},
 			}
 		],
