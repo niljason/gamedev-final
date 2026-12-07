@@ -50,6 +50,12 @@ function move_enemy(endx) {
 }
 
 function draw_enemy_info() {
+	if (hit_flash > 0) {
+		image_blend = c_red;
+		hit_flash--;
+	} else {
+		image_blend = c_white;
+	}
 	draw_self();
 	draw_text(
 		x - sprite_width / 2,
@@ -57,6 +63,125 @@ function draw_enemy_info() {
 		string(hp) + "/" + string(max_hp)
 	);
 	draw_status_icons(status_effects, x, y + sprite_height / 2 + 8);
+}
+
+function begin_enemy_action(_actor, _move, _actions) {
+	var _start_x = _actor.x;
+	deck_manager.combat_action = {
+		actor: _actor,
+		move: _move,
+		actions: _actions,
+		action_index: 0,
+		start_x: _start_x,
+		phase: "NEXT",
+	};
+	global.game_state = GAME_STATE.ENEMY_ACTION;
+}
+
+function enemy_action_damage(_actor, _value) {
+	var _weakness_mult = 0.75;
+	var _vulnerable_mult = 1.5;
+	var _damage = _value.damage + _actor.status_effects.strength - _actor.status_effects.siphon;
+	_damage = max(0, _damage);
+	if (_actor.status_effects.weak > 0) {
+		_damage *= _weakness_mult;
+	}
+	if (obj_player.status_effects.vulnerable > 0) {
+		_damage *= _vulnerable_mult;
+	}
+	return floor(_damage);
+}
+
+function resolve_enemy_non_attack(_actor, _name, _value) {
+	with (_actor) {
+		switch (_name) {
+			case "block":
+				status_effects.block += _value;
+				break;
+			case "statuses":
+				apply_statuses(_value);
+				break;
+			case "push":
+				enemy_move_back(_value);
+				break;
+			case "pull":
+				enemy_move_up(_value);
+				break;
+		}
+	}
+}
+
+function resolve_enemy_attack_hit(_action) {
+	var _raw_damage = _action.damage;
+	var _blocked = min(obj_player.status_effects.block, _raw_damage);
+	var _damage = _raw_damage - _blocked;
+	obj_player.status_effects.block -= _blocked;
+	obj_player.hp -= _damage;
+
+}
+
+function update_enemy_action() {
+	var _action = deck_manager.combat_action;
+	if (is_undefined(_action) || !instance_exists(_action.actor)) {
+		deck_manager.combat_action = undefined;
+		global.enemy_actions_remaining -= 1;
+		global.game_state = GAME_STATE.ENEMY_TURN;
+		return;
+	}
+
+	if (_action.phase == "NEXT") {
+		if (_action.action_index >= array_length(_action.actions)) {
+			deck_manager.combat_action = undefined;
+			global.enemy_actions_remaining -= 1;
+			global.game_state = GAME_STATE.ENEMY_TURN;
+			return;
+		}
+
+		var _name = _action.actions[_action.action_index];
+		var _value = struct_get(_action.move, _name);
+		if (_name == "attack") {
+			_action.damage = enemy_action_damage(_action.actor, _value);
+			_action.hits = _value.hits;
+			_action.hit_index = 0;
+			_action.hit_delay = 0;
+			if (_action.actor.status_effects.siphon > 0) {
+				_action.actor.status_effects.siphon -= 1;
+			}
+			var _direction = sign(obj_player.x - _action.actor.x);
+			_action.dash_x = _action.start_x + _direction * _action.actor.sprite_width * 0.5;
+			_action.phase = "DASH_OUT";
+		} else {
+			resolve_enemy_non_attack(_action.actor, _name, _value);
+			_action.action_index++;
+		}
+	} else if (_action.phase == "DASH_OUT") {
+		_action.actor.x = lerp(_action.actor.x, _action.dash_x, 0.35);
+		if (abs(_action.actor.x - _action.dash_x) < 0.5) {
+			_action.actor.x = _action.dash_x;
+			_action.phase = "HIT";
+		}
+	} else if (_action.phase == "HIT") {
+		if (_action.hit_delay > 0) {
+			_action.hit_delay--;
+		} else {
+			resolve_enemy_attack_hit(_action);
+			_action.hit_index++;
+			if (_action.hit_index >= _action.hits) {
+				_action.phase = "RETURN";
+			} else {
+				_action.hit_delay = 8;
+			}
+		}
+	} else if (_action.phase == "RETURN") {
+		_action.actor.x = lerp(_action.actor.x, _action.start_x, 0.35);
+		if (abs(_action.actor.x - _action.start_x) < 0.5) {
+			_action.actor.x = _action.start_x;
+			_action.action_index++;
+			_action.phase = "NEXT";
+		}
+	}
+
+	deck_manager.combat_action = _action;
 }
 
 function enemy_turn(_move, _actions) {

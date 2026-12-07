@@ -32,3 +32,4 @@ pushed_x = x + 128;
 
 needs_damage_recalculation = true;
 shown_damage = 0;
+hit_flash = 0;

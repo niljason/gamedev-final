@@ -1,4 +1,16 @@
-if (global.game_state == GAME_STATE.START_BATTLE) {
+if (global.game_state == GAME_STATE.PLAYER_ACTION) {
+	update_player_card_action();
+	if (instance_exists(obj_player) && obj_player.hp <= 0) {
+		player_death();
+	}
+	exit;
+} else if (global.game_state == GAME_STATE.ENEMY_ACTION) {
+	update_enemy_action();
+	if (instance_exists(obj_player) && obj_player.hp <= 0) {
+		player_death();
+	}
+	exit;
+} else if (global.game_state == GAME_STATE.START_BATTLE) {
 	// copy the base deck into the draw pile and then shuffle it
 	draw = array_create(array_length(global.base_deck));
 	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
@@ -14,8 +26,6 @@ if (global.game_state == GAME_STATE.START_BATTLE) {
 	energy_count = combat_energy;
 	global.enemy_turn += 1;
 	global.enemy_actions_remaining = instance_number(enemy_base);
-	global.game_state = GAME_STATE.PLAYER_TURN;
-} else if (global.game_state == GAME_STATE.PLAY_CARD) {
 	global.game_state = GAME_STATE.PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.END_TURN) {
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
