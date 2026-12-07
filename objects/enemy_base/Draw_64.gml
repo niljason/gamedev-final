@@ -6,10 +6,8 @@ if (state == ENEMY_STATE.IDLE) {
 	draw_enemy_info();
 } else if (state == ENEMY_STATE.PULLED) {
 	draw_enemy_info();
-	move_enemy(pulled_x);
 } else if (state == ENEMY_STATE.PUSHED) {
 	draw_enemy_info();
-	move_enemy(pushed_x);
 }
 
 var _next_move = moveset[move_index];

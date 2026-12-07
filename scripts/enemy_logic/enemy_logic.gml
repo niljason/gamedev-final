@@ -147,12 +147,29 @@ function update_enemy_action() {
 			if (_action.actor.status_effects.siphon > 0) {
 				_action.actor.status_effects.siphon -= 1;
 			}
+			// reposition may have occurred earlier in this move, so dash and
+			// return from the actor's current slot rather than the action's start.
+			_action.start_x = _action.actor.x;
 			var _direction = sign(obj_player.x - _action.actor.x);
 			_action.dash_x = _action.start_x + _direction * _action.actor.sprite_width * 0.5;
 			_action.phase = "DASH_OUT";
 		} else {
 			resolve_enemy_non_attack(_action.actor, _name, _value);
 			_action.action_index++;
+			if (_name == "push" || _name == "pull") {
+				_action.phase = "WAIT_FOR_MOVE";
+			}
+		}
+	} else if (_action.phase == "WAIT_FOR_MOVE") {
+		var _all_enemies_settled = true;
+		for (var i = 0; i < array_length(global.enemy_instances); i++) {
+			if (global.enemy_instances[i].state != ENEMY_STATE.IDLE) {
+				_all_enemies_settled = false;
+				break;
+			}
+		}
+		if (_all_enemies_settled) {
+			_action.phase = "NEXT";
 		}
 	} else if (_action.phase == "DASH_OUT") {
 		_action.actor.x = lerp(_action.actor.x, _action.dash_x, 0.35);
@@ -234,14 +251,14 @@ function enemy_move_back(_val) {
 		}
 	}
 
-	with (global.target_enemy) {
+	with (id) {
 		state = ENEMY_STATE.PUSHED;
 		pushed_x = x + 128 * enemy_passed;
 	}
 
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
-	array_insert(global.enemy_instances, _idx + enemy_passed, global.target_enemy);
+	array_insert(global.enemy_instances, _idx + enemy_passed, id);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx + enemy_passed, _type);
 }
@@ -258,14 +275,14 @@ function enemy_move_up(_val) {
 		}
 	}
 
-	with (global.target_enemy) {
+	with (id) {
 		state = ENEMY_STATE.PULLED;
 		pulled_x = x - 128 * enemy_passed;
 	}
 
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
-	array_insert(global.enemy_instances, _idx - enemy_passed, global.target_enemy);
+	array_insert(global.enemy_instances, _idx - enemy_passed, id);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
 }
