@@ -4,7 +4,7 @@ global.base_deck = [];
 
 var _deckx = draw_pile_hud.x;
 
-for (var i = 0; i < 5; i++) {
+for (var i = 0; i < 4; i++) {
 	// tetsing
 	// teto???
 	var _strike = instance_create_depth(_deckx, -200, 0, a_strike)

@@ -12,8 +12,8 @@
     "path":"folders/Objects/cards/player_cards/tests(cleanup_directory).yy",
   },
   "parentObjectId":{
-    "name":"base_starter_card",
-    "path":"objects/base_starter_card/base_starter_card.yy",
+    "name":"base_uncommon_card",
+    "path":"objects/base_uncommon_card/base_uncommon_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
