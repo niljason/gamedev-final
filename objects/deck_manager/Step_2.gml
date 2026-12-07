@@ -18,6 +18,16 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
+	// decrement statuses
+	with (obj_player) {
+		var _ritual = status_effects.ritual - 10;
+		if (_ritual > 0) {
+			status_effects.ritual = 10 + floor(_ritual * 0.75);
+		}
+
+		status_effects.weak = max(0, status_effects.weak - 1);
+		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
+	}
 	// move all cards to the deck so it looks like drawing
 	base_card.x = draw_pile_hud.x;
 	draw_cards(turn_start_draw);
@@ -38,17 +48,6 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		var discarded_card = array_pop(hand);
 		discarded_card.in_hand = false;
 		array_push(discard, discarded_card);
-	}
-
-	// decrement
-	with (obj_player) {
-		var _ritual = status_effects.ritual - 10;
-		if (_ritual > 0) {
-			status_effects.ritual = 10 + floor(_ritual * 0.75);
-		}
-
-		status_effects.weak = max(0, status_effects.weak - 1);
-		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 	}
 
 	global.game_state = GAME_STATE.ENEMY_TURN;
