@@ -134,6 +134,9 @@ function resolve_enemy_attack_hit(_action) {
 	var _damage = _raw_damage - _blocked;
 	obj_player.status_effects.block -= _blocked;
 	obj_player.hp -= _damage;
+	if (_damage > 0) {
+		obj_player.hit_flash = 5;
+	}
 
 }
 
