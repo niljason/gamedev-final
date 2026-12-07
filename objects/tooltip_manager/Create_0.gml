@@ -7,6 +7,12 @@ descriptions = {
 		description: "Prevents damage until next turn.",
 		card_description: "Prevents damage until next turn.",
 	},
+	exhaust: {
+		title: "Exhaust",
+		icon: spr_block,
+		description: "Goes into the Exhaust pile when played.",
+		card_description: "Goes into the Exhaust pile when played.",
+	},
 	ritual: {
 		title: "Ritual",
 		icon: spr_ritual,
