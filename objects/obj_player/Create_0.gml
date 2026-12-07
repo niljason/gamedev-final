@@ -1,5 +1,6 @@
 max_hp = 66;
 hp = max_hp;
+hit_flash = 0
 
 x = room_width / 2 - 400;
 y = room_height / 2 + 100;
