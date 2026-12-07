@@ -10,6 +10,13 @@ if (state == ENEMY_STATE.DEAD) {
 	exit;
 }
 
+// Position updates must run in Step so combat actions never wait on Draw.
+if (state == ENEMY_STATE.PULLED) {
+	move_enemy(pulled_x);
+} else if (state == ENEMY_STATE.PUSHED) {
+	move_enemy(pushed_x);
+}
+
 var _hover = hover();
 
 // only calculate damage when needed and not during every draw gui
@@ -28,7 +35,8 @@ if (needs_damage_recalculation) {
 	}
 }
 
-if (_hover && !global.input_locked) {
+// prevent target change between a card's dash and its impact.
+if (_hover && !global.input_locked && global.game_state == GAME_STATE.PLAYER_TURN) {
 	if (mouse_check_button_pressed(mb_left)) {
 		global.target_enemy = id;
 	}
@@ -38,9 +46,9 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.ene
 	needs_damage_recalculation = true;
 	var _move = moveset[move_index];
 	var _actions = struct_get_names(_move);
-	enemy_turn(_move, _actions);
+	array_sort(_actions, true);
+	begin_enemy_action(id, _move, _actions);
 
 	move_index = (move_index + 1) % array_length(moveset);
 	last_action_turn = global.enemy_turn;
-	global.enemy_actions_remaining -= 1;
 }

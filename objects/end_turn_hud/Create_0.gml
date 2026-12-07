@@ -6,7 +6,6 @@ hud_x = 0;
 hud_y = 128;
 gui_right_margin = 144;
 gui_y_offset = 200;
-hover_blend = false;
 
 end_turn_tooltip = instance_create_depth(0, 0, -1, tooltip_hud);
 end_turn_tooltip.reset_text(

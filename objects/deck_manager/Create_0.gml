@@ -57,6 +57,8 @@ enum GAME_STATE {
 	START_PLAYER_TURN,
 	PLAYER_TURN,
 	PLAY_CARD,
+	PLAYER_ACTION,
+	ENEMY_ACTION,
 	CARD_STUFF,
 	END_TURN,
 	ENEMY_TURN,
@@ -67,6 +69,9 @@ enum GAME_STATE {
 global.game_state = GAME_STATE.MAP;
 global.enemy_turn = 0;
 global.enemy_actions_remaining = 0;
+
+// combat action has short animation that happens btw turns
+combat_action = undefined;
 
 enum CARD_RARITY {
 	STARTER,

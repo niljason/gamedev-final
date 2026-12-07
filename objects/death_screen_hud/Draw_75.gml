@@ -13,15 +13,7 @@ draw_set_valign(fa_middle)
 draw_set_colour(c_white)
 draw_text_transformed(_gw / 2, _gh / 2 - 60, "FAILED", 3, 3, 0)
 
-var _blend = c_white
-if(hovered) {
-	_blend = c_aqua;
-}
-if (click_timer > 0) {
-	_blend = c_yellow;
-}
-
-draw_sprite_ext(sprite_index, 0, hud_x, hud_y, 1, 1, 0, _blend, 1)
+draw_sprite_ext(sprite_index, 0, hud_x, hud_y, 1, 1, 0, c_white, 1)
 draw_set_colour(c_white);
 draw_text(hud_x, hud_y, "RETRY")
 

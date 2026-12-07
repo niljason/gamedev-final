@@ -15,10 +15,3 @@ if (global.input_locked) {
 		hud_y + pile_height / 2
 	);
 }
-
-if (click_timer > 0) {
-	click_timer--;
-}
-if (!global.input_locked && hovered && mouse_check_button_pressed(mb_left)) {
-	click_timer = click_flash_duration;
-}

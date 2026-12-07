@@ -8,7 +8,6 @@ image_xscale = 2;
 image_yscale = 2;
 pile_width = 128;
 pile_height = 128;
-hover_blend = false;
 gui_left_margin = 144;
 gui_bottom_margin = 96;
 hud_x = pile_width / 2 + gui_left_margin;

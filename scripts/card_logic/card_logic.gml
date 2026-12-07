@@ -1,54 +1,184 @@
-function play_card(_effects) {
-	var _exhaust = false;
-	for (var i = 0; i < array_length(_effects); i++) {
-		// gets the name of the field so there's no redundant "name" field
-		var _key = struct_get_names(_effects[i])[0];
-		switch (_key) {
-			case "heal":
-				heal(struct_get(_effects[i], _key));
-				break;
-			case "attack":
-				attack(struct_get(_effects[i], _key));
-				break;
-			case "block":
-				gain_block(struct_get(_effects[i], _key));
-				break;
-			case "draw":
-				draw_from_deck(struct_get(_effects[i], _key));
-				break;
-			case "statuses":
-				var _statuses = struct_get(_effects[i], _key);
-				apply_statuses(_statuses);
-				break;
-			case "push":
-				push(struct_get(_effects[i], _key));
-				break;
-			case "pull":
-				pull(struct_get(_effects[i], _key));
-				break;
-			case "exhaust":
-				_exhaust = true;
-				break;
-			default:
-				break;
-		}
+function card_affects_enemy(_effects) {
+	if (!instance_exists(global.target_enemy)) {
+		return false;
 	}
 
+	for (var i = 0; i < array_length(_effects); i++) {
+		var _key = struct_get_names(_effects[i])[0];
+		if (_key == "attack" || _key == "push" || _key == "pull") {
+			return true;
+		}
+		if (_key == "statuses") {
+			var _statuses = struct_get(_effects[i], _key);
+			for (var j = 0; j < array_length(_statuses); j++) {
+				if (_statuses[j].targets.enemy || _statuses[j].targets.all_enemies) {
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+function begin_player_card_action(_card, _effects) {
+	var _needs_dash = card_affects_enemy(_effects);
+	var _start_x = obj_player.x;
+	var _dash_x = _start_x;
+	if (_needs_dash) {
+		var _direction = sign(global.target_enemy.x - obj_player.x);
+		_dash_x += _direction * obj_player.sprite_width * 0.5;
+	}
+
+	deck_manager.combat_action = {
+		card: _card,
+		effects: _effects,
+		start_x: _start_x,
+		dash_x: _dash_x,
+		needs_dash: _needs_dash,
+		target: global.target_enemy,
+		effect_index: 0,
+		exhaust: false,
+		phase: _needs_dash ? "DASH_OUT" : "NEXT_EFFECT",
+	};
+	global.game_state = GAME_STATE.PLAYER_ACTION;
+}
+
+function update_player_card_action() {
+	var _action = deck_manager.combat_action;
+	if (is_undefined(_action)) {
+		global.game_state = GAME_STATE.PLAYER_TURN;
+		return;
+	}
+
+	if (_action.phase == "DASH_OUT") {
+		obj_player.x = lerp(obj_player.x, _action.dash_x, 0.35);
+		if (abs(obj_player.x - _action.dash_x) < 0.5) {
+			obj_player.x = _action.dash_x;
+			_action.phase = "NEXT_EFFECT";
+		}
+	} else if (_action.phase == "NEXT_EFFECT") {
+		if (_action.effect_index >= array_length(_action.effects)) {
+			finish_card_play(_action.card, _action.exhaust);
+			_action.phase = _action.needs_dash ? "RETURN" : "COMPLETE";
+		} else {
+			var _effect = _action.effects[_action.effect_index];
+			var _key = struct_get_names(_effect)[0];
+			var _value = struct_get(_effect, _key);
+			if (_key == "attack") {
+				_action.damage = get_damage_against(_value, _action.target);
+				_action.hits = _value.hits;
+				_action.hit_index = 0;
+				_action.hit_delay = 0;
+				obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
+				_action.phase = "HIT";
+			} else {
+				_action.exhaust = resolve_card_effect(_effect) || _action.exhaust;
+				_action.effect_index++;
+			}
+		}
+	} else if (_action.phase == "HIT") {
+		if (_action.hit_delay > 0) {
+			_action.hit_delay--;
+		} else {
+			resolve_player_attack_hit(_action);
+			_action.hit_index++;
+			if (_action.hit_index >= _action.hits) {
+				_action.effect_index++;
+				_action.phase = "NEXT_EFFECT";
+			} else {
+				_action.hit_delay = 8;
+			}
+		}
+	} else if (_action.phase == "RETURN") {
+		obj_player.x = lerp(obj_player.x, _action.start_x, 0.35);
+		if (abs(obj_player.x - _action.start_x) < 0.5) {
+			obj_player.x = _action.start_x;
+			_action.phase = "COMPLETE";
+		}
+	} else if (_action.phase == "COMPLETE") {
+		deck_manager.combat_action = undefined;
+		global.game_state = GAME_STATE.PLAYER_TURN;
+		return;
+	}
+
+	deck_manager.combat_action = _action;
+}
+
+function resolve_card_effect(_effect) {
+	// gets the name of the field so there's no redundant "name" field
+	var _key = struct_get_names(_effect)[0];
+	var _value = struct_get(_effect, _key);
+	switch (_key) {
+		case "heal":
+			heal(_value);
+			break;
+		case "attack":
+			attack(_value);
+			break;
+		case "block":
+			gain_block(_value);
+			break;
+		case "draw":
+			draw_from_deck(_value);
+			break;
+		case "statuses":
+			apply_statuses(_value);
+			break;
+		case "push":
+			push(_value);
+			break;
+		case "pull":
+			pull(_value);
+			break;
+		case "exhaust":
+			return true;
+	}
+	return false;
+}
+
+function finish_card_play(id, _exhaust) {
 	if (_exhaust) {
 		array_push(deck_manager.exhaust, id);
 	} else {
 		array_push(deck_manager.discard, id);
 	}
 	array_delete(deck_manager.hand, array_get_index(deck_manager.hand, id), 1);
+	deck_manager.hand_needs_reposition = true;
+}
+
+function play_card(_effects, id) {
+	var _exhaust = false;
+	for (var i = 0; i < array_length(_effects); i++) {
+		_exhaust = resolve_card_effect(_effects[i]) || _exhaust;
+	}
+	finish_card_play(id, _exhaust);
+}
+
+function resolve_player_attack_hit(_action) {
+	if (!instance_exists(_action.target)) {
+		return;
+	}
+
+	var _enemy_block = _action.target.status_effects.block;
+	var _remaining_damage = max(0, _action.damage - _enemy_block);
+	_action.target.status_effects.block = max(0, _enemy_block - _action.damage);
+	_action.target.hp -= _remaining_damage;
+	_action.target.hit_flash = 5;
+	if (_action.target.hp <= 0) {
+		_action.target.state = ENEMY_STATE.DEAD;
+	}
 }
 
 // calculates damage READ only so we can display it on cards
 function get_damage(_base_damage) {
+	return get_damage_against(_base_damage, global.target_enemy);
+}
+
+function get_damage_against(_base_damage, _target) {
 	var weakness_mult = 0.75;
 	var vulnerable_mult = 1.5;
 	var dmg_falloff = 0.2;
 
-	var _target = global.target_enemy;
 	var _status = obj_player.status_effects;
 	var _idx = array_get_index(global.enemy_instances, _target);
 	var _damage = _base_damage.damage;
