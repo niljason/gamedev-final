@@ -4,7 +4,7 @@ function enemy_death(_id) {
 	array_delete(global.enemy_instances, _index, 1);
 	array_delete(global.enemy_types, _index, 1);
 
-	if (array_length(_inst) > 0) {
+	if (array_length(global.enemy_instances) > 0) {
 		global.target_enemy = global.enemy_instances[0];
 	} else {
 		global.target_enemy = undefined;
@@ -192,9 +192,13 @@ function update_enemy_action() {
 			_action.phase = "NEXT";
 		}
 	} else if (_action.phase == "DASH_OUT") {
-		_action.actor.x = lerp(_action.actor.x, _action.dash_x, 0.35);
-		if (abs(_action.actor.x - _action.dash_x) < 0.5) {
-			_action.actor.x = _action.dash_x;
+		var _actor = _action.actor;
+		var _dash_x = _action.dash_x;
+		with (_actor) {
+			x = lerp(x, _dash_x, 0.35);
+		}
+		if (abs(_actor.x - _dash_x) < 0.5) {
+			_actor.x = _dash_x;
 			_action.phase = "HIT";
 		}
 	} else if (_action.phase == "HIT") {
@@ -210,9 +214,13 @@ function update_enemy_action() {
 			}
 		}
 	} else if (_action.phase == "RETURN") {
-		_action.actor.x = lerp(_action.actor.x, _action.start_x, 0.35);
-		if (abs(_action.actor.x - _action.start_x) < 0.5) {
-			_action.actor.x = _action.start_x;
+		var _actor = _action.actor;
+		var _start_x = _action.start_x;
+		with (_actor) {
+			x = lerp(x, _start_x, 0.35);
+		}
+		if (abs(_actor.x - _start_x) < 0.5) {
+			_actor.x = _start_x;
 			_action.action_index++;
 			_action.phase = "NEXT";
 		}
