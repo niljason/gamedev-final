@@ -61,6 +61,7 @@
   "resources":[
     {"id":{"name":"a_block","path":"objects/a_block/a_block.yy",},},
     {"id":{"name":"a_covet","path":"objects/a_covet/a_covet.yy",},},
+    {"id":{"name":"a_drain","path":"objects/a_drain/a_drain.yy",},},
     {"id":{"name":"a_draw_test","path":"objects/a_draw_test/a_draw_test.yy",},},
     {"id":{"name":"a_ghastly_haunt","path":"objects/a_ghastly_haunt/a_ghastly_haunt.yy",},},
     {"id":{"name":"a_multi_status_test","path":"objects/a_multi_status_test/a_multi_status_test.yy",},},
