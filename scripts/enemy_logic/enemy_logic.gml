@@ -57,11 +57,28 @@ function draw_enemy_info() {
 		image_blend = c_white;
 	}
 	draw_self();
+	var _prev_halign = draw_get_halign()
+	var _prev_valign = draw_get_valign()
+	var _prev_color = draw_get_colour()
+	var _hp = string(hp) + "/" + string(max_hp)
+	var _hp_height = string_height(_hp)
+	var _hp_width = string_width(_hp)
+
+	draw_set_halign(fa_center)
+	draw_set_valign(fa_middle)
+
+	draw_set_colour(c_red)
+	draw_rectangle(x - sprite_width / 2, y - sprite_height / 2 - 24 - _hp_height / 2, x - sprite_width / 2 + (hp / max_hp) * sprite_width, y - sprite_height /  2 - 24 + _hp_height / 2, false)
+	draw_set_colour(_prev_color)
+	draw_rectangle(x - sprite_width / 2, y - sprite_height / 2 - 24 - _hp_height / 2, x + sprite_width / 2, y - sprite_height /  2 - 24 + _hp_height / 2, true)
 	draw_text(
-		x - sprite_width / 2,
+		x,
 		y - sprite_height / 2 - 24,
-		string(hp) + "/" + string(max_hp)
+		_hp
 	);
+	
+	draw_set_halign(_prev_halign)
+	draw_set_valign(_prev_valign)
 	draw_status_icons(status_effects, x, y + sprite_height / 2 + 8);
 }
 
