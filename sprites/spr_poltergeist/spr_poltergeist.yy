@@ -26,7 +26,7 @@
   ],
   "name":"spr_poltergeist",
   "nineSlice":null,
-  "origin":9,
+  "origin":4,
   "parent":{
     "name":"enemy",
     "path":"folders/Sprites/enemy.yy",
@@ -88,7 +88,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":48,
-    "yorigin":2,
+    "yorigin":48,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
