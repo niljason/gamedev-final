@@ -4,12 +4,6 @@ function enemy_death(_id) {
 	array_delete(global.enemy_instances, _index, 1);
 	array_delete(global.enemy_types, _index, 1);
 
-	if (array_length(global.enemy_instances) > 0) {
-		global.target_enemy = global.enemy_instances[0];
-	} else {
-		global.target_enemy = undefined;
-	}
-
 	instance_destroy(_id);
 	update_enemy_pos(_index);
 }

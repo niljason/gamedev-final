@@ -35,13 +35,6 @@ if (needs_damage_recalculation) {
 	}
 }
 
-// prevent target change between a card's dash and its impact.
-if (_hover && !global.input_locked && global.game_state == GAME_STATE.PLAYER_TURN) {
-	if (mouse_check_button_pressed(mb_left)) {
-		global.target_enemy = id;
-	}
-}
-
 if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.enemy_turn) {
 	needs_damage_recalculation = true;
 	var _move = moveset[move_index];
