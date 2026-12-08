@@ -14,5 +14,6 @@ card_effects = [
 				targets: {player: true, enemy: false, all_enemies: false},
 			}
 		],
-	}
+	},
+	{exhaust: true}
 ];

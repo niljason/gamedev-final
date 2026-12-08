@@ -107,7 +107,7 @@ function random_encounter(_id) {
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
 		var _encounters = [
 			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
-			{two_puffs: [enemy_warrior_puff, enemy_wizard_puff]},
+			{two_puffs: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
 			{demon_below: [enemy_demonic_projection]}
 			// {poltergeist: [enemy_poltergeist]}
 		];

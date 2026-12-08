@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"base_rarity_cards",
-    "path":"folders/Objects/cards/player_cards/base_rarity_cards.yy",
+    "path":"folders/Objects/cards/player cards/base_rarity_cards.yy",
   },
   "parentObjectId":{
     "name":"base_player_card",

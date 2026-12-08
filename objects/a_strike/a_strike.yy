@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"starter_cards",
-    "path":"folders/Objects/cards/player_cards/starter_cards.yy",
+    "path":"folders/Objects/cards/player cards/starter_cards.yy",
   },
   "parentObjectId":{
     "name":"base_starter_card",

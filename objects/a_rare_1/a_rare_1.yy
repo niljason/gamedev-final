@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"tests(cleanup_directory)",
-    "path":"folders/Objects/cards/player_cards/tests(cleanup_directory).yy",
+    "path":"folders/Objects/cards/player cards/tests(cleanup_directory).yy",
   },
   "parentObjectId":{
     "name":"base_rare_card",

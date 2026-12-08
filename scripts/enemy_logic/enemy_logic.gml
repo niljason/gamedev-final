@@ -31,10 +31,25 @@ function spawn_enemies() {
 	var _offset = 128;
 
 	for (var i = 0; i < array_length(global.enemy_types); i++) {
-		array_push(
-			global.enemy_instances,
-			instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
-		);
+		// for specific enemies
+		if(global.enemy_types[0]==enemy_slime) {
+			var _set = [1, 2, 0]
+			array_push(
+				global.enemy_instances,
+				instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
+			);
+			
+			var _moveset = global.enemy_instances[i].moveset
+			repeat(_set[i]) {
+				array_push(_moveset, array_shift(_moveset))
+			}
+		}
+		else {
+			array_push(
+				global.enemy_instances,
+				instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
+			);	
+		}
 	}
 }
 
@@ -257,6 +272,9 @@ function enemy_turn(_move, _actions) {
 				// this function lives in card_logic but it can also be used here
 				apply_statuses(_value);
 				break;
+			case "shuffle":
+				enemy_shuffle(_value);
+				break;
 			case "push":
 				enemy_move_back(_value);
 				break;
@@ -313,6 +331,15 @@ function enemy_move_up(_val) {
 	array_insert(global.enemy_instances, _idx - enemy_passed, id);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
+}
+
+function enemy_shuffle(_val) {
+	var _amt = _val.amount
+	var _card = _val.card
+	
+	repeat(_amt) {
+		array_push(deck_manager.discard, _card)
+	}
 }
 
 // value is a struct with damage & hits
