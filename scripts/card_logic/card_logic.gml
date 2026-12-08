@@ -271,7 +271,15 @@ function apply_statuses(_statuses, _target) {
 				struct_set(_target_status, _status_name, _curr_val + _add_val);
 			}
 		} else if (_statuses[i].targets.all_enemies) {
-			// unimplemented
+			for (var j = 0; j < array_length(global.enemy_instances); j++) {
+				var _enemy = global.enemy_instances[j];
+				if (instance_exists(_enemy) && _enemy.hp > 0) {
+					_enemy.needs_damage_recalculation = true;
+					var _enemy_statuses = _enemy.status_effects;
+					var _enemy_current = struct_get(_enemy_statuses, _status_name);
+					struct_set(_enemy_statuses, _status_name, _enemy_current + _add_val);
+				}
+			}
 		}
 		if (_statuses[i].targets.player) {
 			_target_status = obj_player.status_effects;
