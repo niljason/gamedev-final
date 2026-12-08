@@ -29,7 +29,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 	}
 	// move all cards to the deck so it looks like drawing
-	base_card.x = draw_pile_hud.x;
+	base_player_card.x = draw_pile_hud.x;
 	draw_cards(turn_start_draw);
 	obj_player.status_effects.block = 0;
 	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10);
