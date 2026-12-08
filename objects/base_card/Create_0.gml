@@ -18,6 +18,7 @@ state_moving = false;
 endx = x;
 hovered = false;
 targets_single_enemy = undefined;
+old_text = "";
 
 enum CARD_STATE {
 	REWARD,

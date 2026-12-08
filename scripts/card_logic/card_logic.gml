@@ -1,8 +1,4 @@
 function card_affects_enemy(_effects) {
-	if (!instance_exists(global.target_enemy)) {
-		return false;
-	}
-
 	for (var i = 0; i < array_length(_effects); i++) {
 		var _key = struct_get_names(_effects[i])[0];
 		if (_key == "attack" || _key == "push" || _key == "pull") {
@@ -20,12 +16,12 @@ function card_affects_enemy(_effects) {
 	return false;
 }
 
-function begin_player_card_action(_card, _effects) {
-	var _needs_dash = card_affects_enemy(_effects);
+function begin_player_card_action(_card, _effects, _enemy) {
+	var _needs_dash = _enemy == noone ? false : card_affects_enemy(_effects);
 	var _start_x = obj_player.x;
 	var _dash_x = _start_x;
 	if (_needs_dash) {
-		var _direction = sign(global.target_enemy.x - obj_player.x);
+		var _direction = sign(_enemy.x - obj_player.x);
 		_dash_x += _direction * obj_player.sprite_width * 0.5;
 	}
 
@@ -35,7 +31,7 @@ function begin_player_card_action(_card, _effects) {
 		start_x: _start_x,
 		dash_x: _dash_x,
 		needs_dash: _needs_dash,
-		target: global.target_enemy,
+		target: _enemy,
 		effect_index: 0,
 		exhaust: false,
 		phase: _needs_dash ? "DASH_OUT" : "NEXT_EFFECT",
@@ -72,7 +68,7 @@ function update_player_card_action() {
 				obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 				_action.phase = "HIT";
 			} else {
-				_action.exhaust = resolve_card_effect(_effect) || _action.exhaust;
+				_action.exhaust = resolve_card_effect(_effect, _action.target) || _action.exhaust;
 				_action.effect_index++;
 			}
 		}
@@ -104,16 +100,16 @@ function update_player_card_action() {
 	deck_manager.combat_action = _action;
 }
 
-function resolve_card_effect(_effect) {
+function resolve_card_effect(_effect, _target) {
 	// gets the name of the field so there's no redundant "name" field
 	var _key = struct_get_names(_effect)[0];
 	var _value = struct_get(_effect, _key);
 	switch (_key) {
 		case "heal":
-			heal(_value);
+			heal(_target);
 			break;
 		case "attack":
-			attack(_value);
+			attack(_value, _target);
 			break;
 		case "block":
 			gain_block(_value);
@@ -122,13 +118,13 @@ function resolve_card_effect(_effect) {
 			draw_from_deck(_value);
 			break;
 		case "statuses":
-			apply_statuses(_value);
+			apply_statuses(_value, _target);
 			break;
 		case "push":
-			push(_value);
+			push(_value, _target);
 			break;
 		case "pull":
-			pull(_value);
+			pull(_value, _target);
 			break;
 		case "exhaust":
 			return true;
@@ -144,14 +140,6 @@ function finish_card_play(id, _exhaust) {
 	}
 	array_delete(deck_manager.hand, array_get_index(deck_manager.hand, id), 1);
 	deck_manager.hand_needs_reposition = true;
-}
-
-function play_card(_effects, id) {
-	var _exhaust = false;
-	for (var i = 0; i < array_length(_effects); i++) {
-		_exhaust = resolve_card_effect(_effects[i]) || _exhaust;
-	}
-	finish_card_play(id, _exhaust);
 }
 
 function resolve_player_attack_hit(_action) {
@@ -170,10 +158,6 @@ function resolve_player_attack_hit(_action) {
 }
 
 // calculates damage READ only so we can display it on cards
-function get_damage(_base_damage) {
-	return get_damage_against(_base_damage, global.target_enemy);
-}
-
 function get_damage_against(_base_damage, _target) {
 	var weakness_mult = 0.75;
 	var vulnerable_mult = 1.5;
@@ -202,8 +186,7 @@ function get_damage_against(_base_damage, _target) {
 	return _damage;
 }
 
-function attack(_base_damage) {
-	var _target = global.target_enemy;
+function attack(_base_damage, _target) {
 	var _damage = get_damage(_base_damage) * _base_damage.hits;
 	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 
@@ -223,8 +206,7 @@ function attack(_base_damage) {
 	}
 }
 
-function heal(_) {
-	var _target = global.target_enemy;
+function heal(_target) {
 	obj_player.hp += _target.status_effects.siphon;
 	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
 }
@@ -239,7 +221,7 @@ function draw_from_deck(num_cards) {
 	}
 }
 
-function apply_statuses(_statuses) {
+function apply_statuses(_statuses, _target) {
 	for (var i = 0; i < array_length(_statuses); i++) {
 		var _status_name = _statuses[i].name;
 		var _add_val = _statuses[i].value;
@@ -247,8 +229,8 @@ function apply_statuses(_statuses) {
 		// WHOSE status to modify
 		var _target_status = undefined;
 		if (_statuses[i].targets.enemy && !_statuses[i].targets.all_enemies) {
-			global.target_enemy.needs_damage_recalculation = true;
-			_target_status = global.target_enemy.status_effects;
+			_target.needs_damage_recalculation = true;
+			_target_status = _target.status_effects;
 			var _curr_val = struct_get(_target_status, _status_name);
 			struct_set(_target_status, _status_name, _curr_val + _add_val);
 		} else if (_statuses[i].targets.all_enemies) {
@@ -262,11 +244,11 @@ function apply_statuses(_statuses) {
 	}
 }
 
-function push(_val) {
-	if (!instance_exists(global.target_enemy) || global.target_enemy.hp <= 0) {
+function push(_val, _target) {
+	if (!instance_exists(_target) || _target <= 0) {
 		return;
 	}
-	var _idx = array_get_index(global.enemy_instances, global.target_enemy);
+	var _idx = array_get_index(global.enemy_instances, _target);
 	var enemy_count = array_length(global.enemy_instances);
 	var enemy_passed = min(_val, enemy_count - 1 - _idx);
 
@@ -277,23 +259,23 @@ function push(_val) {
 		}
 	}
 
-	with (global.target_enemy) {
+	with (_target) {
 		state = ENEMY_STATE.PUSHED;
 		pushed_x = x + 128 * enemy_passed;
 	}
 
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
-	array_insert(global.enemy_instances, _idx + enemy_passed, global.target_enemy);
+	array_insert(global.enemy_instances, _idx + enemy_passed, _target);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx + enemy_passed, _type);
 }
 
-function pull(_val) {
-	if (!instance_exists(global.target_enemy) || global.target_enemy.hp <= 0) {
+function pull(_val, _target) {
+	if (!instance_exists(_target) || _target <= 0) {
 		return;
 	}
-	var _idx = array_get_index(global.enemy_instances, global.target_enemy);
+	var _idx = array_get_index(global.enemy_instances, _target);
 	var enemy_count = array_length(global.enemy_instances);
 	var enemy_passed = min(_val, _idx);
 
@@ -304,14 +286,14 @@ function pull(_val) {
 		}
 	}
 
-	with (global.target_enemy) {
+	with (_target) {
 		state = ENEMY_STATE.PULLED;
 		pulled_x = x - 128 * enemy_passed;
 	}
 
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
-	array_insert(global.enemy_instances, _idx - enemy_passed, global.target_enemy);
+	array_insert(global.enemy_instances, _idx - enemy_passed, _target);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
 }

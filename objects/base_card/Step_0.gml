@@ -4,7 +4,7 @@ if (!in_hand && !in_card_reward) {
 
 if (is_undefined(targets_single_enemy)) {
 	while (true) {
-		print("HELLO user, you probably added a card and you forgot to set targets single enemy variable. Fix your code pls.")
+		print("HELLO user, you probably added a card and you forgot to set targets_single_enemy variable. Fix your code pls.")
 		print("card obj: " + string(object_index));
 	}
 }
@@ -54,18 +54,6 @@ if (in_card_reward) {
 }
 
 if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
-	// check enemy statuses and calculate damage if this is an attack card
-	if (array_contains(asset_get_tags(object_index, asset_object), "attack")) {
-		// find the damage in the effects
-		var _damage = 0;
-		for (var i = 0; i < array_length(card_effects); i++) {
-			if (struct_exists(card_effects[i], "attack")) {
-				_damage = get_damage(card_effects[i].attack);
-			}
-		}
-		// replace damage number in text with the new number
-		text = string_replace(base_text, "X", string(_damage));
-	}
 	if (mouse_check_button_pressed(mb_left)) {
 		state = CARD_STATE.TARGETING
 	}
@@ -78,18 +66,39 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 		&& global.game_state == GAME_STATE.PLAYER_TURN
 		&& deck_manager.energy_count >= energy;
 	var _mouse_pressed = mouse_check_button_pressed(mb_left)
+	var _selected_enemy = collision_point(mouse_x, mouse_y, enemy_base, false, false)
+	// check enemy statuses and calculate damage if this is an attack card
+
+	if (_selected_enemy != noone and array_contains(asset_get_tags(object_index, asset_object), "attack")) {
+		// find the damage in the effects
+		var _damage = 0;
+		for (var i = 0; i < array_length(card_effects); i++) {
+			if (struct_exists(card_effects[i], "attack")) {
+				_damage = get_damage_against(card_effects[i].attack, _selected_enemy);
+			}
+		}
+		if (old_text == "") { // save base text without touching other code
+			old_text = text
+		}
+		// replace damage number in text with the new number
+		text = string_replace(base_text, "X", string(_damage));
+	} else if (old_text != "") {
+		// replace text with base text if not hovering on anyone and base text was set before
+		text = old_text
+	}
+	
 	if (_mouse_pressed) {
 		// check if clicking on an enemy
-		if (can_play_card and collision_point(mouse_x, mouse_y, enemy_base, false, false)) {
+		if (can_play_card and _selected_enemy != noone) {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
-			begin_player_card_action(id, card_effects);
+			begin_player_card_action(id, card_effects, _selected_enemy);
 			in_hand = false;
 			state = CARD_STATE.DECK
 		} else if (!targets_single_enemy) {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
-			begin_player_card_action(id, card_effects);
+			begin_player_card_action(id, card_effects, noone);
 			in_hand = false;
 			state = CARD_STATE.DECK
 		} else {

@@ -1,8 +1,9 @@
-var _target = global.target_enemy;
+target = collision_point(mouse_x, mouse_y, enemy_base, false, false);
 
-if (_target != undefined) {
-	x = _target.x;
-	y = _target.y - 20;
+if (target != noone) {
+	curr += pi / period
+	x = target.x;
+	y = target.y - 20;
+} else {
+	curr = 0
 }
-
-curr += pi / period
