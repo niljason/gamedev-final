@@ -29,6 +29,7 @@
   ],
   "ResourceOrderSettings":[
     {"name":"a_block","order":1,"path":"objects/a_block/a_block.yy",},
+    {"name":"a_bully","order":2,"path":"objects/a_bully/a_bully.yy",},
     {"name":"a_drain","order":4,"path":"objects/a_drain/a_drain.yy",},
     {"name":"a_draw_test","order":7,"path":"objects/a_draw_test/a_draw_test.yy",},
     {"name":"a_ghastly_haunt","order":3,"path":"objects/a_ghastly_haunt/a_ghastly_haunt.yy",},

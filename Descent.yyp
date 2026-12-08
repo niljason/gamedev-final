@@ -60,6 +60,7 @@
   "name":"Descent",
   "resources":[
     {"id":{"name":"a_block","path":"objects/a_block/a_block.yy",},},
+    {"id":{"name":"a_bully","path":"objects/a_bully/a_bully.yy",},},
     {"id":{"name":"a_covet","path":"objects/a_covet/a_covet.yy",},},
     {"id":{"name":"a_drain","path":"objects/a_drain/a_drain.yy",},},
     {"id":{"name":"a_draw_test","path":"objects/a_draw_test/a_draw_test.yy",},},

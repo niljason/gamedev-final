@@ -152,6 +152,8 @@ function replace_deck_with_op_cards() {
 		a_block,
 		a_block,
 		a_ghastly_haunt,
+		a_bully,
+		a_drain,
 	];
 	for (var i = 0; i < array_length(_op_cards); i++) {
 		var _card = instance_create_depth(draw_pile_hud.x, -200, 0, _op_cards[i]);

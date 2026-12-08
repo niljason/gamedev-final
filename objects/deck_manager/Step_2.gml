@@ -1,5 +1,5 @@
 // Debug deck: F6 replaces the player's deck with 3 Oneshots, 2 Defends,
-// and Ghastly Haunt. Do not replace it during an active card animation.
+// Ghastly Haunt, Bully, and Drain. Do not replace it during an active card animation.
 if (
 	keyboard_check_pressed(vk_f6)
 	&& global.game_state != GAME_STATE.PLAYER_ACTION

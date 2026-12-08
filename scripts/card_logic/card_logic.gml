@@ -190,6 +190,9 @@ function get_damage_against(_base_damage, _target) {
 	var _status = obj_player.status_effects;
 	var _idx = array_get_index(global.enemy_instances, _target);
 	var _damage = _base_damage.damage;
+	if (struct_exists(_base_damage, "damage_per_siphon")) {
+		_damage += _base_damage.damage_per_siphon * _target.status_effects.siphon;
+	}
 	// Order:
 	// additive effects like strength/siphon, then multiplicative effects like weak/vuln
 	_damage += _status.strength - _status.siphon;
