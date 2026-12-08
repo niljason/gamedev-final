@@ -116,7 +116,7 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 				status_effects.block += _value;
 				break;
 			case "statuses":
-				apply_statuses(_value);
+				apply_statuses(_value, id);
 				break;
 			case "push":
 				enemy_move_back(_value);
@@ -255,7 +255,7 @@ function enemy_turn(_move, _actions) {
 				break;
 			case "statuses":
 				// this function lives in card_logic but it can also be used here
-				apply_statuses(_value);
+				apply_statuses(_value, id);
 				break;
 			case "push":
 				enemy_move_back(_value);
