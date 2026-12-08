@@ -57,14 +57,16 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 	if (mouse_check_button_pressed(mb_left)) {
 		state = CARD_STATE.TARGETING
 	}
-	y = lerp(y, target_y, 0.9);
+	y = lerp(y, target_y, 0.2);
 } else if (state == CARD_STATE.TARGETING) {
 	if (targets_single_enemy) {
-		y = target_y
+		y = lerp(y, target_y, 0.2);
+		endx = target_x
 	} else {
 		x = mouse_x
 		y = mouse_y
 	}
+	state_moving = true
 	// play card
 	var can_play_card =
 		instance_exists(deck_manager)
@@ -109,10 +111,12 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 		} else {
 			state = CARD_STATE.HAND
 		}
+		deck_manager.hand_needs_reposition = true;
 	}
 	
 	if (keyboard_check_pressed(vk_escape) or mouse_check_button_pressed(mb_right)) {
 		state = CARD_STATE.HAND
+		deck_manager.hand_needs_reposition = true;
 	}
 } else {
 	y = lerp(y, card_original_y, 0.2);

@@ -7,6 +7,8 @@ card_sprite = spr_card;
 
 card_original_y = y;
 target_y = y - 64;
+card_original_x = x;
+target_x = room_width / 2;
 
 in_hand = false;
 in_card_reward = false;

@@ -26,7 +26,7 @@ var _box_width = 340;
 var _x_offset = 8;
 var _y_offset = 16;
 
-if (_hovered_entity != noone) {
+if (_hovered_entity != noone && _hovered_card == noone) {
 	// scan the enemy intent? probably make the key intent_attack or something
 
 	// look at the entity's statuses and display the correct values for each

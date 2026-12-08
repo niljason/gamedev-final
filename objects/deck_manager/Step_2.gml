@@ -70,7 +70,7 @@ if (hand_needs_reposition) {
 	// get the hovered one's index if there is one
 	var _hovered_index = -1;
 	for (var i = 0; i < hand_size; i++) {
-		if (hand[i].hovered) {
+		if (hand[i].hovered or hand[i].state == CARD_STATE.TARGETING) {
 			_hovered_index = i;
 			break;
 		}
@@ -80,6 +80,7 @@ if (hand_needs_reposition) {
 		var _card_x = hand_start_x - (global.card_width + global.card_offset) * i;
 		hand[i].state_moving = true;
 		hand[i].endx = _card_x;
+		hand[i].card_original_x = _card_x;
 
 		// move cards away from the card that's being hovered
 		if (_hovered_index != -1 && i != _hovered_index) {
