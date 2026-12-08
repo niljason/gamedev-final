@@ -1,4 +1,7 @@
 if (!in_hand && !in_card_reward) {
+	hovered = false;
+	image_xscale = 1;
+	image_yscale = 1;
 	return;
 }
 
@@ -22,7 +25,7 @@ if (in_hand) {
 
 if (hovered) {
 	image_xscale = lerp(image_xscale, _target_scale, 0.9);
-	image_yscale = lerp(image_xscale, _target_scale, 0.9);
+	image_yscale = lerp(image_yscale, _target_scale, 0.9);
 } else {
 	image_xscale = lerp(image_xscale, _current_scale, 0.15);
 	image_yscale = lerp(image_yscale, _current_scale, 0.15);
