@@ -27,7 +27,7 @@ if (in_hand or state == CARD_STATE.TARGETING) {
 	_target_scale = 1.2;
 }
 
-if (hovered) {
+if (hovered or state == CARD_STATE.TARGETING) {
 	image_xscale = lerp(image_xscale, _target_scale, 0.9);
 	image_yscale = lerp(image_xscale, _target_scale, 0.9);
 } else {
@@ -59,7 +59,12 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 	}
 	y = lerp(y, target_y, 0.9);
 } else if (state == CARD_STATE.TARGETING) {
-	y = target_y
+	if (targets_single_enemy) {
+		y = target_y
+	} else {
+		x = mouse_x
+		y = mouse_y
+	}
 	// play card
 	var can_play_card =
 		instance_exists(deck_manager)
@@ -89,13 +94,13 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 	
 	if (_mouse_pressed) {
 		// check if clicking on an enemy
-		if (can_play_card and _selected_enemy != noone) {
+		if (can_play_card and _selected_enemy != noone and targets_single_enemy) {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
 			begin_player_card_action(id, card_effects, _selected_enemy);
 			in_hand = false;
 			state = CARD_STATE.DECK
-		} else if (can_play_card and !targets_single_enemy {
+		} else if (can_play_card and !targets_single_enemy) {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
 			begin_player_card_action(id, card_effects, noone);
@@ -106,7 +111,7 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 		}
 	}
 	
-	if (keyboard_check_pressed(vk_escape)) {
+	if (keyboard_check_pressed(vk_escape) or mouse_check_button_pressed(mb_right)) {
 		state = CARD_STATE.HAND
 	}
 } else {
