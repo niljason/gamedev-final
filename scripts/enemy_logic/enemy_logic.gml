@@ -339,7 +339,6 @@ function enemy_move_up(_val) {
 function enemy_shuffle(_actor, _val) {
 	for (var i = 0; i < _val.amount; i++) {
 		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card)
-		array_push(deck_manager.discard, _card)
 		_card.temporary = true
 		_card.shuffling = true
 		_card.shuffle_wait = 16 + i * 16

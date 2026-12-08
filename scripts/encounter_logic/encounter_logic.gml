@@ -21,10 +21,8 @@ function end_combat() {
 	global.game_state = GAME_STATE.END_BATTLE;
 	global.target_enemy = undefined;
 	
-	with (base_card) {
-		if (temporary) {
-			instance_destroy();
-		}
+	with (base_junk_card) {
+		instance_destroy()
 	}
 
 	with (deck_manager) {
@@ -41,6 +39,7 @@ function end_combat() {
 	}
 
 	reset_status();
+
 
 	with (map_node) {
 		y = ystart;

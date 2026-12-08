@@ -2,5 +2,5 @@
 event_inherited();
 
 if (shuffling) {
-	draw_card_at(id, x, y)
+	draw_card_at(id, x, y);
 }
