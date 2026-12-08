@@ -17,7 +17,7 @@ if (in_hand && _prev_hover_state != hovered) {
 
 var _target_scale = 1;
 var _current_scale = 1;
-if (in_hand) {
+if (in_hand or state == CARD_STATE.TARGETING) {
 	_target_scale = 1.5;
 } else if (in_card_reward) {
 	_current_scale = 2;
@@ -95,7 +95,7 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 			begin_player_card_action(id, card_effects, _selected_enemy);
 			in_hand = false;
 			state = CARD_STATE.DECK
-		} else if (!targets_single_enemy) {
+		} else if (can_play_card and !targets_single_enemy {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
 			begin_player_card_action(id, card_effects, noone);
