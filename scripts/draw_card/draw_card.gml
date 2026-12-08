@@ -8,7 +8,7 @@ function move_card(endx) {
 	}
 }
 
-function draw_card_at(_card, _x, _y) {
+function draw_card_at(_card, _x, _y, _scale_x, _scale_y, _is_hovered) {
 	var _previous_halign = draw_get_halign();
 	var _previous_valign = draw_get_valign();
 	var _previous_colour = draw_get_colour();
@@ -19,8 +19,8 @@ function draw_card_at(_card, _x, _y) {
 		_card.image_index,
 		_x,
 		_y,
-		_card.image_xscale,
-		_card.image_yscale,
+		_scale_x,
+		_scale_y,
 		_card.image_angle,
 		_card.image_blend,
 		_card.image_alpha
@@ -32,18 +32,18 @@ function draw_card_at(_card, _x, _y) {
 	draw_set_alpha(1);
 	var _text_height = string_height(_card.energy)
 	draw_text_transformed(
-		_x - (global.card_width / 2 - 55) * _card.image_xscale,
-		_y - (global.card_height / 2 - _text_height / 2) * _card.image_yscale,
+		_x - (global.card_width / 2 - 55) * _scale_x,
+		_y - (global.card_height / 2 - _text_height / 2) * _scale_y,
 		string(_card.energy),
-		_card.image_xscale,
-		_card.image_yscale,
+		_scale_x,
+		_scale_y,
 		0
 	);
 	var _max_text_width = 115
-	var _scale = min(1, _max_text_width / string_width(_card.name)) * _card.image_xscale
+	var _scale = min(1, _max_text_width / string_width(_card.name)) * _scale_x
 	draw_text_transformed(
 		_x,
-		_y - (global.card_height / 2 - _text_height / 2) * _card.image_yscale,
+		_y - (global.card_height / 2 - _text_height / 2) * _scale_y,
 		_card.name,
 		_scale,
 		_scale,
@@ -54,18 +54,18 @@ function draw_card_at(_card, _x, _y) {
 
 	// kinda hardcoded value because when the card is hovered, the text wrapping messes up for somet reason
 	var _width = global.card_width - 90;
-	if (_card.hovered) {
+	if (_is_hovered) {
 		_width = _width * 1.5 - 85;
 	}
 	draw_set_font(global.small_font);
 	draw_text_ext_transformed(
 		_x,
-		_y - (global.card_height / 2 - 130) * _card.image_yscale,
+		_y - (global.card_height / 2 - 130) * _scale_y,
 		_card.text,
 		25,
 		_width,
-		_card.image_xscale,
-		_card.image_yscale,
+		_scale_x,
+		_scale_y,
 		0
 	);
 	draw_set_font(global.game_font);

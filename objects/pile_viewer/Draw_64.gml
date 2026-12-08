@@ -3,15 +3,6 @@ if (!is_open) {
 }
 
 var _cards = get_pile_cards();
-var _card_width = global.card_width;
-var _card_height = global.card_height;
-var _header_height = header_line_height * 3;
-var _grid_width =
-	cards_per_row * _card_width
-	+ (cards_per_row - 1) * global.card_offset * 0.75;
-var _grid_left = display_get_gui_width() / 2 - _grid_width / 2;
-var _grid_top = viewer_margin + _header_height;
-var _grid_bottom = display_get_gui_height() - viewer_margin;
 
 draw_set_colour(c_black);
 draw_set_alpha(0.75);
@@ -23,24 +14,33 @@ draw_set_valign(fa_top);
 draw_set_colour(c_white);
 draw_set_alpha(1);
 
+var _hovered_card_index = -1;
 for (var i = 0; i < array_length(_cards); i++) {
 	var _card = _cards[i];
-	var _row = floor(i / cards_per_row);
 	if (!instance_exists(_card)) {
 		continue;
 	}
 
-	var _column = i % cards_per_row;
-	var _x =
-		_grid_left
-		+ _card_width / 2
-		+ _column * (_card_width + global.card_offset * 0.75);
-	var _y = _grid_top + _card_height / 2 + _row * (_card_height + row_gap) - scroll_y;
-	//if (_y + _card_height / 2 < _grid_top || _y - _card_height / 2 > _grid_bottom) {
-	//	continue;
-	//}
+	if (_card == hovered_card) {
+		_hovered_card_index = i;
+		continue;
+	}
 
-	draw_card_at(_card, _x, _y);
+	var _position = get_card_position(i);
+	draw_card_at(_card, _position.x, _position.y, 1, 1, false);
+}
+
+// Draw this last so its larger preview stays legible
+if (_hovered_card_index != -1) {
+	var _hovered_position = get_card_position(_hovered_card_index);
+	draw_card_at(
+		hovered_card,
+		_hovered_position.x,
+		_hovered_position.y,
+		viewer_hover_scale,
+		viewer_hover_scale,
+		true
+	);
 }
 
 draw_text(viewer_margin, viewer_margin, "Esc to close");

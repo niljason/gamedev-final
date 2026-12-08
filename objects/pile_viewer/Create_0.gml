@@ -10,6 +10,8 @@ scroll_y = 0;
 scroll_target_y = 0;
 scroll_step = 64;
 scroll_smoothing = 0.2;
+hovered_card = noone;
+viewer_hover_scale = 1.25;
 
 function open_pile(_pile_key, _pile_label) {
 	is_open = true;
@@ -18,6 +20,7 @@ function open_pile(_pile_key, _pile_label) {
 	pile_label = _pile_label;
 	scroll_y = 0;
 	scroll_target_y = 0;
+	hovered_card = noone;
 }
 
 function pile_sorter(current, next) {
@@ -56,4 +59,20 @@ function get_pile_cards() {
 	array_copy(sorted, 0, cards, 0, len);
 	array_sort(sorted, pile_sorter);
 	return sorted;
+}
+
+function get_card_position(_index) {
+	var _card_width = global.card_width;
+	var _card_height = global.card_height;
+	var _grid_width =
+		cards_per_row * _card_width
+		+ (cards_per_row - 1) * global.card_offset * 0.75;
+	var _grid_left = display_get_gui_width() / 2 - _grid_width / 2;
+	var _row = floor(_index / cards_per_row);
+	var _column = _index % cards_per_row;
+
+	return {
+		x: _grid_left + _card_width / 2 + _column * (_card_width + global.card_offset * 0.75),
+		y: viewer_margin + header_line_height * 3 + _card_height / 2 + _row * (_card_height + row_gap) - scroll_y,
+	};
 }
