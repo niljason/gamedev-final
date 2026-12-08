@@ -133,6 +133,9 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "statuses":
 				apply_statuses(_value);
 				break;
+			case "shuffle":
+				enemy_shuffle(_actor, _value);
+				break;
 			case "push":
 				enemy_move_back(_value);
 				break;
@@ -333,12 +336,13 @@ function enemy_move_up(_val) {
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
 }
 
-function enemy_shuffle(_val) {
-	var _amt = _val.amount
-	var _card = _val.card
-	
-	repeat(_amt) {
+function enemy_shuffle(_actor, _val) {
+	for (var i = 0; i < _val.amount; i++) {
+		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card)
 		array_push(deck_manager.discard, _card)
+		_card.temporary = true
+		_card.shuffling = true
+		_card.shuffle_wait = 16 + i * 16
 	}
 }
 

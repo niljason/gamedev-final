@@ -20,6 +20,12 @@ function start_combat(_encounter) {
 function end_combat() {
 	global.game_state = GAME_STATE.END_BATTLE;
 	global.target_enemy = undefined;
+	
+	with (base_card) {
+		if (temporary) {
+			instance_destroy();
+		}
+	}
 
 	with (deck_manager) {
 		for (var i = 0; i < array_length(hand); i++) {
@@ -108,8 +114,8 @@ function random_encounter(_id) {
 		var _encounters = [
 			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
 			{two_puffs: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
-			{demon_below: [enemy_demonic_projection]}
-			// {poltergeist: [enemy_poltergeist]}
+			{demon_below: [enemy_demonic_projection]},
+			{poltergeist: [enemy_polter, enemy_geist]}
 		];
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD;
 		return _encounters[irandom(array_length(_encounters) - 1)];
