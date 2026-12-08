@@ -149,21 +149,18 @@ function replace_deck_with_op_cards() {
 		a_oneshot_test,
 		a_oneshot_test,
 		a_oneshot_test,
-		a_block,
-		a_block,
 		a_ghastly_haunt,
 		a_bully,
 		a_drain,
-		a_intimidating_strike,
 		a_sacrifice,
 		a_lick,
-		a_miasma,
 		a_draw_test,
 		a_draw_test,
 		a_draw_test,
 		a_draw_test,
 		a_draw_test,
 		a_draw_test,
+		a_float,
 	];
 	for (var i = 0; i < array_length(_op_cards); i++) {
 		var _card = instance_create_depth(draw_pile_hud.x, -200, 0, _op_cards[i]);
