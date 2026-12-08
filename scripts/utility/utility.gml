@@ -47,7 +47,8 @@ function draw_status_icon_list(_statuses, _center_x, _top_y) {
 	var _active_statuses = [];
 	for (var i = 0; i < array_length(_statuses); i++) {
 		var _status = _statuses[i];
-		if (_status.value > 0 && get_status_icon(_status.name) != -1) {
+		// A zero-damage attack is still an intent
+		if ((_status.value > 0 || _status.name == "attack") && get_status_icon(_status.name) != -1) {
 			array_push(_active_statuses, _status);
 		}
 	}
