@@ -86,6 +86,7 @@
     {"id":{"name":"a_scare","path":"objects/a_scare/a_scare.yy",},},
     {"id":{"name":"a_siphon_test","path":"objects/a_siphon_test/a_siphon_test.yy",},},
     {"id":{"name":"a_slap_around","path":"objects/a_slap_around/a_slap_around.yy",},},
+	{"id":{"name":"a_soul_explosion","path":"objects/a_soul_explosion/a_soul_explosion.yy",},},
     {"id":{"name":"a_spook","path":"objects/a_spook/a_spook.yy",},},
     {"id":{"name":"a_strength_test","path":"objects/a_strength_test/a_strength_test.yy",},},
     {"id":{"name":"a_strike","path":"objects/a_strike/a_strike.yy",},},
