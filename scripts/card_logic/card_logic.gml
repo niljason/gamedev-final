@@ -1,5 +1,5 @@
-function card_affects_enemy(_effects) {
-	if (!instance_exists(global.target_enemy)) {
+function card_affects_enemy(_effects, _target) {
+	if (!instance_exists(_target)) {
 		return false;
 	}
 
@@ -21,11 +21,14 @@ function card_affects_enemy(_effects) {
 }
 
 function begin_player_card_action(_card, _effects) {
-	var _needs_dash = card_affects_enemy(_effects);
+	// Keep the selected enemy with the action. Effects can span several frames,
+	// while global.target_enemy can change when an enemy dies or is retargeted.
+	var _target = global.target_enemy;
+	var _needs_dash = card_affects_enemy(_effects, _target);
 	var _start_x = obj_player.x;
 	var _dash_x = _start_x;
 	if (_needs_dash) {
-		var _direction = sign(global.target_enemy.x - obj_player.x);
+		var _direction = sign(_target.x - obj_player.x);
 		_dash_x += _direction * obj_player.sprite_width * 0.5;
 	}
 
@@ -35,7 +38,7 @@ function begin_player_card_action(_card, _effects) {
 		start_x: _start_x,
 		dash_x: _dash_x,
 		needs_dash: _needs_dash,
-		target: global.target_enemy,
+		target: _target,
 		effect_index: 0,
 		exhaust: false,
 		phase: _needs_dash ? "DASH_OUT" : "NEXT_EFFECT",
@@ -72,7 +75,7 @@ function update_player_card_action() {
 				obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 				_action.phase = "HIT";
 			} else {
-				_action.exhaust = resolve_card_effect(_effect) || _action.exhaust;
+				_action.exhaust = resolve_card_effect(_effect, _action.target) || _action.exhaust;
 				_action.effect_index++;
 			}
 		}
@@ -104,16 +107,16 @@ function update_player_card_action() {
 	deck_manager.combat_action = _action;
 }
 
-function resolve_card_effect(_effect) {
+function resolve_card_effect(_effect, _target) {
 	// gets the name of the field so there's no redundant "name" field
 	var _key = struct_get_names(_effect)[0];
 	var _value = struct_get(_effect, _key);
 	switch (_key) {
 		case "heal":
-			heal(_value);
+			heal(_target);
 			break;
 		case "attack":
-			attack(_value);
+			attack(_value, _target);
 			break;
 		case "block":
 			gain_block(_value);
@@ -122,13 +125,13 @@ function resolve_card_effect(_effect) {
 			draw_from_deck(_value);
 			break;
 		case "statuses":
-			apply_statuses(_value);
+			apply_statuses(_value, _target);
 			break;
 		case "push":
-			push(_value);
+			push(_value, _target);
 			break;
 		case "pull":
-			pull(_value);
+			pull(_value, _target);
 			break;
 		case "exhaust":
 			return true;
@@ -148,8 +151,9 @@ function finish_card_play(id, _exhaust) {
 
 function play_card(_effects, id) {
 	var _exhaust = false;
+	var _target = global.target_enemy;
 	for (var i = 0; i < array_length(_effects); i++) {
-		_exhaust = resolve_card_effect(_effects[i]) || _exhaust;
+		_exhaust = resolve_card_effect(_effects[i], _target) || _exhaust;
 	}
 	finish_card_play(id, _exhaust);
 }
@@ -175,6 +179,10 @@ function get_damage(_base_damage) {
 }
 
 function get_damage_against(_base_damage, _target) {
+	if (!instance_exists(_target)) {
+		return 0;
+	}
+
 	var weakness_mult = 0.75;
 	var vulnerable_mult = 1.5;
 	var dmg_falloff = 0.2;
@@ -182,6 +190,9 @@ function get_damage_against(_base_damage, _target) {
 	var _status = obj_player.status_effects;
 	var _idx = array_get_index(global.enemy_instances, _target);
 	var _damage = _base_damage.damage;
+	if (struct_exists(_base_damage, "damage_per_siphon")) {
+		_damage += _base_damage.damage_per_siphon * _target.status_effects.siphon;
+	}
 	// Order:
 	// additive effects like strength/siphon, then multiplicative effects like weak/vuln
 	_damage += _status.strength - _status.siphon;
@@ -202,29 +213,33 @@ function get_damage_against(_base_damage, _target) {
 	return _damage;
 }
 
-function attack(_base_damage) {
-	var _target = global.target_enemy;
-	var _damage = get_damage(_base_damage) * _base_damage.hits;
+function attack(_base_damage, _target) {
+	if (!instance_exists(_target) || _target.hp <= 0) {
+		return;
+	}
+
+	var _damage = get_damage_against(_base_damage, _target) * _base_damage.hits;
 	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 
-	if (_target != undefined) {
-		var _enemy_block = _target.status_effects.block;
-		if (_enemy_block > 0) {
-			var _remaining_damage = max(0, _damage - _enemy_block);
-			_target.status_effects.block = max(0, _enemy_block - _damage);
-			_target.hp -= _remaining_damage;
-		} else {
-			_target.hp -= _damage;
-		}
+	var _enemy_block = _target.status_effects.block;
+	if (_enemy_block > 0) {
+		var _remaining_damage = max(0, _damage - _enemy_block);
+		_target.status_effects.block = max(0, _enemy_block - _damage);
+		_target.hp -= _remaining_damage;
+	} else {
+		_target.hp -= _damage;
+	}
 
-		if (_target.hp <= 0) {
-			_target.state = ENEMY_STATE.DEAD;
-		}
+	if (_target.hp <= 0) {
+		_target.state = ENEMY_STATE.DEAD;
 	}
 }
 
-function heal(_) {
-	var _target = global.target_enemy;
+function heal(_target) {
+	if (!instance_exists(_target) || _target.hp <= 0) {
+		return;
+	}
+
 	obj_player.hp += _target.status_effects.siphon;
 	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
 }
@@ -239,7 +254,7 @@ function draw_from_deck(num_cards) {
 	}
 }
 
-function apply_statuses(_statuses) {
+function apply_statuses(_statuses, _target) {
 	for (var i = 0; i < array_length(_statuses); i++) {
 		var _status_name = _statuses[i].name;
 		var _add_val = _statuses[i].value;
@@ -247,12 +262,24 @@ function apply_statuses(_statuses) {
 		// WHOSE status to modify
 		var _target_status = undefined;
 		if (_statuses[i].targets.enemy && !_statuses[i].targets.all_enemies) {
-			global.target_enemy.needs_damage_recalculation = true;
-			_target_status = global.target_enemy.status_effects;
-			var _curr_val = struct_get(_target_status, _status_name);
-			struct_set(_target_status, _status_name, _curr_val + _add_val);
+			// A preceding effect may have killed this action's target. Do not
+			// retarget or dereference its destroyed instance for a follow-up effect.
+			if (instance_exists(_target) && _target.hp > 0) {
+				_target.needs_damage_recalculation = true;
+				_target_status = _target.status_effects;
+				var _curr_val = struct_get(_target_status, _status_name);
+				struct_set(_target_status, _status_name, _curr_val + _add_val);
+			}
 		} else if (_statuses[i].targets.all_enemies) {
-			// unimplemented
+			for (var j = 0; j < array_length(global.enemy_instances); j++) {
+				var _enemy = global.enemy_instances[j];
+				if (instance_exists(_enemy) && _enemy.hp > 0) {
+					_enemy.needs_damage_recalculation = true;
+					var _enemy_statuses = _enemy.status_effects;
+					var _enemy_current = struct_get(_enemy_statuses, _status_name);
+					struct_set(_enemy_statuses, _status_name, _enemy_current + _add_val);
+				}
+			}
 		}
 		if (_statuses[i].targets.player) {
 			_target_status = obj_player.status_effects;
@@ -262,11 +289,11 @@ function apply_statuses(_statuses) {
 	}
 }
 
-function push(_val) {
-	if (!instance_exists(global.target_enemy) || global.target_enemy.hp <= 0) {
+function push(_val, _target) {
+	if (!instance_exists(_target) || _target.hp <= 0) {
 		return;
 	}
-	var _idx = array_get_index(global.enemy_instances, global.target_enemy);
+	var _idx = array_get_index(global.enemy_instances, _target);
 	var enemy_count = array_length(global.enemy_instances);
 	var enemy_passed = min(_val, enemy_count - 1 - _idx);
 
@@ -277,23 +304,23 @@ function push(_val) {
 		}
 	}
 
-	with (global.target_enemy) {
+	with (_target) {
 		state = ENEMY_STATE.PUSHED;
 		pushed_x = x + 128 * enemy_passed;
 	}
 
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
-	array_insert(global.enemy_instances, _idx + enemy_passed, global.target_enemy);
+	array_insert(global.enemy_instances, _idx + enemy_passed, _target);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx + enemy_passed, _type);
 }
 
-function pull(_val) {
-	if (!instance_exists(global.target_enemy) || global.target_enemy.hp <= 0) {
+function pull(_val, _target) {
+	if (!instance_exists(_target) || _target.hp <= 0) {
 		return;
 	}
-	var _idx = array_get_index(global.enemy_instances, global.target_enemy);
+	var _idx = array_get_index(global.enemy_instances, _target);
 	var enemy_count = array_length(global.enemy_instances);
 	var enemy_passed = min(_val, _idx);
 
@@ -304,14 +331,14 @@ function pull(_val) {
 		}
 	}
 
-	with (global.target_enemy) {
+	with (_target) {
 		state = ENEMY_STATE.PULLED;
 		pulled_x = x - 128 * enemy_passed;
 	}
 
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
-	array_insert(global.enemy_instances, _idx - enemy_passed, global.target_enemy);
+	array_insert(global.enemy_instances, _idx - enemy_passed, _target);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
 }
