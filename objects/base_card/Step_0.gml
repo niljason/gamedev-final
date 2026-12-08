@@ -36,26 +36,8 @@ if (hovered && !global.input_locked) {
 		text = string_replace(base_text, "X", string(_damage));
 	}
 	if (mouse_check_button_pressed(mb_left)) {
-		// play card
-		var can_play_card =
-			instance_exists(deck_manager)
-			&& global.game_state == GAME_STATE.PLAYER_TURN
-			&& deck_manager.energy_count >= energy;
-		if (can_play_card) {
-			var _hand_index = -1;
-			// find card id in hand so we can remove it later
-			for (var i = 0; i < array_length(deck_manager.hand); i++) {
-				if (deck_manager.hand[i] == id) {
-					_hand_index = i;
-					break;
-				}
-			}
-
-			deck_manager.energy_count -= energy;
-			deck_manager.hand_needs_reposition = true;
-
-			begin_player_card_action(id, card_effects);
-			in_hand = false;
+		if (instance_exists(deck_manager)) {
+			deck_manager.play_hand_card(id);
 		}
 	}
 	y = lerp(y, target_y, 0.9);

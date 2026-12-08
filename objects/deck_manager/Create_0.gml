@@ -101,6 +101,39 @@ reward_state = REWARD_STATE.NONE
 reward_count = 0
 selection = []
 
+function play_hand_card(_card) {
+	if (
+		global.input_locked
+		|| global.game_state != GAME_STATE.PLAYER_TURN
+		|| !instance_exists(_card)
+		|| !array_contains(hand, _card)
+		|| energy_count < _card.energy
+	) {
+		return false;
+	}
+
+	energy_count -= _card.energy;
+	hand_needs_reposition = true;
+	begin_player_card_action(_card, _card.card_effects);
+	_card.in_hand = false;
+	return true;
+}
+
+function open_pile_viewer(_pile_key, _pile_label) {
+	if (
+		global.input_locked
+		|| global.game_state == GAME_STATE.MAP
+		|| global.game_state == GAME_STATE.END_BATTLE
+	) {
+		return;
+	}
+
+	var _viewer = instance_find(pile_viewer, 0);
+	if (instance_exists(_viewer) && !_viewer.is_open) {
+		_viewer.open_pile(_pile_key, _pile_label);
+	}
+}
+
 
 function draw_cards(num_cards) {
 	for (var i = 0; i < num_cards; i++) {
