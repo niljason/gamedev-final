@@ -99,9 +99,6 @@ enum REWARD_STATE {
 reward_state = REWARD_STATE.NONE
 reward_count = 0
 selection = []
-skip_button = instance_create_depth(room_width / 2, room_height / 2 + 400, 0, skip)
-skip_button.image_xscale = 2
-skip_button.image_yscale = 2
 
 
 function draw_cards(num_cards) {
@@ -179,26 +176,26 @@ function replace_deck_with_op_cards() {
 }
 
 function handle_card_selection(_card_types) {
-	var _gap = 480
-	var _startx = room_width / 2 - _gap
-	var _starty = room_height / 2
-	var _count = array_length(selection)
-	
+	selection = [];
 	for (var i = 0; i < array_length(_card_types); i++) {
-		var _x = _startx + _gap * i 
-		var _card = instance_create_depth(_x, room_height / 2, 0, _card_types[i]);
-		_card.selection_index = i
-		_card.in_card_reward = true
-		_card.image_xscale = 2
-		_card.image_yscale = 2
-		array_push(selection, _card)
+		var _card = instance_create_depth(0, -200, 0, _card_types[i]);
+		array_push(selection, _card);
 	}
-	
-	// show the skip button
-	skip.visible = true
+
+	var _reward_viewer = instance_create_depth(0, 0, -100000, card_reward_viewer);
+	_reward_viewer.open_selection(
+		selection,
+		function(_card) {
+			add_card(_card);
+			move_reward_states(_card);
+		},
+		function() {
+			move_reward_states(noone);
+		}
+	);
 }
 
-function move_reward_states(_selected_index) {	
+function move_reward_states(_selected_card) {
 	if (reward_count == 1) {
 		reward_state = REWARD_STATE.CARD2
 	}
@@ -206,11 +203,10 @@ function move_reward_states(_selected_index) {
 		global.game_state = GAME_STATE.MAP
 		reward_state = REWARD_STATE.NONE
 		reward_count = 0
-		skip.visible = false
 	}
-	// don't delete the instance that got selected
+	// Keep the selected card; the other temporary reward instances are discarded.
 	for (var i = 0; i < array_length(selection); i++) {
-		if (i != _selected_index) {
+		if (selection[i] != _selected_card) {
 			instance_destroy(selection[i])
 		} 
 	}

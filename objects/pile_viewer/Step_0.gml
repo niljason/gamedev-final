@@ -1,10 +1,10 @@
 if (!is_open) {
-	global.input_locked = false; // not open
 	exit;
 }
 
 if (keyboard_check_pressed(vk_escape)) {
 	is_open = false;
+	global.input_locked = false;
 	exit;
 }
 
@@ -30,24 +30,4 @@ if (abs(scroll_target_y - scroll_y) < 1) {
 	scroll_y = scroll_target_y;
 }
 
-// base-size bounds so a card keeps its hover target without expanding its interactive area over neighbouring cards
-hovered_card = noone;
-var _mouse_x = device_mouse_x_to_gui(0);
-var _mouse_y = device_mouse_y_to_gui(0);
-for (var i = array_length(_cards) - 1; i >= 0; i--) {
-	var _card = _cards[i];
-	if (!instance_exists(_card)) {
-		continue;
-	}
-
-	var _position = get_card_position(i);
-	if (
-		_mouse_x >= _position.x - global.card_width / 2
-		&& _mouse_x <= _position.x + global.card_width / 2
-		&& _mouse_y >= _position.y - global.card_height / 2
-		&& _mouse_y <= _position.y + global.card_height / 2
-	) {
-		hovered_card = _card;
-		break;
-	}
-}
+hovered_card = card_collection_get_hovered(_cards, get_card_position, 1);
