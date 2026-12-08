@@ -33,6 +33,7 @@
     {"name":"a_drain","order":4,"path":"objects/a_drain/a_drain.yy",},
     {"name":"a_draw_test","order":7,"path":"objects/a_draw_test/a_draw_test.yy",},
     {"name":"a_ghastly_haunt","order":3,"path":"objects/a_ghastly_haunt/a_ghastly_haunt.yy",},
+    {"name":"a_intimidating_strike","order":4,"path":"objects/a_intimidating_strike/a_intimidating_strike.yy",},
     {"name":"a_multi_status_test","order":2,"path":"objects/a_multi_status_test/a_multi_status_test.yy",},
     {"name":"a_oneshot_test","order":3,"path":"objects/a_oneshot_test/a_oneshot_test.yy",},
     {"name":"a_possess","order":2,"path":"objects/a_possess/a_possess.yy",},

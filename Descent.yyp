@@ -65,6 +65,7 @@
     {"id":{"name":"a_drain","path":"objects/a_drain/a_drain.yy",},},
     {"id":{"name":"a_draw_test","path":"objects/a_draw_test/a_draw_test.yy",},},
     {"id":{"name":"a_ghastly_haunt","path":"objects/a_ghastly_haunt/a_ghastly_haunt.yy",},},
+    {"id":{"name":"a_intimidating_strike","path":"objects/a_intimidating_strike/a_intimidating_strike.yy",},},
     {"id":{"name":"a_multi_status_test","path":"objects/a_multi_status_test/a_multi_status_test.yy",},},
     {"id":{"name":"a_oneshot_test","path":"objects/a_oneshot_test/a_oneshot_test.yy",},},
     {"id":{"name":"a_possess","path":"objects/a_possess/a_possess.yy",},},
