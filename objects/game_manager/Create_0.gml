@@ -39,7 +39,15 @@ for(var i = 0; i<array_length(_attacks); i++) {
 }
 
 var _skills = [
-	a_block, a_covet, a_prepare, a_rites_of_passage
+	a_block,
+	a_covet,
+	a_ghostly_barrier,
+	a_meat_shield,
+	a_prepare,
+	a_rites_of_passage,
+	a_spook,
+	a_summon,
+	a_swallow_soul,
 ]
 
 for(var i = 0; i<array_length(_skills); i++) {
