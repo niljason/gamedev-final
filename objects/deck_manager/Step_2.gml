@@ -47,6 +47,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	while (array_length(hand) > 0) {
 		var discarded_card = array_pop(hand);
 		discarded_card.in_hand = false;
+		discarded_card.state = CARD_STATE.DECK
 		array_push(discard, discarded_card);
 	}
 

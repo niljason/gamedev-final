@@ -2,6 +2,7 @@
 event_inherited();
 energy = 1;
 name = "Ghastly Haunt";
+targets_single_enemy = true
 
 card_effects = [
 	{attack: {damage: 13, hits: 1}},

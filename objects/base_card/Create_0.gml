@@ -17,6 +17,16 @@ selection_index = -1;
 state_moving = false;
 endx = x;
 hovered = false;
+targets_single_enemy = undefined;
+
+enum CARD_STATE {
+	REWARD,
+	DECK, // in any piles or viewing deck
+	HAND,
+	TARGETING,
+}
+
+state = CARD_STATE.DECK
 
 // card_effects will be object with key from CARD_EFFECTS:Int
 // affects with no need for number will just be 0

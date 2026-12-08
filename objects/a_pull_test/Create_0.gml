@@ -4,7 +4,7 @@ energy = 0;
 name = "Pull";
 atk_val = 10;
 pull_val = 2;
-
+targets_single_enemy = true
 card_effects = [{attack: {damage: atk_val, hits: 1}}, {pull: pull_val}];
 
 text = $"Deal {card_effects[0].attack.damage} damage. Pull 2.";

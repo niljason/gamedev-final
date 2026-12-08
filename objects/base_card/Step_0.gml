@@ -2,6 +2,13 @@ if (!in_hand && !in_card_reward) {
 	return;
 }
 
+if (is_undefined(targets_single_enemy)) {
+	while (true) {
+		print("HELLO user, you probably added a card and you forgot to set targets single enemy variable. Fix your code pls.")
+		print("card obj: " + string(object_index));
+	}
+}
+
 var _prev_hover_state = hovered;
 hovered = hover();
 if (in_hand && _prev_hover_state != hovered) {
@@ -33,6 +40,7 @@ if (in_card_reward && hovered && mouse_check_button_pressed(mb_left)) {
 	var _selection_index = selection_index;
 	selection_index = -1;
 	in_card_reward = false;
+	state = CARD_STATE.DECK
 	image_xscale = 1;
 	image_yscale = 1;
 	with (deck_manager) {
@@ -45,7 +53,7 @@ if (in_card_reward) {
 	return;
 }
 
-if (hovered && !global.input_locked) {
+if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 	// check enemy statuses and calculate damage if this is an attack card
 	if (array_contains(asset_get_tags(object_index, asset_object), "attack")) {
 		// find the damage in the effects
@@ -59,29 +67,39 @@ if (hovered && !global.input_locked) {
 		text = string_replace(base_text, "X", string(_damage));
 	}
 	if (mouse_check_button_pressed(mb_left)) {
-		// play card
-		var can_play_card =
-			instance_exists(deck_manager)
-			&& global.game_state == GAME_STATE.PLAYER_TURN
-			&& deck_manager.energy_count >= energy;
-		if (can_play_card) {
-			var _hand_index = -1;
-			// find card id in hand so we can remove it later
-			for (var i = 0; i < array_length(deck_manager.hand); i++) {
-				if (deck_manager.hand[i] == id) {
-					_hand_index = i;
-					break;
-				}
-			}
-
-			deck_manager.energy_count -= energy;
-			deck_manager.hand_needs_reposition = true;
-
-			begin_player_card_action(id, card_effects);
-			in_hand = false;
-		}
+		state = CARD_STATE.TARGETING
 	}
 	y = lerp(y, target_y, 0.9);
+} else if (state == CARD_STATE.TARGETING) {
+	y = target_y
+	// play card
+	var can_play_card =
+		instance_exists(deck_manager)
+		&& global.game_state == GAME_STATE.PLAYER_TURN
+		&& deck_manager.energy_count >= energy;
+	var _mouse_pressed = mouse_check_button_pressed(mb_left)
+	if (_mouse_pressed) {
+		// check if clicking on an enemy
+		if (can_play_card and collision_point(mouse_x, mouse_y, enemy_base, false, false)) {
+			deck_manager.energy_count -= energy;
+			deck_manager.hand_needs_reposition = true;
+			begin_player_card_action(id, card_effects);
+			in_hand = false;
+			state = CARD_STATE.DECK
+		} else if (!targets_single_enemy) {
+			deck_manager.energy_count -= energy;
+			deck_manager.hand_needs_reposition = true;
+			begin_player_card_action(id, card_effects);
+			in_hand = false;
+			state = CARD_STATE.DECK
+		} else {
+			state = CARD_STATE.HAND
+		}
+	}
+	
+	if (keyboard_check_pressed(vk_escape)) {
+		state = CARD_STATE.HAND
+	}
 } else {
 	y = lerp(y, card_original_y, 0.2);
 }

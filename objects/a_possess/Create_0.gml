@@ -2,6 +2,7 @@
 event_inherited();
 energy = 1;
 name = "Possess";
+targets_single_enemy = true
 
 card_effects = [
 	{attack: {damage: 9, hits: 1}},

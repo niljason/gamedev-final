@@ -2,7 +2,7 @@
 event_inherited();
 energy = 1;
 name = "Scare";
-
+targets_single_enemy = true
 card_effects = [{attack: {damage: 4, hits: 1}}, {push: 2}];
 
 text = $"Deal {card_effects[0].attack.damage} damage. Push 2";
