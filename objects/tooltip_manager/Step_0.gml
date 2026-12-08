@@ -9,6 +9,38 @@ var _hovered_entity = collision_point(
 	false
 );
 var _hovered_card = collision_point(mouse_x, mouse_y, base_card, false, false);
+var _is_reward_card = false;
+var _card_center_x = 0;
+var _card_center_y = 0;
+var _card_width = 0;
+var _card_height = 0;
+
+if (_hovered_card != noone) {
+	_card_center_x = _hovered_card.x;
+	_card_center_y = _hovered_card.y;
+	_card_width = _hovered_card.sprite_width;
+	_card_height = _hovered_card.sprite_height;
+} else {
+	// cards are rendered in GUI space, so they do not have a matching
+	// world-space collision position for the normal hand-card lookup
+	var _reward_viewer = instance_find(card_reward_viewer, 0);
+	if (
+		instance_exists(_reward_viewer)
+		&& _reward_viewer.is_open
+		&& instance_exists(_reward_viewer.hovered_card)
+	) {
+		var _reward_index = array_get_index(_reward_viewer.cards, _reward_viewer.hovered_card);
+		if (_reward_index != -1) {
+			_hovered_card = _reward_viewer.hovered_card;
+			var _reward_position = _reward_viewer.get_card_position(_reward_index);
+			_is_reward_card = true;
+			_card_center_x = _reward_position.x;
+			_card_center_y = _reward_position.y;
+			_card_width = global.card_width * _reward_viewer.viewer_hover_scale;
+			_card_height = global.card_height * _reward_viewer.viewer_hover_scale;
+		}
+	}
+}
 
 // reset the visibility so frame perfect hovering on multiple instances in a row doesn't cause weirdness
 // or if nothing is getting hovered, so make everything invisible again
@@ -157,17 +189,17 @@ if (_hovered_entity != noone) {
 			}
 		}
 	}
-} else if (_hovered_card != noone && _hovered_card.in_hand) {
+} else if (_hovered_card != noone && (_hovered_card.in_hand || _is_reward_card)) {
 	// look at the card effects
 	var _effects = _hovered_card.card_effects;
 
 	var _x_direction = 1;
-	if (_hovered_card.x > room_width / 2) {
+	if (_card_center_x > display_get_gui_width() / 2) {
 		_x_direction = -1;
 	}
-	var _box_y = _hovered_card.y - _hovered_card.sprite_height / 2;
+	var _box_y = _card_center_y - _card_height / 2;
 	// -48 for the part of the sprite that doesn't have anything
-	var _box_x = _hovered_card.x + _x_direction * (_hovered_card.sprite_width / 2 - 48);
+	var _box_x = _card_center_x + _x_direction * (_card_width / 2 - 48);
 	// if the boxes are going left, then move the boxes left to account for text going right
 	if (_x_direction != 1) {
 		_box_x -= _box_width;
@@ -203,7 +235,7 @@ if (_hovered_entity != noone) {
 					// so adjust the x and go to a new column
 					if (_box_y >= room_height) {
 						_box_x += _x_direction * (_box_width + _x_offset);
-						_box_y = _hovered_card.y - _hovered_card.sprite_height / 2;
+						_box_y = _card_center_y - _card_height / 2;
 						_instance.y = _box_y;
 						_instance.x = _box_x;
 						_box_y += _instance.height + _y_offset;
@@ -253,7 +285,7 @@ if (_hovered_entity != noone) {
 				// so adjust the x and go to a new column
 				if (_box_y >= room_height) {
 					_box_x += _x_direction * (_box_width + _x_offset);
-					_box_y = _hovered_card.y - _hovered_card.sprite_height / 2;
+					_box_y = _card_center_y - _card_height / 2;
 					_instance.y = _box_y;
 					_instance.x = _box_x;
 					_box_y += _instance.height + _y_offset;
