@@ -153,7 +153,7 @@ function replace_deck_with_op_cards() {
 		a_ghastly_haunt,
 		a_gust,
 		a_miasma,
-		a_absorb,
+		a_bully,
 		a_drain,
 		a_drain,
 		a_draw_test,

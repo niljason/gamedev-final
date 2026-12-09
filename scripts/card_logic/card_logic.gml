@@ -52,10 +52,9 @@ function resolve_conditional_effects(_effects, _target) {
 	return _resolved_effects;
 }
 
-function begin_player_card_action(_card, _effects) {
+function begin_player_card_action(_card, _effects, _target) {
 	// Keep the selected enemy with the action. Effects can span several frames,
-	// while global.target_enemy can change when an enemy dies or is retargeted.
-	var _target = global.target_enemy;
+	// while the player moves the cursor or an enemy dies.
 	_effects = resolve_conditional_effects(_effects, _target);
 	var _needs_dash = card_affects_enemy(_effects, _target);
 	var _start_x = obj_player.x;
@@ -190,9 +189,8 @@ function finish_card_play(id, _exhaust) {
 	deck_manager.hand_needs_reposition = true;
 }
 
-function play_card(_effects, id) {
+function play_card(_effects, id, _target) {
 	var _exhaust = false;
-	var _target = global.target_enemy;
 	if (variable_instance_exists(id, "before_card_effects")) {
 		id.before_card_effects(_target);
 	}
@@ -220,20 +218,20 @@ function resolve_player_attack_hit(_action) {
 }
 
 // calculates damage READ only so we can display it on cards
-function get_damage(_base_damage) {
-	return get_damage_against(_base_damage, global.target_enemy);
+function get_damage(_base_damage, _target) {
+	return get_damage_against(_base_damage, _target);
 }
 
 // Finds the first attack in an effect list, including attacks inside a
 // conditional effect, so its damage can still be shown on the card
-function get_card_attack_damage(_effects) {
+function get_card_attack_damage(_effects, _target) {
 	for (var i = 0; i < array_length(_effects); i++) {
 		var _effect = _effects[i];
 		if (struct_exists(_effect, "attack")) {
-			return get_damage(_effect.attack);
+			return get_damage(_effect.attack, _target);
 		}
 		if (struct_exists(_effect, "conditional")) {
-			var _damage = get_card_attack_damage(_effect.conditional.effects);
+			var _damage = get_card_attack_damage(_effect.conditional.effects, _target);
 			if (_damage > 0) {
 				return _damage;
 			}
