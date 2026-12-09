@@ -110,6 +110,7 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 			state = CARD_STATE.DECK
 		} else {
 			state = CARD_STATE.HAND
+			global.selected_card = undefined
 		}
 		deck_manager.hand_needs_reposition = true;
 		global.selected_card = undefined

@@ -246,29 +246,23 @@ function player_death() {
     instance_create_depth(0, 0, -1000, death_screen_hud)
 }
 
-function play_hand_card(_card) {
+function select_hand_card(_card) {
 	if (
 		global.input_locked
 		|| global.game_state != GAME_STATE.PLAYER_TURN
 		|| !instance_exists(_card)
 		|| !array_contains(hand, _card)
-		|| energy_count < _card.energy
 	) {
 		return false;
 	}
 
-	var _target = noone;
-	if (_card.targets_single_enemy) {
-		_target = collision_point(mouse_x, mouse_y, enemy_base, false, false);
-		if (_target == noone) {
-			return false;
-		}
+	if (!is_undefined(global.selected_card) && instance_exists(global.selected_card)) {
+		global.selected_card.state = CARD_STATE.HAND;
 	}
 
-	energy_count -= _card.energy;
+	_card.state = CARD_STATE.TARGETING;
+	global.selected_card = _card;
 	hand_needs_reposition = true;
-	begin_player_card_action(_card, _card.card_effects, _target);
-	_card.in_hand = false;
 	return true;
 }
 
