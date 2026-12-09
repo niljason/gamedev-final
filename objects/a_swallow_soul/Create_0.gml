@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 3;
 name = "Swallow Soul";
+targets_single_enemy = true;
 siphon_amount = 4;
 card_effects = [
 	{statuses: [{name: "siphon", value: siphon_amount, targets: {player: false, enemy: true, all_enemies: false},}]},

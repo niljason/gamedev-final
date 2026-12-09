@@ -25,6 +25,12 @@ descriptions = {
 		description: "Draw X additional card(s) at the start of your next turn.",
 		card_description: "Draws additional cards at the start of your next turn.",
 	},
+	next_turn_ritual: {
+		title: "Next-turn Ritual",
+		icon: spr_ritual,
+		description: "Gain X Ritual at the start of your next turn.",
+		card_description: "Gains Ritual at the start of your next turn.",
+	},
 	weak: {
 		title: "Weak",
 		icon: spr_weak,

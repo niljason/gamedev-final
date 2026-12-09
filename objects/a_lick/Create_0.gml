@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 1;
 name = "Lick";
+targets_single_enemy = true;
 
 siphon_amount = 1;
 card_effects = [

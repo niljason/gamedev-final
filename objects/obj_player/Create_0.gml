@@ -12,6 +12,7 @@ status_effects = {
 	weak: 0,
 	ritual: 0,
 	next_turn_draw: 0,
+	next_turn_ritual: 0,
 	// unimplemented/untested stuff
 	vulnerable: 0,
 	freeze: 0,
