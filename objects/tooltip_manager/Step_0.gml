@@ -158,7 +158,7 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 			}
 		}
 	}
-} else if (_hovered_card != noone && _hovered_card.in_hand && _hovered_card.state != CARD_STATE.TARGETING) {
+} else if (_hovered_card != noone && _hovered_card.state != CARD_STATE.TARGETING) {
 	// look at the card effects
 	var _effects = _hovered_card.card_effects;
 
@@ -218,6 +218,7 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 					_effect_names[j] == "attack"
 					|| _effect_names[j] == "draw"
 					|| _effect_names[j] == "heal"
+					|| _effect_names[j] == "conditional"
 				) {
 					continue;
 				}
