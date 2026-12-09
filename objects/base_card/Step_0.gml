@@ -102,18 +102,17 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 			begin_player_card_action(id, card_effects, _selected_enemy);
 			in_hand = false;
 			state = CARD_STATE.DECK
-			global.selected_card = undefined
 		} else if (can_play_card and !targets_single_enemy) {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
 			begin_player_card_action(id, card_effects, noone);
 			in_hand = false;
 			state = CARD_STATE.DECK
-			global.selected_card = undefined
 		} else {
 			state = CARD_STATE.HAND
 		}
 		deck_manager.hand_needs_reposition = true;
+		global.selected_card = undefined
 	}
 	
 	if (keyboard_check_pressed(vk_escape) or mouse_check_button_pressed(mb_right)) {
