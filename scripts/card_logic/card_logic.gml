@@ -311,6 +311,7 @@ function apply_statuses(_statuses, _target) {
 	for (var i = 0; i < array_length(_statuses); i++) {
 		var _status_name = _statuses[i].name;
 		var _add_val = _statuses[i].value;
+		var _remove_all = struct_exists(_statuses[i], "remove_all") && _statuses[i].remove_all;
 
 		// WHOSE status to modify
 		var _target_status = undefined;
@@ -321,7 +322,7 @@ function apply_statuses(_statuses, _target) {
 				_target.needs_damage_recalculation = true;
 				_target_status = _target.status_effects;
 				var _curr_val = struct_get(_target_status, _status_name);
-				struct_set(_target_status, _status_name, _curr_val + _add_val);
+				struct_set(_target_status, _status_name, _remove_all ? 0 : _curr_val + _add_val);
 			}
 		} else if (_statuses[i].targets.all_enemies) {
 			for (var j = 0; j < array_length(global.enemy_instances); j++) {
@@ -330,14 +331,14 @@ function apply_statuses(_statuses, _target) {
 					_enemy.needs_damage_recalculation = true;
 					var _enemy_statuses = _enemy.status_effects;
 					var _enemy_current = struct_get(_enemy_statuses, _status_name);
-					struct_set(_enemy_statuses, _status_name, _enemy_current + _add_val);
+					struct_set(_enemy_statuses, _status_name, _remove_all ? 0 : _enemy_current + _add_val);
 				}
 			}
 		}
 		if (_statuses[i].targets.player) {
 			_target_status = obj_player.status_effects;
 			var _curr_val = struct_get(_target_status, _status_name);
-			struct_set(_target_status, _status_name, _curr_val + _add_val);
+			struct_set(_target_status, _status_name, _remove_all ? 0 : _curr_val + _add_val);
 		}
 	}
 }
