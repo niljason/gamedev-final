@@ -128,6 +128,7 @@
     {"id":{"name":"map_hud","path":"objects/map_hud/map_hud.yy",},},
     {"id":{"name":"map_node","path":"objects/map_node/map_node.yy",},},
     {"id":{"name":"map_root_node","path":"objects/map_root_node/map_root_node.yy",},},
+    {"id":{"name":"map_test_node","path":"objects/map_test_node/map_test_node.yy",},},
     {"id":{"name":"map","path":"objects/map/map.yy",},},
     {"id":{"name":"obj_fade","path":"objects/obj_fade/obj_fade.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
