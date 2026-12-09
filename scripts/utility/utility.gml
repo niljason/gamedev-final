@@ -37,6 +37,7 @@ function get_status_icon(_status_name) {
 		case "flames_of_hell": return spr_flames_of_hell;
 		case "extra_turn": return spr_extra_turn;
 		case "next_turn_draw": return spr_draw_icon;
+		case "next_turn_ritual": return spr_ritual;
 		case "camouflage": return spr_camouflaged;
 	}
 
@@ -71,7 +72,7 @@ function draw_status_icon_list(_statuses, _center_x, _top_y) {
 }
 
 function draw_status_icons(_status_effects, _center_x, _top_y) {
-	var _status_names = ["block", "strength", "weak", "vulnerable", "stunned", "siphon", "ritual", "next_turn_draw", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn", "camouflage"];
+	var _status_names = ["block", "strength", "weak", "vulnerable", "stunned", "siphon", "ritual", "next_turn_draw", "next_turn_ritual", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn", "camouflage"];
 	var _statuses = [];
 
 	for (var i = 0; i < array_length(_status_names); i++) {

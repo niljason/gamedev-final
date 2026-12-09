@@ -110,6 +110,7 @@ function update_player_card_action() {
 			var _value = struct_get(_effect, _key);
 			if (_key == "attack") {
 				_action.damage = get_damage_against(_value, _action.target);
+				_action.attack_data = _value;
 				_action.hits = _value.hits;
 				_action.hit_index = 0;
 				_action.hit_delay = 0;
@@ -212,6 +213,7 @@ function resolve_player_attack_hit(_action) {
 	var _remaining_damage = max(0, _action.damage - _enemy_block);
 	_action.target.status_effects.block = max(0, _enemy_block - _action.damage);
 	_action.target.hp -= _remaining_damage;
+	resolve_unblocked_attack_reward(_action.attack_data, _remaining_damage);
 	_action.target.hit_flash = 5;
 	if (_action.target.hp <= 0) {
 		_action.target.state = ENEMY_STATE.DEAD;
@@ -291,17 +293,26 @@ function attack(_base_damage, _target) {
 	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 
 	var _enemy_block = _target.status_effects.block;
+	var _remaining_damage = max(0, _damage - _enemy_block);
 	if (_enemy_block > 0) {
-		var _remaining_damage = max(0, _damage - _enemy_block);
 		_target.status_effects.block = max(0, _enemy_block - _damage);
 		_target.hp -= _remaining_damage;
 	} else {
 		_target.hp -= _damage;
 	}
+	resolve_unblocked_attack_reward(_base_damage, _remaining_damage);
 
 	if (_target.hp <= 0) {
 		_target.state = ENEMY_STATE.DEAD;
 	}
+}
+
+function resolve_unblocked_attack_reward(_attack_data, _remaining_damage) {
+	if (_remaining_damage <= 0 || !struct_exists(_attack_data, "next_turn_ritual_on_unblocked")) {
+		return;
+	}
+
+	obj_player.status_effects.next_turn_ritual += _attack_data.next_turn_ritual_on_unblocked;
 }
 
 function heal(_target) {

@@ -96,6 +96,7 @@
     {"id":{"name":"a_strength_test","path":"objects/a_strength_test/a_strength_test.yy",},},
     {"id":{"name":"a_strike","path":"objects/a_strike/a_strike.yy",},},
     {"id":{"name":"a_summon","path":"objects/a_summon/a_summon.yy",},},
+	{"id":{"name":"a_summoners_lash","path":"objects/a_summoners_lash/a_summoners_lash.yy",},},
     {"id":{"name":"a_swallow_soul","path":"objects/a_swallow_soul/a_swallow_soul.yy",},},
     {"id":{"name":"a_weak_test","path":"objects/a_weak_test/a_weak_test.yy",},},
     {"id":{"name":"accept_hud","path":"objects/accept_hud/accept_hud.yy",},},

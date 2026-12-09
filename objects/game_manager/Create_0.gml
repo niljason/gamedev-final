@@ -44,7 +44,8 @@ var _attacks = [
 	a_sacrifice,
 	a_scare,
 	a_slap_around,
-	a_soul_explosion
+	a_soul_explosion,
+	a_summoners_lash
 
 ]
 
