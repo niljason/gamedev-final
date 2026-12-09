@@ -73,6 +73,7 @@ function begin_player_card_action(_card, _effects) {
 		dash_x: _dash_x,
 		needs_dash: _needs_dash,
 		target: _target,
+		before_effects_resolved: false,
 		effect_index: 0,
 		exhaust: false,
 		phase: _needs_dash ? "DASH_OUT" : "NEXT_EFFECT",
@@ -94,6 +95,12 @@ function update_player_card_action() {
 			_action.phase = "NEXT_EFFECT";
 		}
 	} else if (_action.phase == "NEXT_EFFECT") {
+		if (!_action.before_effects_resolved) {
+			if (variable_instance_exists(_action.card, "before_card_effects")) {
+				_action.card.before_card_effects(_action.target);
+			}
+			_action.before_effects_resolved = true;
+		}
 		if (_action.effect_index >= array_length(_action.effects)) {
 			finish_card_play(_action.card, _action.exhaust);
 			_action.phase = _action.needs_dash ? "RETURN" : "COMPLETE";
@@ -186,6 +193,9 @@ function finish_card_play(id, _exhaust) {
 function play_card(_effects, id) {
 	var _exhaust = false;
 	var _target = global.target_enemy;
+	if (variable_instance_exists(id, "before_card_effects")) {
+		id.before_card_effects(_target);
+	}
 	_effects = resolve_conditional_effects(_effects, _target);
 	for (var i = 0; i < array_length(_effects); i++) {
 		_exhaust = resolve_card_effect(_effects[i], _target) || _exhaust;
@@ -245,6 +255,12 @@ function get_damage_against(_base_damage, _target) {
 	var _damage = _base_damage.damage;
 	if (struct_exists(_base_damage, "damage_per_siphon")) {
 		_damage += _base_damage.damage_per_siphon * _target.status_effects.siphon;
+	}
+	if (struct_exists(_base_damage, "bonus_damage_if_player_status")) {
+		var _bonus = _base_damage.bonus_damage_if_player_status;
+		if (struct_get(_status, _bonus.name) >= _bonus.minimum) {
+			_damage += _bonus.damage;
+		}
 	}
 	// Order:
 	// additive effects like strength/siphon, then multiplicative effects like weak/vuln
