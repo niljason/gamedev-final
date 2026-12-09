@@ -22,7 +22,8 @@ for (var i = 0; i < array_length(_intent_names); i++) {
 	struct_get(intent_description_instances, _intent_names[i]).visible = false;
 }
 
-var _box_width = 340;
+// width of tooltips + 2 * padding
+var _box_width = 320 + 2 * 12;
 var _x_offset = 8;
 var _y_offset = 16;
 
@@ -171,7 +172,7 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 	var _box_x = _hovered_card.x + _x_direction * (_hovered_card.sprite_width / 2 - 36 * _hovered_card.image_xscale);
 	// if the boxes are going left, then move the boxes left to account for text going right
 	if (_x_direction != 1) {
-		_box_x -= _box_width + 3;
+		_box_x -= _box_width ;
 	}
 
 	// currently only accounts for statuses and not other effects like block
