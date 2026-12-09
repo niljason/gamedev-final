@@ -6,7 +6,7 @@ hp = max_hp;
 // TODO: in encounters and not here probably make each slime start with a different move
 
 moveset = [
-	{attack: {damage: 3, hits: 1}},
+	{attack: {damage: 3, hits: 1}, pull: 1},
 	{
 		statuses: [
 			{
@@ -16,5 +16,5 @@ moveset = [
 			}
 		],
 	},
-	{attack: {damage: 6, hits: 1}}
+	{attack: {damage: 3, hits: 1}, push: 1}
 ];

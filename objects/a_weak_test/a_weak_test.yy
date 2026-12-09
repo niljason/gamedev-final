@@ -9,11 +9,11 @@
   "overriddenProperties":[],
   "parent":{
     "name":"tests(cleanup_directory)",
-    "path":"folders/Objects/cards/player_cards/tests(cleanup_directory).yy",
+    "path":"folders/Objects/cards/player cards/tests(cleanup_directory).yy",
   },
   "parentObjectId":{
-    "name":"base_rare_card",
-    "path":"objects/base_rare_card/base_rare_card.yy",
+    "name":"base_starter_card",
+    "path":"objects/base_starter_card/base_starter_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

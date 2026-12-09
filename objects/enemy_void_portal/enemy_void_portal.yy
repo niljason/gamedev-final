@@ -1,11 +1,12 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_poltergeist",
+  "%Name":"enemy_void_portal",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_poltergeist",
+  "name":"enemy_void_portal",
   "overriddenProperties":[],
   "parent":{
     "name":"standalone",
@@ -33,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_poltergeist",
-    "path":"sprites/spr_poltergeist/spr_poltergeist.yy",
+    "name":"spr_enemy_base",
+    "path":"sprites/spr_enemy_base/spr_enemy_base.yy",
   },
   "spriteMaskId":null,
   "visible":true,

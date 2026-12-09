@@ -1,11 +1,9 @@
 event_inherited();
 
-max_hp = 60;
+max_hp = 20;
 hp = max_hp;
 
 moveset = [
-	{
-		// TODO: gives debris to the player
-	},
+	{shuffle: {amount: 2, card: a_junk_card}},
 	{attack: {damage: 4, hits: 2}}
 ];

@@ -28,3 +28,28 @@ enum ENCOUNTER_REWARD {
 }
 global.combat_reward = 0;
 combat_state = false;
+
+
+global.easy_encounter = [
+			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
+			{puff_party: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
+			{demon_below: [enemy_demon_head]},
+			{poltergeist: [enemy_polter, enemy_geist]}
+		];
+global.hard_encounter = [
+			{wizard_and_fire: [enemy_cursed_brazier, enemy_cursed_brazier, enemy_cursed_brazier, enemy_wizard_puff]},
+			{giant_skull: [enemy_giant_skull]},
+			{void_portal: [enemy_void_portal]},
+			{grove_of_trees: [enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree]},
+			{hellhound_duo: [enemy_hellhound, enemy_hellhound]},
+			{puff_court: [enemy_warrior_puff, enemy_warrior_puff, enemy_king_puff]}
+		];
+global.elite_encounter = [
+			{duelist: [enemy_duelist, enemy_cover, enemy_cover, enemy_cover]},
+			{guardians: [enemy_guardian_1, enemy_guardian_2, enemy_guardian_3]},
+			// {corrupted_slime: [enemy_corrupted_slime]}
+		];
+		
+array_shuffle_ext(global.easy_encounter)
+array_shuffle_ext(global.hard_encounter)
+array_shuffle_ext(global.elite_encounter)
