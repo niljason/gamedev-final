@@ -115,6 +115,7 @@
     {"id":{"name":"enemy_peasant_puff","path":"objects/enemy_peasant_puff/enemy_peasant_puff.yy",},},
     {"id":{"name":"enemy_polter","path":"objects/enemy_polter/enemy_polter.yy",},},
     {"id":{"name":"enemy_slime","path":"objects/enemy_slime/enemy_slime.yy",},},
+    {"id":{"name":"enemy_void_portal","path":"objects/enemy_void_portal/enemy_void_portal.yy",},},
     {"id":{"name":"enemy_warrior_puff","path":"objects/enemy_warrior_puff/enemy_warrior_puff.yy",},},
     {"id":{"name":"enemy_wizard_puff","path":"objects/enemy_wizard_puff/enemy_wizard_puff.yy",},},
     {"id":{"name":"energy_hud","path":"objects/energy_hud/energy_hud.yy",},},

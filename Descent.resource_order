@@ -67,6 +67,7 @@
     {"name":"enemy_giant_puff","order":2,"path":"objects/enemy_giant_puff/enemy_giant_puff.yy",},
     {"name":"enemy_giant_skull","order":2,"path":"objects/enemy_giant_skull/enemy_giant_skull.yy",},
     {"name":"enemy_peasant_puff","order":3,"path":"objects/enemy_peasant_puff/enemy_peasant_puff.yy",},
+    {"name":"enemy_void_portal","order":5,"path":"objects/enemy_void_portal/enemy_void_portal.yy",},
     {"name":"enemy_wizard_puff","order":1,"path":"objects/enemy_wizard_puff/enemy_wizard_puff.yy",},
     {"name":"energy_hud","order":3,"path":"objects/energy_hud/energy_hud.yy",},
     {"name":"exhaust_pile_hud","order":2,"path":"objects/exhaust_pile_hud/exhaust_pile_hud.yy",},
