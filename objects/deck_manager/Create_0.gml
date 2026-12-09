@@ -8,8 +8,8 @@ for (var i = 0; i < 4; i++) {
 	// tetsing
 	// teto???
 	
-	var _oneshot = instance_create_depth(_deckx, -200, 0, a_oneshot_test);
-	array_push(global.base_deck, _oneshot);	
+	var _strike = instance_create_depth(_deckx, -200, 0, a_strike);
+	array_push(global.base_deck, _strike);	
 	var _block = instance_create_depth(_deckx, -200, 0, a_block);
 	array_push(global.base_deck, _block);
 	

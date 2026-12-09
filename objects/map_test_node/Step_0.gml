@@ -7,7 +7,7 @@ visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
 
-	start_combat({hellhound_duo: [enemy_hellhound, enemy_hellhound]});
+	start_combat({wizard_and_fire: [enemy_cursed_brazier, enemy_cursed_brazier, enemy_cursed_brazier]});
 }
 
 time += 0.1;
