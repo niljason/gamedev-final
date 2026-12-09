@@ -388,6 +388,7 @@ function return_siphon_reactive_cards() {
 		) {
 			array_delete(deck_manager.discard, i, 1);
 			_card.y = deck_manager.hand_y;
+			_card.visible = true;
 			_card.card_original_y = deck_manager.hand_y;
 			_card.target_y = deck_manager.hand_y - global.card_height * 3 / 4;
 			_card.in_hand = true;

@@ -129,6 +129,7 @@ function draw_cards(num_cards) {
 		next_card.target_y = hand_y - global.card_height * 3 / 4;
 		next_card.in_hand = true;
 		next_card.state = CARD_STATE.HAND
+		next_card.visible = true
 		array_push(hand, next_card);
 		hand_needs_reposition = true;
 	}
