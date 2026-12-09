@@ -124,6 +124,7 @@ function draw_cards(num_cards) {
 		next_card.card_original_y = hand_y;
 		next_card.target_y = hand_y - global.card_height * 3 / 4;
 		next_card.in_hand = true;
+		next_card.state = CARD_STATE.HAND
 		array_push(hand, next_card);
 		hand_needs_reposition = true;
 	}
@@ -188,6 +189,7 @@ function handle_card_selection(_card_types) {
 		var _card = instance_create_depth(_x, room_height / 2, 0, _card_types[i]);
 		_card.selection_index = i
 		_card.in_card_reward = true
+		_card.state = CARD_STATE.REWARD
 		_card.image_xscale = 2
 		_card.image_yscale = 2
 		array_push(selection, _card)

@@ -3,6 +3,7 @@ event_inherited();
 energy = 0;
 name = "Strengthen";
 text = "Gain 1 Strength";
+targets_single_enemy = false
 card_effects = [
 	{
 		statuses: [

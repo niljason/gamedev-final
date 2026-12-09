@@ -61,6 +61,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	while (array_length(hand) > 0) {
 		var discarded_card = array_pop(hand);
 		discarded_card.in_hand = false;
+		discarded_card.state = CARD_STATE.DECK
 		array_push(discard, discarded_card);
 	}
 
@@ -83,7 +84,7 @@ if (hand_needs_reposition) {
 	// get the hovered one's index if there is one
 	var _hovered_index = -1;
 	for (var i = 0; i < hand_size; i++) {
-		if (hand[i].hovered) {
+		if (hand[i].hovered or hand[i].state == CARD_STATE.TARGETING) {
 			_hovered_index = i;
 			break;
 		}
@@ -93,6 +94,7 @@ if (hand_needs_reposition) {
 		var _card_x = hand_start_x - (global.card_width + global.card_offset) * i;
 		hand[i].state_moving = true;
 		hand[i].endx = _card_x;
+		hand[i].card_original_x = _card_x;
 
 		// move cards away from the card that's being hovered
 		if (_hovered_index != -1 && i != _hovered_index) {

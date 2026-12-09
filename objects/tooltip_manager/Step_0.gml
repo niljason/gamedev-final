@@ -26,7 +26,7 @@ var _box_width = 340;
 var _x_offset = 8;
 var _y_offset = 16;
 
-if (_hovered_entity != noone) {
+if (_hovered_entity != noone && _hovered_card == noone) {
 	// scan the enemy intent? probably make the key intent_attack or something
 
 	// look at the entity's statuses and display the correct values for each
@@ -157,7 +157,7 @@ if (_hovered_entity != noone) {
 			}
 		}
 	}
-} else if (_hovered_card != noone && _hovered_card.in_hand) {
+} else if (_hovered_card != noone && _hovered_card.in_hand && _hovered_card.state != CARD_STATE.TARGETING) {
 	// look at the card effects
 	var _effects = _hovered_card.card_effects;
 

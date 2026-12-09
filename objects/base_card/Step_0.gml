@@ -2,6 +2,13 @@ if (!in_hand && !in_card_reward) {
 	return;
 }
 
+if (is_undefined(targets_single_enemy)) {
+	while (true) {
+		print("HELLO user, you probably added a card and you forgot to set targets_single_enemy variable. Fix your code pls.")
+		print("card obj: " + string(object_index));
+	}
+}
+
 var _prev_hover_state = hovered;
 hovered = hover();
 if (in_hand && _prev_hover_state != hovered) {
@@ -10,6 +17,7 @@ if (in_hand && _prev_hover_state != hovered) {
 
 var _target_scale = 1;
 var _current_scale = 1;
+
 if (in_hand) {
 	_target_scale = 1.5;
 } else if (in_card_reward) {
@@ -33,6 +41,7 @@ if (in_card_reward && hovered && mouse_check_button_pressed(mb_left)) {
 	var _selection_index = selection_index;
 	selection_index = -1;
 	in_card_reward = false;
+	state = CARD_STATE.DECK
 	image_xscale = 1;
 	image_yscale = 1;
 	with (deck_manager) {
@@ -45,42 +54,79 @@ if (in_card_reward) {
 	return;
 }
 
-if (hovered && !global.input_locked) {
+if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
+	if (mouse_check_button_pressed(mb_left)) {
+		state = CARD_STATE.TARGETING
+	}
+	y = lerp(y, target_y, 0.2);
+} else if (state == CARD_STATE.TARGETING) {
+	if (targets_single_enemy and mouse_y < room_height - sprite_height / 2) {
+		y = lerp(y, target_y, 0.2);
+		endx = target_x
+	} else {
+		x = mouse_x
+		y = mouse_y
+	}
+	state_moving = true
+	// play card
+	var can_play_card =
+		instance_exists(deck_manager)
+		&& global.game_state == GAME_STATE.PLAYER_TURN
+		&& deck_manager.energy_count >= energy;
+	var _mouse_pressed = mouse_check_button_pressed(mb_left)
+	var _selected_enemy = collision_point(mouse_x, mouse_y, enemy_base, false, false)
 	// check enemy statuses and calculate damage if this is an attack card
-	if (array_contains(asset_get_tags(object_index, asset_object), "attack")) {
+
+	if (_selected_enemy != noone and array_contains(asset_get_tags(object_index, asset_object), "attack")) {
 		// find the damage in the effects
-		var _damage = get_card_attack_damage(card_effects);
+		var _damage = 0;
+		for (var i = 0; i < array_length(card_effects); i++) {
+			if (struct_exists(card_effects[i], "attack")) {
+				_damage = get_damage_against(card_effects[i].attack, _selected_enemy);
+			}
+		}
+		if (old_text == "") { // save base text without touching other code
+			old_text = text
+		}
 		// replace damage number in text with the new number
 		text = string_replace(base_text, "X", string(_damage));
+	} else if (old_text != "") {
+		// replace text with base text if not hovering on anyone and base text was set before
+		text = old_text
 	}
-	if (mouse_check_button_pressed(mb_left)) {
-		// play card
-		var can_play_card =
-			instance_exists(deck_manager)
-			&& global.game_state == GAME_STATE.PLAYER_TURN
-			&& deck_manager.energy_count >= energy;
-		if (can_play_card) {
-			var _hand_index = -1;
-			// find card id in hand so we can remove it later
-			for (var i = 0; i < array_length(deck_manager.hand); i++) {
-				if (deck_manager.hand[i] == id) {
-					_hand_index = i;
-					break;
-				}
-			}
-
+	
+	if (_mouse_pressed) {
+		// check if clicking on an enemy
+		if (can_play_card and _selected_enemy != noone and targets_single_enemy) {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
-
-			begin_player_card_action(id, card_effects);
+			begin_player_card_action(id, card_effects, _selected_enemy);
 			in_hand = false;
+			state = CARD_STATE.DECK
+		} else if (can_play_card and !targets_single_enemy) {
+			deck_manager.energy_count -= energy;
+			deck_manager.hand_needs_reposition = true;
+			begin_player_card_action(id, card_effects, noone);
+			in_hand = false;
+			state = CARD_STATE.DECK
+		} else {
+			state = CARD_STATE.HAND
 		}
+		deck_manager.hand_needs_reposition = true;
 	}
-	y = lerp(y, target_y, 0.9);
+	
+	if (keyboard_check_pressed(vk_escape) or mouse_check_button_pressed(mb_right)) {
+		state = CARD_STATE.HAND
+		deck_manager.hand_needs_reposition = true;
+	}
 } else {
 	y = lerp(y, card_original_y, 0.2);
 }
 
 if (state_moving) {
-	move_card(endx);
+	if (state == CARD_STATE.TARGETING) {
+		move_card(endx, 0.2);
+	} else {
+		move_card(endx);
+	}
 }

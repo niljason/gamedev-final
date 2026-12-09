@@ -2,7 +2,6 @@ function card_affects_enemy(_effects, _target) {
 	if (!instance_exists(_target)) {
 		return false;
 	}
-
 	for (var i = 0; i < array_length(_effects); i++) {
 		var _key = struct_get_names(_effects[i])[0];
 		if (_key == "attack" || _key == "push" || _key == "pull") {
@@ -319,7 +318,6 @@ function heal(_target) {
 	if (!instance_exists(_target) || _target.hp <= 0) {
 		return;
 	}
-
 	obj_player.hp += _target.status_effects.siphon;
 	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
 }

@@ -4,12 +4,6 @@ function enemy_death(_id) {
 	array_delete(global.enemy_instances, _index, 1);
 	array_delete(global.enemy_types, _index, 1);
 
-	if (array_length(global.enemy_instances) > 0) {
-		global.target_enemy = global.enemy_instances[0];
-	} else {
-		global.target_enemy = undefined;
-	}
-
 	instance_destroy(_id);
 	update_enemy_pos(_index);
 }
@@ -26,7 +20,7 @@ function update_enemy_pos(idx) {
 function spawn_enemies() {
 	global.enemy_instances = [];
 
-	var _x = room_width / 2 + 200;
+	var _x = room_width / 2 + 400;
 	var _y = room_height / 2 + 100;
 	var _offset = 128;
 
