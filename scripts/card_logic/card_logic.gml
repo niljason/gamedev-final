@@ -159,6 +159,9 @@ function update_player_card_action() {
 			} else {
 				_action.exhaust = resolve_card_effect(_effect, _action.target) || _action.exhaust;
 				_action.effect_index++;
+				if (_key == "shuffle") {
+					_action.phase = "WAIT_FOR_SHUFFLE";
+				}
 			}
 		}
 	} else if (_action.phase == "HIT") {
@@ -173,6 +176,17 @@ function update_player_card_action() {
 			} else {
 				_action.hit_delay = 8;
 			}
+		}
+	} else if (_action.phase == "WAIT_FOR_SHUFFLE") {
+		var _all_enemies_settled = true;
+		for (var i = 0; i < array_length(global.enemy_instances); i++) {
+			if (global.enemy_instances[i].state != ENEMY_STATE.IDLE) {
+				_all_enemies_settled = false;
+				break;
+			}
+		}
+		if (_all_enemies_settled) {
+			_action.phase = "NEXT_EFFECT";
 		}
 	} else if (_action.phase == "RETURN") {
 		obj_player.x = lerp(obj_player.x, _action.start_x, 0.35);
@@ -215,6 +229,9 @@ function resolve_card_effect(_effect, _target) {
 			break;
 		case "pull":
 			pull(_value, _target);
+			break;
+		case "shuffle":
+			shuffle_enemies();
 			break;
 		case "exhaust":
 			return true;
@@ -495,6 +512,23 @@ function pull(_val, _target) {
 	array_insert(global.enemy_instances, _idx - enemy_passed, _target);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
+}
+
+function shuffle_enemies() {
+	// snapshot the targets because push() and pull() update the live ordering
+	// like Bloodroot Tree's move, each enemy independently chooses a direction
+	var _enemies = [];
+	var _enemy_count = array_length(global.enemy_instances);
+	array_copy(_enemies, 0, global.enemy_instances, 0, _enemy_count);
+
+	for (var i = 0; i < _enemy_count; i++) {
+		var _amount = irandom_range(2, 3);
+		if (irandom(1)) {
+			push(_amount, _enemies[i]);
+		} else {
+			pull(_amount, _enemies[i]);
+		}
+	}
 }
 
 function reset_status() {

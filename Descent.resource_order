@@ -84,6 +84,7 @@
     {"name":"pile_viewer","order":5,"path":"objects/pile_viewer/pile_viewer.yy",},
     {"name":"s_hells_friend","order":12,"path":"objects/s_hells_friend/s_hells_friend.yy",},
     {"name":"s_phase_through","order":14,"path":"objects/s_phase_through/s_phase_through.yy",},
+    {"name":"s_sacrifice_body","order":15,"path":"objects/s_sacrifice_body/s_sacrifice_body.yy",},
     {"name":"s_transmute","order":13,"path":"objects/s_transmute/s_transmute.yy",},
     {"name":"skip","order":9,"path":"objects/skip/skip.yy",},
     {"name":"start","order":1,"path":"objects/start/start.yy",},
