@@ -69,6 +69,7 @@
     {"id":{"name":"a_float","path":"objects/a_float/a_float.yy",},},
     {"id":{"name":"a_ghastly_haunt","path":"objects/a_ghastly_haunt/a_ghastly_haunt.yy",},},
 	{"id":{"name":"a_haunting_echo","path":"objects/a_haunting_echo/a_haunting_echo.yy",},},
+	{"id":{"name":"a_harvest","path":"objects/a_harvest/a_harvest.yy",},},
     {"id":{"name":"a_ghostly_barrier","path":"objects/a_ghostly_barrier/a_ghostly_barrier.yy",},},
     {"id":{"name":"a_gust","path":"objects/a_gust/a_gust.yy",},},
     {"id":{"name":"a_intimidating_strike","path":"objects/a_intimidating_strike/a_intimidating_strike.yy",},},

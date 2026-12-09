@@ -58,6 +58,7 @@ var _skills = [
 	a_block,
 	a_covet,
 	a_float,
+	a_harvest,
 	a_ghostly_barrier,
 	a_meat_shield,
 	a_prepare,
