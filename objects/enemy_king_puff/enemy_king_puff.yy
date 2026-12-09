@@ -1,11 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_giant_puff",
+  "%Name":"enemy_king_puff",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_giant_puff",
+  "name":"enemy_king_puff",
   "overriddenProperties":[],
   "parent":{
     "name":"puffs",

@@ -110,39 +110,20 @@ function random_encounter(_id) {
 	if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EVENT) {
 		return irandom_range(1, ENCOUNTER_EVENT.COUNT - 1);
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
-		var _encounters = [
-			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
-			{puff_party: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
-			{demon_below: [enemy_demon_head]},
-			{poltergeist: [enemy_polter, enemy_geist]}
-		];
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD;
-		return _encounters[irandom(array_length(_encounters) - 1)];
+		return array_pop(global.easy_encounter)
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.HARD) {
-		var _encounters = [
-			{wizard_and_fire: [enemy_cursed_brazier, enemy_cursed_brazier, enemy_cursed_brazier, enemy_wizard_puff]},
-			{giant_skull: [enemy_giant_skull]},
-			{void_portal: [enemy_void_portal]},
-			{grove_of_trees: [enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree]},
-			{hellhound_duo: [enemy_hellhound, enemy_hellhound]},
-			{giant_puff: [enemy_giant_puff]}
-		];
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD;
-		return _encounters[irandom(array_length(_encounters) - 1)];
+		return array_pop(global.hard_encounter)
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.ELITE) {
-		var _encounters = [
-			{duelist: [enemy_duelist, enemy_cover, enemy_cover, enemy_cover]}
-			// {guardians: [enemy_guardian_of_hell_1, enemy_guardian_of_hell_2, enemy_guardian_of_hell_3]},
-			// {corrupted_slime: [enemy_corrupted_slime]}
-		];
 		global.combat_reward = ENCOUNTER_REWARD.ELITE;
-		return _encounters[irandom(array_length(_encounters) - 1)];
+		return array_pop(global.elite_encounter)
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.BOSS) {
 		var _encounters = [{boss_1: [enemy_boss_placeholder]}];
 		global.combat_reward = ENCOUNTER_REWARD.BOSS;
 		return _encounters[irandom(array_length(_encounters) - 1)];
 	} else {
-		return {};
+		return {}
 	}
 }
 
