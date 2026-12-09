@@ -152,9 +152,10 @@ function resolve_card_effect(_effect, _target) {
 	var _key = struct_get_names(_effect)[0];
 	var _value = struct_get(_effect, _key);
 	switch (_key) {
-		case "heal":
-			heal(_target);
-			break;
+		// removed as reaper specific
+		//case "heal":
+		//	heal(_target);
+		//	break;
 		case "attack":
 			attack(_value, _target);
 			break;
@@ -312,13 +313,13 @@ function resolve_unblocked_attack_reward(_attack_data, _remaining_damage) {
 	obj_player.status_effects.next_turn_ritual += _attack_data.next_turn_ritual_on_unblocked;
 }
 
-function heal(_target) {
-	if (!instance_exists(_target) || _target.hp <= 0) {
-		return;
-	}
-	obj_player.hp += _target.status_effects.siphon;
-	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
-}
+//function heal(_target) {
+//	if (!instance_exists(_target) || _target.hp <= 0) {
+//		return;
+//	}
+//	obj_player.hp += _target.status_effects.siphon;
+//	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
+//}
 
 function gain_block(_val) {
 	obj_player.status_effects.block += _val;
