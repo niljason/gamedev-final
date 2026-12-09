@@ -4,14 +4,17 @@ global.base_deck = [];
 
 var _deckx = draw_pile_hud.x;
 
+function add_base_deck_card(_card_obj) {
+	var _deckx = draw_pile_hud.x;
+	var _card = instance_create_depth(_deckx, -200, 0, _card_obj)
+	array_push(global.base_deck, _card);	
+}
+
 for (var i = 0; i < 4; i++) {
 	// tetsing
 	// teto???
-	var _strike = instance_create_depth(_deckx, -200, 0, a_strike)
-	array_push(global.base_deck, _strike);	
-	var _block = instance_create_depth(_deckx, -200, 0, a_block);
-	array_push(global.base_deck, _block);
-	
+	add_base_deck_card(a_oneshot_test)
+	add_base_deck_card(a_block)
 	/*
 	var _reaper = instance_create_depth(_deckx, -200, 0, a_reaper);
 	array_push(global.base_deck, _reaper);
