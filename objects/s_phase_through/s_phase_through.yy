@@ -7,7 +7,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"skill_cards",
-    "path":"folders/Objects/cards/player_cards/skill_cards.yy",
+    "path":"folders/Objects/cards/player cards/skill_cards.yy",
   },
   "parentObjectId":null,
   "persistent":false,

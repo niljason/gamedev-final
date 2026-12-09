@@ -70,7 +70,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 	}
 	// move all cards to the deck so it looks like drawing
-	base_player_card.x = draw_pile_hud.x;
+	base_card.x = draw_pile_hud.x;
 	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
 	obj_player.status_effects.next_turn_draw = 0;
 	var _next_turn_ritual = obj_player.status_effects.next_turn_ritual;
@@ -100,9 +100,6 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		if (_card.retain) {
 			array_push(_retained_hand, _card);
 		} else {
-			if (_card.object_index == a_burn_card) {
-				obj_player.hp -= 2;
-			}
 			_card.in_hand = false;
 			_card.state = CARD_STATE.DECK;
 			array_push(discard, _card);

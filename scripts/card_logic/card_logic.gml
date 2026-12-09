@@ -31,6 +31,16 @@ function condition_is_met(_condition, _target) {
 			&& struct_get(_gains, _status_name) > 0;
 	}
 
+	if (struct_exists(_condition, "player_has_status")) {
+		if (!instance_exists(obj_player)) {
+			return false;
+		}
+
+		var _status = _condition.player_has_status;
+		return struct_exists(obj_player.status_effects, _status.name)
+			&& struct_get(obj_player.status_effects, _status.name) >= _status.minimum;
+	}
+
 	if (!instance_exists(_target) || _target.hp <= 0) {
 		return false;
 	}
