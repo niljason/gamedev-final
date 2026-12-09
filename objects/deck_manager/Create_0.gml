@@ -4,14 +4,17 @@ global.base_deck = [];
 
 var _deckx = draw_pile_hud.x;
 
+function add_base_deck_card(_card_obj) {
+	var _deckx = draw_pile_hud.x;
+	var _card = instance_create_depth(_deckx, -200, 0, _card_obj)
+	array_push(global.base_deck, _card);	
+}
+
 for (var i = 0; i < 4; i++) {
 	// tetsing
 	// teto???
-	var _strike = instance_create_depth(_deckx, -200, 0, a_strike)
-	array_push(global.base_deck, _strike);	
-	var _block = instance_create_depth(_deckx, -200, 0, a_block);
-	array_push(global.base_deck, _block);
-	
+	add_base_deck_card(a_strike)
+	add_base_deck_card(a_block)
 	/*
 	var _reaper = instance_create_depth(_deckx, -200, 0, a_reaper);
 	array_push(global.base_deck, _reaper);
@@ -246,29 +249,23 @@ function player_death() {
     instance_create_depth(0, 0, -1000, death_screen_hud)
 }
 
-function play_hand_card(_card) {
+function select_hand_card(_card) {
 	if (
 		global.input_locked
 		|| global.game_state != GAME_STATE.PLAYER_TURN
 		|| !instance_exists(_card)
 		|| !array_contains(hand, _card)
-		|| energy_count < _card.energy
 	) {
 		return false;
 	}
 
-	var _target = noone;
-	if (_card.targets_single_enemy) {
-		_target = collision_point(mouse_x, mouse_y, enemy_base, false, false);
-		if (_target == noone) {
-			return false;
-		}
+	if (!is_undefined(global.selected_card) && instance_exists(global.selected_card)) {
+		global.selected_card.state = CARD_STATE.HAND;
 	}
 
-	energy_count -= _card.energy;
+	_card.state = CARD_STATE.TARGETING;
+	global.selected_card = _card;
 	hand_needs_reposition = true;
-	begin_player_card_action(_card, _card.card_effects, _target);
-	_card.in_hand = false;
 	return true;
 }
 

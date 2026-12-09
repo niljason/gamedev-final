@@ -28,7 +28,7 @@ if (!global.input_locked && global.game_state == GAME_STATE.PLAYER_TURN) {
 			var _key = ord(i == 9 ? "0" : string(i + 1));
 			if (keyboard_check_pressed(_key)) {
 				if (i < array_length(hand)) {
-					play_hand_card(hand[array_length(hand) - 1 - i]);
+					select_hand_card(hand[array_length(hand) - 1 - i]);
 				}
 				break;
 			}
@@ -80,6 +80,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	global.enemy_actions_remaining = instance_number(enemy_base);
 	global.game_state = GAME_STATE.PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.END_TURN) {
+	// reset selected card state since old card can be in discard
+	global.selected_card = undefined;
+
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
 	with (enemy_base) {
 		status_effects.block = 0;

@@ -40,6 +40,14 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.ene
 	var _move = moveset[move_index];
 	var _actions = struct_get_names(_move);
 	array_sort(_actions, true);
+	// instantly resolve any pulling/push states before beginning actions
+	if (state == ENEMY_STATE.PULLED) {
+		x = pulled_x
+		move_enemy(pulled_x);
+	} else if (state == ENEMY_STATE.PUSHED) {
+		x = pushed_x
+		move_enemy(pushed_x);
+	}
 	begin_enemy_action(id, _move, _actions);
 
 	move_index = (move_index + 1) % array_length(moveset);
