@@ -166,6 +166,9 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "light":
 				light_enemies(_value);
 				break;
+			case "summon":
+				summon(_value);
+				break;
 		}
 	}
 }

@@ -122,8 +122,7 @@ function random_encounter(_id) {
 		var _encounters = [
 			{wizard_and_fire: [enemy_cursed_brazier, enemy_cursed_brazier, enemy_cursed_brazier, enemy_wizard_puff]},
 			{giant_skull: [enemy_giant_skull]},
-			// {void_portal: [enemy_void_portal]},
-			// randomize spawn too
+			{void_portal: [enemy_void_portal]},
 			{grove_of_trees: [enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree]},
 			{hellhound_duo: [enemy_hellhound, enemy_hellhound]},
 			{giant_puff: [enemy_giant_puff]}
