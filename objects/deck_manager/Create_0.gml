@@ -13,7 +13,7 @@ function add_base_deck_card(_card_obj) {
 for (var i = 0; i < 4; i++) {
 	// tetsing
 	// teto???
-	add_base_deck_card(a_oneshot_test)
+	add_base_deck_card(a_strike)
 	add_base_deck_card(a_block)
 	/*
 	var _reaper = instance_create_depth(_deckx, -200, 0, a_reaper);
