@@ -20,3 +20,6 @@ status_effects = {
 	extra_turn: 0,
 	flames_of_hell: 0,
 };
+
+// track status gains here
+turn_status_gains = {};

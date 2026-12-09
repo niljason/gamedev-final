@@ -159,7 +159,7 @@ if (_hovered_entity != noone && _hovered_card == noone) {
 	}
 } else if (_hovered_card != noone && _hovered_card.in_hand && _hovered_card.state != CARD_STATE.TARGETING) {
 	// look at the card effects
-	var _effects = _hovered_card.card_effects;
+	var _effects = get_card_tooltip_effects(_hovered_card.card_effects);
 
 	var _x_direction = 1;
 	if (_hovered_card.x > room_width / 2) {

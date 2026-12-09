@@ -56,6 +56,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
+	// Conditional cards only care about statuses gained during this player turn.
+	obj_player.turn_status_gains = {};
+
 	// decrement statuses
 	with (obj_player) {
 		var _ritual = status_effects.ritual - 10;
@@ -70,7 +73,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	base_card.x = draw_pile_hud.x;
 	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
 	obj_player.status_effects.next_turn_draw = 0;
-	obj_player.status_effects.ritual += obj_player.status_effects.next_turn_ritual;
+	var _next_turn_ritual = obj_player.status_effects.next_turn_ritual;
+	obj_player.status_effects.ritual += _next_turn_ritual;
+	record_player_status_gain("ritual", _next_turn_ritual);
 	obj_player.status_effects.next_turn_ritual = 0;
 	draw_cards(_turn_draw_count);
 	obj_player.status_effects.block = 0;

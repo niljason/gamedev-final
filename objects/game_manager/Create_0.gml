@@ -66,6 +66,7 @@ var _skills = [
 	a_spook,
 	a_summon,
 	a_swallow_soul,
+	s_hells_friend,
 ]
 
 for(var i = 0; i<array_length(_skills); i++) {
