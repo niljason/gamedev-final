@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 1;
 name = "Float";
+targets_single_enemy = false;
 
 block_amount = 8;
 next_turn_draw_amount = 2;

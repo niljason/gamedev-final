@@ -30,7 +30,22 @@ draw_set_font(global.game_font);
 
 // add attack, skill, and power tags
 var _attacks = [
-	a_strike, a_bully, a_ghastly_haunt, a_intimidating_strike, a_lick, a_miasma, a_possess, a_sacrifice, a_scare, a_slap_around
+	a_strike,
+	a_bully,
+	a_ending_rite,
+	a_ghastly_haunt,
+	a_haunting_echo,
+	a_gust,
+	a_intimidating_strike,
+	a_lick,
+	a_miasma,
+	a_possess,
+	a_purge,
+	a_sacrifice,
+	a_scare,
+	a_slap_around,
+	a_soul_explosion,
+	a_summoners_lash
 
 ]
 
@@ -39,9 +54,11 @@ for(var i = 0; i<array_length(_attacks); i++) {
 }
 
 var _skills = [
+	a_absorb,
 	a_block,
 	a_covet,
 	a_float,
+	a_harvest,
 	a_ghostly_barrier,
 	a_meat_shield,
 	a_prepare,

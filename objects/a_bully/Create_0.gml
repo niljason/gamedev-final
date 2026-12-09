@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 0;
 name = "Bully";
+targets_single_enemy = true;
 
 base_damage = 5;
 damage_per_siphon = 2;

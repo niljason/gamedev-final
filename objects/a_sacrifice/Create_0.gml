@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 2;
 name = "Sacrifice";
+targets_single_enemy = true;
 
 attack_damage = 15;
 ritual_amount = 3;

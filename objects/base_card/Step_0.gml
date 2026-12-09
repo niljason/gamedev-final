@@ -83,12 +83,7 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 
 	if (_selected_enemy != noone and array_contains(asset_get_tags(object_index, asset_object), "attack")) {
 		// find the damage in the effects
-		var _damage = 0;
-		for (var i = 0; i < array_length(card_effects); i++) {
-			if (struct_exists(card_effects[i], "attack")) {
-				_damage = get_damage_against(card_effects[i].attack, _selected_enemy);
-			}
-		}
+		var _damage = get_card_attack_damage(card_effects, _selected_enemy);
 		if (old_text == "") { // save base text without touching other code
 			old_text = text
 		}
