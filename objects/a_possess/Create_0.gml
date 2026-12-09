@@ -1,6 +1,6 @@
 // Inherit the parent event
 event_inherited();
-energy = 1;
+energy = 2;
 name = "Possess";
 
 card_effects = [
