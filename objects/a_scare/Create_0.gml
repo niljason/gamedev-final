@@ -7,3 +7,15 @@ card_effects = [{attack: {damage: 4, hits: 1}}, {push: 2}];
 
 text = $"Deal {card_effects[0].attack.damage} damage. Push 2";
 base_text = "Deal X damage. Push 2";
+
+apply_upgrade = function() {
+	if (upgraded) {
+		return false;
+	}
+
+	upgraded = true;
+	card_effects = [{attack: {damage: 8, hits: 1}}, {push: 2}];
+	text = "Deal 8 damage. Push 2";
+
+	return true;
+};

@@ -49,3 +49,9 @@ retain
 */
 card_effects = [];
 rarity = CARD_RARITY.STARTER;
+
+// every card supports the same upgrade interface.
+upgraded = false;
+apply_upgrade = function() {
+	return false;
+};

@@ -2,7 +2,7 @@
 event_inherited();
 energy = 1;
 atk_val = 6;
-name = "draw";
-text = "draw 2";
+name = "Draw";
+text = "Draw 5.";
 targets_single_enemy = false
-card_effects = [{draw: 2}];
+card_effects = [{draw: 5}];

@@ -12,8 +12,8 @@
     "path":"folders/Objects/cards/player_cards/attack_cards.yy",
   },
   "parentObjectId":{
-    "name":"base_junk_card",
-    "path":"objects/base_junk_card/base_junk_card.yy",
+    "name":"base_uncommon_card",
+    "path":"objects/base_uncommon_card/base_uncommon_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

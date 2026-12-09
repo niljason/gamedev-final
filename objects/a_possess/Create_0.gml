@@ -6,12 +6,12 @@ targets_single_enemy = true
 
 card_effects = [
 	{attack: {damage: 9, hits: 1}},
+	{block: 9},
 	{
-		block: 9,
 		statuses: [
 			{
 				name: "ritual",
-				value: 1,
+				value: 2,
 				targets: {player: true, enemy: false, all_enemies: false},
 			}
 		],

@@ -16,3 +16,26 @@ card_effects = [
 		],
 	}
 ];
+
+apply_upgrade = function() {
+	if (upgraded) {
+		return false;
+	}
+
+	upgraded = true;
+	text = "Gain 7 Block and 2 Ritual";
+	card_effects = [
+		{block: 7},
+		{
+			statuses: [
+				{
+					name: "ritual",
+					value: 2,
+					targets: {player: true, enemy: false, all_enemies: false},
+				}
+			],
+		}
+	];
+
+	return true;
+};
