@@ -167,11 +167,11 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 		_x_direction = -1;
 	}
 	var _box_y = _hovered_card.y - _hovered_card.sprite_height / 2;
-	// -48 for the part of the sprite that doesn't have anything
-	var _box_x = _hovered_card.x + _x_direction * (_hovered_card.sprite_width / 2 - 48);
+	// -36 for the part of the sprite that doesn't have anything and scale it
+	var _box_x = _hovered_card.x + _x_direction * (_hovered_card.sprite_width / 2 - 36 * _hovered_card.image_xscale);
 	// if the boxes are going left, then move the boxes left to account for text going right
 	if (_x_direction != 1) {
-		_box_x -= _box_width;
+		_box_x -= _box_width + 4;
 	}
 
 	// currently only accounts for statuses and not other effects like block
