@@ -157,6 +157,9 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "shuffle":
 				enemy_shuffle(_actor, _value);
 				break;
+			case "shuffle_top":
+				enemy_shuffle(_actor, _value);
+				break;
 			case "push":
 				enemy_move_back(_value);
 				break;
@@ -330,6 +333,16 @@ function enemy_shuffle(_actor, _val) {
 		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card)
 		_card.temporary = true
 		_card.shuffling = true
+		_card.shuffle_wait = 16 + i * 16
+	}
+}
+
+function enemy_shuffle_top(_actor, _val) {
+	for (var i = 0; i < _val.amount; i++) {
+		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card)
+		_card.temporary = true
+		_card.shuffling = true
+		_card.to_draw_pile = true
 		_card.shuffle_wait = 16 + i * 16
 	}
 }
