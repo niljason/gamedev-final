@@ -1,4 +1,12 @@
-if (global.game_state == GAME_STATE.ENEMY_TURN && global.enemy_actions_remaining <= 0) {
+var _shuffling = false
+with (base_junk_card) {
+	if (shuffling) {
+		_shuffling = true
+	}
+}
+
+
+if (global.game_state == GAME_STATE.ENEMY_TURN and global.enemy_actions_remaining <= 0 and !_shuffling) {
 	with (enemy_base) {
 		status_effects.weak = max(0, status_effects.weak - 1);
 	}

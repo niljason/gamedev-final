@@ -158,7 +158,7 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 				enemy_shuffle(_actor, _value);
 				break;
 			case "shuffle_top":
-				enemy_shuffle(_actor, _value);
+				enemy_shuffle_top(_actor, _value);
 				break;
 			case "push":
 				enemy_move_back(_value);
