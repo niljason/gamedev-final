@@ -93,16 +93,23 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		status_effects.block = 0;
 	}
 
-	// discard hand (might need more code for retain cards)
-	while (array_length(hand) > 0) {
-		var discarded_card = array_pop(hand);
-		if(discarded_card.object_index == a_burn_card) {
-			obj_player.hp -= 2
+	// Keep retained cards in hand and discard the rest.
+	var _retained_hand = [];
+	for (var i = 0; i < array_length(hand); i++) {
+		var _card = hand[i];
+		if (_card.retain) {
+			array_push(_retained_hand, _card);
+		} else {
+			if (_card.object_index == a_burn_card) {
+				obj_player.hp -= 2;
+			}
+			_card.in_hand = false;
+			_card.state = CARD_STATE.DECK;
+			array_push(discard, _card);
 		}
-		discarded_card.in_hand = false;
-		discarded_card.state = CARD_STATE.DECK
-		array_push(discard, discarded_card);
 	}
+	hand = _retained_hand;
+	hand_needs_reposition = true;
 
 	global.game_state = GAME_STATE.ENEMY_TURN;
 } else if (global.game_state == GAME_STATE.END_BATTLE) {

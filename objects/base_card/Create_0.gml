@@ -20,6 +20,7 @@ state_moving = false;
 endx = x;
 hovered = false;
 targets_single_enemy = undefined;
+retain = false;
 old_text = "";
 
 enum CARD_STATE {
