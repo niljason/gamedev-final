@@ -60,6 +60,7 @@
     {"name":"deck_hud","order":4,"path":"objects/deck_hud/deck_hud.yy",},
     {"name":"draw_pile_hud","order":1,"path":"objects/draw_pile_hud/draw_pile_hud.yy",},
     {"name":"end_turn_hud","order":2,"path":"objects/end_turn_hud/end_turn_hud.yy",},
+    {"name":"enemy_bloodroot_tree","order":4,"path":"objects/enemy_bloodroot_tree/enemy_bloodroot_tree.yy",},
     {"name":"enemy_cursed_brazier","order":3,"path":"objects/enemy_cursed_brazier/enemy_cursed_brazier.yy",},
     {"name":"enemy_duelist","order":1,"path":"objects/enemy_duelist/enemy_duelist.yy",},
     {"name":"enemy_geist","order":1,"path":"objects/enemy_geist/enemy_geist.yy",},
