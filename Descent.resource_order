@@ -76,6 +76,7 @@
     {"name":"target_hud","order":6,"path":"objects/target_hud/target_hud.yy",},
     {"name":"tooltip_hud","order":7,"path":"objects/tooltip_hud/tooltip_hud.yy",},
     {"name":"tooltip_manager","order":1,"path":"objects/tooltip_manager/tooltip_manager.yy",},
+    {"name":"draw_curve","order":4,"path":"scripts/draw_curve/draw_curve.yy",},
     {"name":"encounter_logic","order":1,"path":"scripts/encounter_logic/encounter_logic.yy",},
     {"name":"event_logic","order":2,"path":"scripts/event_logic/event_logic.yy",},
     {"name":"move_to_room","order":3,"path":"scripts/move_to_room/move_to_room.yy",},

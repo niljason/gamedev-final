@@ -17,7 +17,8 @@ if (in_hand && _prev_hover_state != hovered) {
 
 var _target_scale = 1;
 var _current_scale = 1;
-if (in_hand or state == CARD_STATE.TARGETING) {
+
+if (in_hand) {
 	_target_scale = 1.5;
 } else if (in_card_reward) {
 	_current_scale = 2;
@@ -27,7 +28,7 @@ if (in_hand or state == CARD_STATE.TARGETING) {
 	_target_scale = 1.2;
 }
 
-if (hovered or state == CARD_STATE.TARGETING) {
+if (hovered) {
 	image_xscale = lerp(image_xscale, _target_scale, 0.9);
 	image_yscale = lerp(image_xscale, _target_scale, 0.9);
 } else {
@@ -59,7 +60,7 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 	}
 	y = lerp(y, target_y, 0.2);
 } else if (state == CARD_STATE.TARGETING) {
-	if (targets_single_enemy) {
+	if (targets_single_enemy and mouse_y < room_height - sprite_height / 2) {
 		y = lerp(y, target_y, 0.2);
 		endx = target_x
 	} else {
@@ -123,5 +124,9 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 }
 
 if (state_moving) {
-	move_card(endx);
+	if (state == CARD_STATE.TARGETING) {
+		move_card(endx, 0.2);
+	} else {
+		move_card(endx);
+	}
 }

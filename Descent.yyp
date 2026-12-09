@@ -134,6 +134,7 @@
     {"id":{"name":"rm_start","path":"rooms/rm_start/rm_start.yy",},},
     {"id":{"name":"card_logic","path":"scripts/card_logic/card_logic.yy",},},
     {"id":{"name":"draw_card","path":"scripts/draw_card/draw_card.yy",},},
+    {"id":{"name":"draw_curve","path":"scripts/draw_curve/draw_curve.yy",},},
     {"id":{"name":"encounter_logic","path":"scripts/encounter_logic/encounter_logic.yy",},},
     {"id":{"name":"enemy_logic","path":"scripts/enemy_logic/enemy_logic.yy",},},
     {"id":{"name":"event_logic","path":"scripts/event_logic/event_logic.yy",},},
