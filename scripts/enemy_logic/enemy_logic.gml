@@ -10,6 +10,15 @@ function enemy_death(_id) {
 		global.target_enemy = undefined;
 	}
 	
+	// trees
+	if (_id.object_index == enemy_bloodroot_tree && _id.phase == 1) {
+		with (enemy_bloodroot_tree) {
+			if (id != _id) {
+				hp = 0
+			}
+		}
+	}
+	
 	instance_destroy(_id);
 	update_enemy_pos(_index);
 	
@@ -57,6 +66,11 @@ function spawn_enemies() {
 				instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
 			);	
 		}
+	}
+	
+	// bloodrot tree
+	if(global.enemy_instances[0].object_index == enemy_bloodroot_tree) {
+		global.enemy_instances[irandom(3)].phase = 1
 	}
 }
 

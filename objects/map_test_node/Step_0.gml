@@ -7,7 +7,7 @@ visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
 
-	start_combat({wizard_and_fire: [enemy_cursed_brazier, enemy_cursed_brazier, enemy_cursed_brazier]});
+	start_combat({grove_of_trees: [enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree]});
 }
 
 time += 0.1;

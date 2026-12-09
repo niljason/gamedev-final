@@ -124,7 +124,7 @@ function random_encounter(_id) {
 			{giant_skull: [enemy_giant_skull]},
 			// {void_portal: [enemy_void_portal]},
 			// randomize spawn too
-			// {grove_of_trees: [enemy_fake_tree, enemy_fake_tree, enemy_fake_tree, enemy_suspicious_tree]},
+			{grove_of_trees: [enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree]},
 			{hellhound_duo: [enemy_hellhound, enemy_hellhound]},
 			{giant_puff: [enemy_giant_puff]}
 		];

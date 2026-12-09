@@ -12,15 +12,13 @@ base_move = {
 	attack: {damage: 1, hits: 1}
 }
 	
-moveset = [{
-	// camo
-}]
+moveset = [{idle: true}]
 
 function random_enemy_move() {
 	if(!first_move_done) {
 		var _move = moveset[0]
 		if (phase) {
-			struct_set(_move, "push", irandom(2)+1)
+			struct_set(_move, "push", irandom(3))
 		}
 		else {
 			struct_set(_move, irandom(1) ? "push" : "pull", irandom(3))
