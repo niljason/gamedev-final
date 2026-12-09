@@ -28,7 +28,7 @@ if (!global.input_locked && global.game_state == GAME_STATE.PLAYER_TURN) {
 			var _key = ord(i == 9 ? "0" : string(i + 1));
 			if (keyboard_check_pressed(_key)) {
 				if (i < array_length(hand)) {
-					play_hand_card(hand[i]);
+					play_hand_card(hand[array_length(hand) - 1 - i]);
 				}
 				break;
 			}
