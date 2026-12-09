@@ -31,8 +31,8 @@
   ],
   "ResourceOrderSettings":[
     {"name":"a_block","order":1,"path":"objects/a_block/a_block.yy",},
-    {"name":"a_burn_card","order":1,"path":"objects/a_burn_card/a_burn_card.yy",},
     {"name":"a_bully","order":2,"path":"objects/a_bully/a_bully.yy",},
+    {"name":"a_burn_card","order":1,"path":"objects/a_burn_card/a_burn_card.yy",},
     {"name":"a_drain","order":4,"path":"objects/a_drain/a_drain.yy",},
     {"name":"a_draw_test","order":7,"path":"objects/a_draw_test/a_draw_test.yy",},
     {"name":"a_float","order":6,"path":"objects/a_float/a_float.yy",},
