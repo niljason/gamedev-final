@@ -8,6 +8,34 @@ if (
 	replace_deck_with_op_cards();
 }
 
+if (!global.input_locked) {
+	if (keyboard_check_pressed(ord("D"))) {
+		open_pile_viewer("deck", "Deck");
+	} else if (keyboard_check_pressed(ord("A"))) {
+		open_pile_viewer("draw", "Draw Pile");
+	} else if (keyboard_check_pressed(ord("S"))) {
+		open_pile_viewer("discard", "Discard Pile");
+	} else if (keyboard_check_pressed(ord("X"))) {
+		open_pile_viewer("exhaust", "Exhaust Pile");
+	}
+}
+
+if (!global.input_locked && global.game_state == GAME_STATE.PLAYER_TURN) {
+	if (keyboard_check_pressed(ord("E"))) {
+		global.game_state = GAME_STATE.END_TURN;
+	} else {
+		for (var i = 0; i < 10; i++) {
+			var _key = ord(i == 9 ? "0" : string(i + 1));
+			if (keyboard_check_pressed(_key)) {
+				if (i < array_length(hand)) {
+					play_hand_card(hand[array_length(hand) - 1 - i]);
+				}
+				break;
+			}
+		}
+	}
+}
+
 if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	update_player_card_action();
 	if (instance_exists(obj_player) && obj_player.hp <= 0) {
