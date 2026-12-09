@@ -34,6 +34,7 @@ var _attacks = [
 	a_bully,
 	a_ending_rite,
 	a_ghastly_haunt,
+	a_haunting_echo,
 	a_gust,
 	a_intimidating_strike,
 	a_lick,

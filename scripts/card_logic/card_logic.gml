@@ -324,6 +324,7 @@ function draw_from_deck(num_cards) {
 }
 
 function apply_statuses(_statuses, _target) {
+	var _applied_siphon = false;
 	for (var i = 0; i < array_length(_statuses); i++) {
 		var _status_name = _statuses[i].name;
 		var _add_val = _statuses[i].value;
@@ -339,6 +340,7 @@ function apply_statuses(_statuses, _target) {
 				_target_status = _target.status_effects;
 				var _curr_val = struct_get(_target_status, _status_name);
 				struct_set(_target_status, _status_name, _remove_all ? 0 : _curr_val + _add_val);
+				_applied_siphon = _applied_siphon || (_status_name == "siphon" && _add_val > 0 && !_remove_all);
 			}
 		} else if (_statuses[i].targets.all_enemies) {
 			for (var j = 0; j < array_length(global.enemy_instances); j++) {
@@ -348,6 +350,7 @@ function apply_statuses(_statuses, _target) {
 					var _enemy_statuses = _enemy.status_effects;
 					var _enemy_current = struct_get(_enemy_statuses, _status_name);
 					struct_set(_enemy_statuses, _status_name, _remove_all ? 0 : _enemy_current + _add_val);
+					_applied_siphon = _applied_siphon || (_status_name == "siphon" && _add_val > 0 && !_remove_all);
 				}
 			}
 		}
@@ -355,6 +358,34 @@ function apply_statuses(_statuses, _target) {
 			_target_status = obj_player.status_effects;
 			var _curr_val = struct_get(_target_status, _status_name);
 			struct_set(_target_status, _status_name, _remove_all ? 0 : _curr_val + _add_val);
+			_applied_siphon = _applied_siphon || (_status_name == "siphon" && _add_val > 0 && !_remove_all);
+		}
+	}
+
+	if (_applied_siphon) {
+		return_siphon_reactive_cards();
+	}
+}
+
+function return_siphon_reactive_cards() {
+	if (!instance_exists(deck_manager)) {
+		return;
+	}
+
+	for (var i = array_length(deck_manager.discard) - 1; i >= 0; i--) {
+		var _card = deck_manager.discard[i];
+		if (
+			instance_exists(_card)
+			&& variable_instance_exists(_card, "return_to_hand_on_siphon")
+			&& _card.return_to_hand_on_siphon
+		) {
+			array_delete(deck_manager.discard, i, 1);
+			_card.y = deck_manager.hand_y;
+			_card.card_original_y = deck_manager.hand_y;
+			_card.target_y = deck_manager.hand_y - global.card_height * 3 / 4;
+			_card.in_hand = true;
+			array_push(deck_manager.hand, _card);
+			deck_manager.hand_needs_reposition = true;
 		}
 	}
 }
