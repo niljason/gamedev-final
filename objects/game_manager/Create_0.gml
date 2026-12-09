@@ -30,7 +30,7 @@ draw_set_font(global.game_font);
 
 // add attack, skill, and power tags
 var _attacks = [
-	a_strike, a_ghastly_haunt, a_possess, a_scare, a_slap_around
+	a_strike, a_bully, a_ghastly_haunt, a_intimidating_strike, a_lick, a_miasma, a_possess, a_sacrifice, a_scare, a_slap_around
 
 ]
 
@@ -39,7 +39,16 @@ for(var i = 0; i<array_length(_attacks); i++) {
 }
 
 var _skills = [
-	a_block, a_covet, a_prepare, a_rites_of_passage
+	a_block,
+	a_covet,
+	a_float,
+	a_ghostly_barrier,
+	a_meat_shield,
+	a_prepare,
+	a_rites_of_passage,
+	a_spook,
+	a_summon,
+	a_swallow_soul,
 ]
 
 for(var i = 0; i<array_length(_skills); i++) {

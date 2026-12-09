@@ -17,3 +17,26 @@ card_effects = [
 	},
 	{exhaust: true}
 ];
+
+apply_upgrade = function() {
+	if (upgraded) {
+		return false;
+	}
+
+	upgraded = true;
+	text = "Gain 4 Ritual. Draw 3 cards";
+	card_effects = [
+		{draw: 3},
+		{
+			statuses: [
+				{
+					name: "ritual",
+					value: 4,
+					targets: {player: true, enemy: false, all_enemies: false},
+				}
+			],
+		}
+	];
+
+	return true;
+};

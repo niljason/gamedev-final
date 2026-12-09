@@ -1,3 +1,13 @@
+// Debug deck: F6 replaces the player's deck with free test cards, including
+// every current common attack and a Draw test. Do not replace it during an active card animation.
+if (
+	keyboard_check_pressed(vk_f6)
+	&& global.game_state != GAME_STATE.PLAYER_ACTION
+	&& global.game_state != GAME_STATE.ENEMY_ACTION
+) {
+	replace_deck_with_op_cards();
+}
+
 if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	update_player_card_action();
 	if (instance_exists(obj_player) && obj_player.hp <= 0) {
@@ -30,7 +40,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	// move all cards to the deck so it looks like drawing
 	base_player_card.x = draw_pile_hud.x;
-	draw_cards(turn_start_draw);
+	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
+	obj_player.status_effects.next_turn_draw = 0;
+	draw_cards(_turn_draw_count);
 	obj_player.status_effects.block = 0;
 	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10);
 	energy_count = combat_energy;

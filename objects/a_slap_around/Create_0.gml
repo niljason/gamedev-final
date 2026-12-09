@@ -3,7 +3,23 @@ event_inherited();
 energy = 1;
 name = "Slap Around";
 
-card_effects = [{attack: {damage: 3, hits: 3}}];
+damage_per_hit = 3;
+hit_count = 3;
+card_effects = [{attack: {damage: damage_per_hit, hits: hit_count}}];
 
-text = $"Deal {card_effects[0].attack.damage}x3 damage.";
-base_text = "Deal Xx3 damage.";
+text = $"Deal {damage_per_hit} damage {hit_count} times.";
+base_text = "Deal X damage 3 times.";
+
+apply_upgrade = function() {
+	if (upgraded) {
+		return false;
+	}
+
+	upgraded = true;
+	hit_count = 4;
+	card_effects = [{attack: {damage: damage_per_hit, hits: hit_count}}];
+	text = $"Deal {damage_per_hit} damage {hit_count} times.";
+	base_text = "Deal X damage 4 times.";
+
+	return true;
+};

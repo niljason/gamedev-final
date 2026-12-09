@@ -19,6 +19,12 @@ descriptions = {
 		description: "Gain 1 more Energy per turn for every 10 Ritual you have. If Ritual is over 10, lose 25% of any excess (X) at the end of your turn.",
 		card_description: "Gain 1 more Energy per turn for every 10 Ritual you have. If Ritual is over 10, lose 25% of any excess at the end of your turn.",
 	},
+	next_turn_draw: {
+		title: "Next-turn Draw",
+		icon: spr_draw_icon,
+		description: "Draw X additional card(s) at the start of your next turn.",
+		card_description: "Draws additional cards at the start of your next turn.",
+	},
 	weak: {
 		title: "Weak",
 		icon: spr_weak,

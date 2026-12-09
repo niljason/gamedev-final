@@ -132,6 +132,55 @@ function draw_cards(num_cards) {
 	}
 }
 
+function replace_deck_with_op_cards() {
+	// Every owned card remains in base_deck while it moves between combat piles.
+	// Destroy those instances first so old cards cannot be drawn later.
+	for (var i = 0; i < array_length(global.base_deck); i++) {
+		if (instance_exists(global.base_deck[i])) {
+			instance_destroy(global.base_deck[i]);
+		}
+	}
+
+	global.base_deck = [];
+	draw = [];
+	hand = [];
+	discard = [];
+	exhaust = [];
+	hand_needs_reposition = true;
+
+	var _op_cards = [
+		a_oneshot_test,
+		a_oneshot_test,
+		a_oneshot_test,
+		a_ghastly_haunt,
+		a_bully,
+		a_drain,
+		a_sacrifice,
+		a_lick,
+		a_draw_test,
+		a_draw_test,
+		a_draw_test,
+		a_draw_test,
+		a_draw_test,
+		a_draw_test,
+		a_float,
+	];
+	for (var i = 0; i < array_length(_op_cards); i++) {
+		var _card = instance_create_depth(draw_pile_hud.x, -200, 0, _op_cards[i]);
+		// Test cards should always be playable, without changing normal card balance.
+		_card.energy = 0;
+		array_push(global.base_deck, _card);
+	}
+
+	// Make the replacement useful when testing during a player turn.
+	if (global.game_state == GAME_STATE.PLAYER_TURN) {
+		draw = array_create(array_length(global.base_deck));
+		array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
+		array_shuffle_ext(draw);
+		draw_cards(turn_start_draw);
+	}
+}
+
 function handle_card_selection(_card_types) {
 	var _gap = 480
 	var _startx = room_width / 2 - _gap
