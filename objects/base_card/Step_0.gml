@@ -11,7 +11,7 @@ if (is_undefined(targets_single_enemy)) {
 
 var _prev_hover_state = hovered;
 hovered = hover();
-if (in_hand && _prev_hover_state != hovered) {
+if (in_hand && _prev_hover_state != hovered && state != CARD_STATE.TARGETING) {
 	deck_manager.hand_needs_reposition = true;
 }
 
@@ -60,7 +60,7 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 	}
 	y = lerp(y, target_y, 0.2);
 } else if (state == CARD_STATE.TARGETING) {
-	if (targets_single_enemy and mouse_y < room_height - sprite_height / 2) {
+	if (targets_single_enemy and mouse_y < room_height - sprite_height) {
 		y = lerp(y, target_y, 0.2);
 		endx = target_x
 	} else {
