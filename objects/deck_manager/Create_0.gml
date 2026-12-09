@@ -51,11 +51,13 @@ exhaust = [];
 hand_needs_reposition = false;
 hand_y = room_height;
 turn_start_draw = 5;
-// for now hand just draw 5 from draw and removes those from the draw
 
 base_energy = 3;
 combat_energy = base_energy;
 energy_count = base_energy;
+
+// list of all like aura effects form eenmies or power
+global.power_effects = {}
 
 
 enum GAME_STATE {

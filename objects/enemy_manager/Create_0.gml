@@ -46,8 +46,8 @@ global.hard_encounter = [
 			{puff_court: [enemy_warrior_puff, enemy_warrior_puff, enemy_king_puff]}
 		];
 global.elite_encounter = [
-			{duelist: [enemy_duelist, enemy_cover, enemy_cover, enemy_cover]}
-			// {guardians: [enemy_guardian_of_hell_1, enemy_guardian_of_hell_2, enemy_guardian_of_hell_3]},
+			{duelist: [enemy_duelist, enemy_cover, enemy_cover, enemy_cover]},
+			{guardians: [enemy_guardian_1, enemy_guardian_2, enemy_guardian_3]},
 			// {corrupted_slime: [enemy_corrupted_slime]}
 		];
 		

@@ -76,6 +76,8 @@
     {"name":"enemy_duelist","order":1,"path":"objects/enemy_duelist/enemy_duelist.yy",},
     {"name":"enemy_geist","order":1,"path":"objects/enemy_geist/enemy_geist.yy",},
     {"name":"enemy_giant_skull","order":2,"path":"objects/enemy_giant_skull/enemy_giant_skull.yy",},
+    {"name":"enemy_guardian_2","order":1,"path":"objects/enemy_guardian_2/enemy_guardian_2.yy",},
+    {"name":"enemy_guardian_3","order":2,"path":"objects/enemy_guardian_3/enemy_guardian_3.yy",},
     {"name":"enemy_king_puff","order":2,"path":"objects/enemy_king_puff/enemy_king_puff.yy",},
     {"name":"enemy_peasant_puff","order":3,"path":"objects/enemy_peasant_puff/enemy_peasant_puff.yy",},
     {"name":"enemy_void_portal","order":5,"path":"objects/enemy_void_portal/enemy_void_portal.yy",},

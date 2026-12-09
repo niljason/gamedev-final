@@ -169,6 +169,9 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "summon":
 				summon(_value);
 				break;
+			case "flames_of_hell":
+				apply_flames_of_hell()
+				break
 		}
 	}
 }

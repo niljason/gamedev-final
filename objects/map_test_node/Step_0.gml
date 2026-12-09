@@ -7,7 +7,7 @@ visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
 
-	start_combat({puff_court: [enemy_warrior_puff, enemy_warrior_puff, enemy_king_puff]});
+	start_combat({guardians: [enemy_guardian_1, enemy_guardian_2, enemy_guardian_3]});
 }
 
 time += 0.1;

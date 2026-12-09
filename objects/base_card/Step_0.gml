@@ -76,9 +76,10 @@ if (hovered && !global.input_locked) {
 
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
-
+			
 			begin_player_card_action(id, card_effects);
 			in_hand = false;
+			
 		}
 	}
 	y = lerp(y, target_y, 0.9);
