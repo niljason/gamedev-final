@@ -10,7 +10,9 @@ if (is_undefined(targets_single_enemy)) {
 }
 
 var _prev_hover_state = hovered;
-hovered = hover();
+
+// to hover over another card there must be no selected card or the selected card is this card
+hovered = hover() and (is_undefined(global.selected_card) or global.selected_card == id);
 if (in_hand && _prev_hover_state != hovered && state != CARD_STATE.TARGETING) {
 	deck_manager.hand_needs_reposition = true;
 }
@@ -52,22 +54,24 @@ if (in_card_reward && hovered && mouse_check_button_pressed(mb_left)) {
 
 if (in_card_reward) {
 	return;
-}
+} 
 
 if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
-	if (mouse_check_button_pressed(mb_left)) {
+	if (mouse_check_button_pressed(mb_left) and is_undefined(global.selected_card)) {
 		state = CARD_STATE.TARGETING
+		global.selected_card = id
 	}
 	y = lerp(y, target_y, 0.2);
 } else if (state == CARD_STATE.TARGETING) {
-	if (targets_single_enemy and mouse_y < room_height - sprite_height) {
-		y = lerp(y, target_y, 0.2);
+	if (targets_single_enemy and mouse_y < room_height - 3 * sprite_height / 4) {
+		y = lerp(y, target_y + 30, 0.2);
+		state_moving = true
 		endx = target_x
 	} else {
+		state_moving = false
 		x = mouse_x
 		y = mouse_y
 	}
-	state_moving = true
 	// play card
 	var can_play_card =
 		instance_exists(deck_manager)
@@ -103,12 +107,14 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 			begin_player_card_action(id, card_effects, _selected_enemy);
 			in_hand = false;
 			state = CARD_STATE.DECK
+			global.selected_card = undefined
 		} else if (can_play_card and !targets_single_enemy) {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
 			begin_player_card_action(id, card_effects, noone);
 			in_hand = false;
 			state = CARD_STATE.DECK
+			global.selected_card = undefined
 		} else {
 			state = CARD_STATE.HAND
 		}
@@ -118,6 +124,7 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 	if (keyboard_check_pressed(vk_escape) or mouse_check_button_pressed(mb_right)) {
 		state = CARD_STATE.HAND
 		deck_manager.hand_needs_reposition = true;
+		global.selected_card = undefined
 	}
 } else {
 	y = lerp(y, card_original_y, 0.2);

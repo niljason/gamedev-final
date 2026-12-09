@@ -1,6 +1,6 @@
-/// draw_curve(x1,y1,x2,y2,start_angle,detail)
+/// draw_curve(x1,y1,x2,y2,start_angle, segments, width (optional))
 //
-//  Draws a curve between two points with a given starting angle.
+//  Draws a curve with an arrow between two points with a given starting angle.
 //
 //      x1,y1       position of start of curve, real
 //      x2,y2       position of end of curve, real

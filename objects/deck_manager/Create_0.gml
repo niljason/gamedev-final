@@ -75,6 +75,7 @@ enum GAME_STATE {
 global.game_state = GAME_STATE.MAP;
 global.enemy_turn = 0;
 global.enemy_actions_remaining = 0;
+global.selected_card = undefined;
 
 // combat action has short animation that happens btw turns
 combat_action = undefined;
