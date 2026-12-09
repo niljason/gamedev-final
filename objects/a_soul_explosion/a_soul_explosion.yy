@@ -1,19 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"a_rare_1",
+  "%Name":"a_soul_explosion",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"a_rare_1",
+  "name":"a_soul_explosion",
   "overriddenProperties":[],
   "parent":{
-    "name":"tests(cleanup_directory)",
-    "path":"folders/Objects/cards/player cards/tests(cleanup_directory).yy",
+    "name":"attack_cards",
+    "path":"folders/Objects/cards/player_cards/attack_cards.yy",
   },
   "parentObjectId":{
-    "name":"base_rare_card",
-    "path":"objects/base_rare_card/base_rare_card.yy",
+    "name":"base_uncommon_card",
+    "path":"objects/base_uncommon_card/base_uncommon_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

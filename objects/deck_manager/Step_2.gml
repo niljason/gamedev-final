@@ -8,6 +8,34 @@ if (
 	replace_deck_with_op_cards();
 }
 
+if (!global.input_locked) {
+	if (keyboard_check_pressed(ord("D"))) {
+		open_pile_viewer("deck", "Deck");
+	} else if (keyboard_check_pressed(ord("A"))) {
+		open_pile_viewer("draw", "Draw Pile");
+	} else if (keyboard_check_pressed(ord("S"))) {
+		open_pile_viewer("discard", "Discard Pile");
+	} else if (keyboard_check_pressed(ord("X"))) {
+		open_pile_viewer("exhaust", "Exhaust Pile");
+	}
+}
+
+if (!global.input_locked && global.game_state == GAME_STATE.PLAYER_TURN) {
+	if (keyboard_check_pressed(ord("E"))) {
+		global.game_state = GAME_STATE.END_TURN;
+	} else {
+		for (var i = 0; i < 10; i++) {
+			var _key = ord(i == 9 ? "0" : string(i + 1));
+			if (keyboard_check_pressed(_key)) {
+				if (i < array_length(hand)) {
+					select_hand_card(hand[array_length(hand) - 1 - i]);
+				}
+				break;
+			}
+		}
+	}
+}
+
 if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	update_player_card_action();
 	if (instance_exists(obj_player) && obj_player.hp <= 0) {
@@ -42,6 +70,8 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	base_player_card.x = draw_pile_hud.x;
 	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
 	obj_player.status_effects.next_turn_draw = 0;
+	obj_player.status_effects.ritual += obj_player.status_effects.next_turn_ritual;
+	obj_player.status_effects.next_turn_ritual = 0;
 	draw_cards(_turn_draw_count);
 	obj_player.status_effects.block = 0;
 	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10);
@@ -50,6 +80,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	global.enemy_actions_remaining = instance_number(enemy_base);
 	global.game_state = GAME_STATE.PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.END_TURN) {
+	// reset selected card state since old card can be in discard
+	global.selected_card = undefined;
+
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
 	with (enemy_base) {
 		status_effects.block = 0;
@@ -62,6 +95,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			obj_player.hp -= 2
 		}
 		discarded_card.in_hand = false;
+		discarded_card.state = CARD_STATE.DECK
 		array_push(discard, discarded_card);
 	}
 
@@ -84,7 +118,7 @@ if (hand_needs_reposition) {
 	// get the hovered one's index if there is one
 	var _hovered_index = -1;
 	for (var i = 0; i < hand_size; i++) {
-		if (hand[i].hovered) {
+		if (hand[i].hovered or hand[i].state == CARD_STATE.TARGETING) {
 			_hovered_index = i;
 			break;
 		}
@@ -94,6 +128,7 @@ if (hand_needs_reposition) {
 		var _card_x = hand_start_x - (global.card_width + global.card_offset) * i;
 		hand[i].state_moving = true;
 		hand[i].endx = _card_x;
+		hand[i].card_original_x = _card_x;
 
 		// move cards away from the card that's being hovered
 		if (_hovered_index != -1 && i != _hovered_index) {

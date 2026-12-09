@@ -17,7 +17,6 @@ enum ENCOUNTER_EVENT {
 global.event = ENCOUNTER_EVENT.NONE;
 global.enemy_types = [];
 global.enemy_instances = [];
-global.target_enemy = undefined;
 
 // 0 - standard rewards
 // 1 - elite rewards

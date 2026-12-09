@@ -13,7 +13,6 @@ function start_combat(_encounter) {
 	) {
 		spawn_enemies();
 		enemy_manager.combat_state = true;
-		global.target_enemy = global.enemy_instances[0];
 	}
 }
 

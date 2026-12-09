@@ -3,6 +3,8 @@ event_inherited();
 
 energy = 2;
 name = "Ghostly Barrier";
+targets_single_enemy = false;
+
 block_amount = 14;
 card_effects = [{block: block_amount}];
 text = "Gain 14 Block.";

@@ -4,15 +4,17 @@ global.base_deck = [];
 
 var _deckx = draw_pile_hud.x;
 
+function add_base_deck_card(_card_obj) {
+	var _deckx = draw_pile_hud.x;
+	var _card = instance_create_depth(_deckx, -200, 0, _card_obj)
+	array_push(global.base_deck, _card);	
+}
+
 for (var i = 0; i < 4; i++) {
 	// tetsing
 	// teto???
-	
-	var _strike = instance_create_depth(_deckx, -200, 0, a_oneshot_test);
-	array_push(global.base_deck, _strike);	
-	var _block = instance_create_depth(_deckx, -200, 0, a_block);
-	array_push(global.base_deck, _block);
-	
+	add_base_deck_card(a_strike)
+	add_base_deck_card(a_block)
 	/*
 	var _reaper = instance_create_depth(_deckx, -200, 0, a_reaper);
 	array_push(global.base_deck, _reaper);
@@ -78,6 +80,7 @@ enum GAME_STATE {
 global.game_state = GAME_STATE.MAP;
 global.enemy_turn = 0;
 global.enemy_actions_remaining = 0;
+global.selected_card = undefined;
 
 // combat action has short animation that happens btw turns
 combat_action = undefined;
@@ -129,6 +132,7 @@ function draw_cards(num_cards) {
 		next_card.card_original_y = hand_y;
 		next_card.target_y = hand_y - global.card_height * 3 / 4;
 		next_card.in_hand = true;
+		next_card.state = CARD_STATE.HAND
 		array_push(hand, next_card);
 		hand_needs_reposition = true;
 	}
@@ -155,17 +159,16 @@ function replace_deck_with_op_cards() {
 		a_oneshot_test,
 		a_oneshot_test,
 		a_ghastly_haunt,
+		a_gust,
+		a_miasma,
 		a_bully,
 		a_drain,
-		a_sacrifice,
-		a_lick,
+		a_drain,
 		a_draw_test,
 		a_draw_test,
 		a_draw_test,
 		a_draw_test,
 		a_draw_test,
-		a_draw_test,
-		a_float,
 	];
 	for (var i = 0; i < array_length(_op_cards); i++) {
 		var _card = instance_create_depth(draw_pile_hud.x, -200, 0, _op_cards[i]);
@@ -194,6 +197,7 @@ function handle_card_selection(_card_types) {
 		var _card = instance_create_depth(_x, room_height / 2, 0, _card_types[i]);
 		_card.selection_index = i
 		_card.in_card_reward = true
+		_card.state = CARD_STATE.REWARD
 		_card.image_xscale = 2
 		_card.image_yscale = 2
 		array_push(selection, _card)
@@ -247,4 +251,39 @@ function player_death() {
 	global.game_state = GAME_STATE.NOTHING
 	instance_deactivate_all(true)
     instance_create_depth(0, 0, -1000, death_screen_hud)
+}
+
+function select_hand_card(_card) {
+	if (
+		global.input_locked
+		|| global.game_state != GAME_STATE.PLAYER_TURN
+		|| !instance_exists(_card)
+		|| !array_contains(hand, _card)
+	) {
+		return false;
+	}
+
+	if (!is_undefined(global.selected_card) && instance_exists(global.selected_card)) {
+		global.selected_card.state = CARD_STATE.HAND;
+	}
+
+	_card.state = CARD_STATE.TARGETING;
+	global.selected_card = _card;
+	hand_needs_reposition = true;
+	return true;
+}
+
+function open_pile_viewer(_pile_key, _pile_label) {
+	if (
+		global.input_locked
+		|| global.game_state == GAME_STATE.MAP
+		|| global.game_state == GAME_STATE.END_BATTLE
+	) {
+		return;
+	}
+
+	var _viewer = instance_find(pile_viewer, 0);
+	if (instance_exists(_viewer) && !_viewer.is_open) {
+		_viewer.open_pile(_pile_key, _pile_label);
+	}
 }

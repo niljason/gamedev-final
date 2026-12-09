@@ -7,6 +7,8 @@ card_sprite = spr_card;
 
 card_original_y = y;
 target_y = y - 64;
+card_original_x = x;
+target_x = room_width / 2;
 
 in_hand = false;
 in_card_reward = false;
@@ -17,6 +19,17 @@ selection_index = -1;
 state_moving = false;
 endx = x;
 hovered = false;
+targets_single_enemy = undefined;
+old_text = "";
+
+enum CARD_STATE {
+	REWARD,
+	DECK, // in any piles or viewing deck
+	HAND,
+	TARGETING,
+}
+
+state = CARD_STATE.DECK
 
 // card_effects will be object with key from CARD_EFFECTS:Int
 // affects with no need for number will just be 0
