@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"attack_cards",
-    "path":"folders/Objects/cards/player_cards/attack_cards.yy",
+    "path":"folders/Objects/cards/player cards/attack_cards.yy",
   },
   "parentObjectId":{
     "name":"base_uncommon_card",
