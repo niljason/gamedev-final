@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 2;
 name = "Purge";
+targets_single_enemy = true;
 
 damage_per_siphon = 9;
 card_effects = [

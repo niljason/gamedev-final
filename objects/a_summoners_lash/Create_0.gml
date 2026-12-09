@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 2;
 name = "Summoner's Lash";
+targets_single_enemy = true;
 
 damage = 18;
 ritual_amount = 4;

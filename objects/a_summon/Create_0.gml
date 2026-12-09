@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 3;
 name = "Summon";
+targets_single_enemy = false;
 
 ritual_amount = 5;
 card_effects = [

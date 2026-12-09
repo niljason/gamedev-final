@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 1;
 name = "Soul Explosion";
+targets_single_enemy = true;
 
 damage = 14;
 draw_amount = 2;

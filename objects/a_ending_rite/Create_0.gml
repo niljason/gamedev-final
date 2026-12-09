@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 2;
 name = "Ending Rite";
+targets_single_enemy = true;
 
 damage = 12;
 ritual_bonus_damage = 20;

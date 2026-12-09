@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 1;
 name = "Spook";
+targets_single_enemy = true;
 card_effects = [
 	{statuses: [{name: "weak", value: 2, targets: {player: false, enemy: true, all_enemies: false},}]},
 	{push: 1},

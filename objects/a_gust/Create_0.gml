@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 2;
 name = "Gust";
+targets_single_enemy = true;
 
 damage = 22;
 card_effects = [

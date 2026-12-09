@@ -3,6 +3,7 @@ event_inherited();
 
 energy = 0;
 name = "Haunting Echo";
+targets_single_enemy = true;
 return_to_hand_on_siphon = true;
 
 damage = 4;
