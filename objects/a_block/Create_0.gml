@@ -6,6 +6,7 @@ block_val = 5;
 name = "Defend";
 text = "Gain 5 Block.";
 base_text = text;
+targets_single_enemy = false
 
 card_effects = [
 	{block: block_val},

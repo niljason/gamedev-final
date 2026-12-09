@@ -13,13 +13,11 @@ function start_combat(_encounter) {
 	) {
 		spawn_enemies();
 		enemy_manager.combat_state = true;
-		global.target_enemy = global.enemy_instances[0];
 	}
 }
 
 function end_combat() {
 	global.game_state = GAME_STATE.END_BATTLE;
-	global.target_enemy = undefined;
 
 	with (deck_manager) {
 		for (var i = 0; i < array_length(hand); i++) {

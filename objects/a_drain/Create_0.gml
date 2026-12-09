@@ -3,6 +3,7 @@ event_inherited();
 energy = 1;
 name = "Drain";
 text = "Apply 1 Siphon.";
+targets_single_enemy = true
 card_effects = [
 	{
 		statuses: [

@@ -2,7 +2,6 @@ function card_affects_enemy(_effects, _target) {
 	if (!instance_exists(_target)) {
 		return false;
 	}
-
 	for (var i = 0; i < array_length(_effects); i++) {
 		var _key = struct_get_names(_effects[i])[0];
 		if (_key == "attack" || _key == "push" || _key == "pull") {
@@ -20,10 +19,9 @@ function card_affects_enemy(_effects, _target) {
 	return false;
 }
 
-function begin_player_card_action(_card, _effects) {
+function begin_player_card_action(_card, _effects, _target) {
 	// Keep the selected enemy with the action. Effects can span several frames,
 	// while global.target_enemy can change when an enemy dies or is retargeted.
-	var _target = global.target_enemy;
 	var _needs_dash = card_affects_enemy(_effects, _target);
 	var _start_x = obj_player.x;
 	var _dash_x = _start_x;
@@ -149,15 +147,6 @@ function finish_card_play(id, _exhaust) {
 	deck_manager.hand_needs_reposition = true;
 }
 
-function play_card(_effects, id) {
-	var _exhaust = false;
-	var _target = global.target_enemy;
-	for (var i = 0; i < array_length(_effects); i++) {
-		_exhaust = resolve_card_effect(_effects[i], _target) || _exhaust;
-	}
-	finish_card_play(id, _exhaust);
-}
-
 function resolve_player_attack_hit(_action) {
 	if (!instance_exists(_action.target)) {
 		return;
@@ -174,10 +163,6 @@ function resolve_player_attack_hit(_action) {
 }
 
 // calculates damage READ only so we can display it on cards
-function get_damage(_base_damage) {
-	return get_damage_against(_base_damage, global.target_enemy);
-}
-
 function get_damage_against(_base_damage, _target) {
 	if (!instance_exists(_target)) {
 		return 0;
@@ -239,7 +224,6 @@ function heal(_target) {
 	if (!instance_exists(_target) || _target.hp <= 0) {
 		return;
 	}
-
 	obj_player.hp += _target.status_effects.siphon;
 	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
 }
