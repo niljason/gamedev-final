@@ -9,9 +9,16 @@ function enemy_death(_id) {
 	} else {
 		global.target_enemy = undefined;
 	}
-
+	
 	instance_destroy(_id);
 	update_enemy_pos(_index);
+	
+	// hell hound
+	if (instance_number(enemy_hellhound) == 1) {
+		with(enemy_hellhound) {
+			phase_turn = global.enemy_turn
+		}
+	}
 }
 
 function update_enemy_pos(idx) {

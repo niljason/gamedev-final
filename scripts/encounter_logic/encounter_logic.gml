@@ -159,7 +159,7 @@ function build_map() {
 
 	// Level 1 - 4 nodes
 	var _l1 = [];
-	array_push(_l1, create_root_node(_x[1], map_root_node));
+	array_push(_l1, create_root_node(_x[1], map_test_node));
 	array_push(_l1, create_root_node(_x[3], map_root_node));
 	array_push(_l1, create_root_node(_x[4], map_root_node));
 	array_push(_l1, create_root_node(_x[6], map_root_node));

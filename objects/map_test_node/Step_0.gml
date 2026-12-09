@@ -7,7 +7,7 @@ visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
 
-	start_combat(hellhound_duo);
+	start_combat({hellhound_duo: [enemy_hellhound, enemy_hellhound]});
 }
 
 time += 0.1;
