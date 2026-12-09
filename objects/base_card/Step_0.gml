@@ -69,8 +69,8 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 		endx = target_x
 	} else {
 		state_moving = false
-		x = mouse_x
-		y = mouse_y
+		x = lerp(x, mouse_x, 0.5);
+		y = lerp(y, mouse_y, 0.5);
 	}
 	// play card
 	var can_play_card =
