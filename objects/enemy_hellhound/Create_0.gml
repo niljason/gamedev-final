@@ -1,18 +1,18 @@
 event_inherited();
 
-max_hp = 60;
+max_hp = 45;
 hp = max_hp;
 
 // phase = 0 in parent
 // update to 1 when enraged
 
 moveset = [
-	{}, // shuffle move
+	{shuffle: {amount: 2, card: a_burn_card}},
 	{attack: {damage: 10, hits: 1}}
 ];
 
 enraged_moveset = [
-	{}, // shuffle move
+	{shuffle: {amount: 2, card: a_burn_card}, attack: {damage: 3, hits: 2}},
 	{
 		attack: {damage: 10, hits: 1},
 		statuses: [

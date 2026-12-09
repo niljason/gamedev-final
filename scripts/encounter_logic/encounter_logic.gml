@@ -18,6 +18,11 @@ function start_combat(_encounter) {
 
 function end_combat() {
 	global.game_state = GAME_STATE.END_BATTLE;
+	global.target_enemy = undefined;
+	
+	with (base_junk_card) {
+		instance_destroy()
+	}
 
 	with (deck_manager) {
 		for (var i = 0; i < array_length(hand); i++) {
@@ -33,6 +38,7 @@ function end_combat() {
 	}
 
 	reset_status();
+
 
 	with (map_node) {
 		y = ystart;
@@ -103,40 +109,20 @@ function random_encounter(_id) {
 	if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EVENT) {
 		return irandom_range(1, ENCOUNTER_EVENT.COUNT - 1);
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
-		var _encounters = [
-			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
-			{two_puffs: [enemy_warrior_puff, enemy_wizard_puff]},
-			{demon_below: [enemy_demonic_projection]}
-			// {poltergeist: [enemy_poltergeist]}
-		];
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD;
-		return _encounters[irandom(array_length(_encounters) - 1)];
+		return array_pop(global.easy_encounter)
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.HARD) {
-		var _encounters = [
-			// {bones_and_wizard: [enemy_pile_bones, enemy_pile_bones, enemy_pile_bones, enemy_wizard_puff]},
-			{giant_skull: [enemy_giant_skull]},
-			// {void_portal: [enemy_void_portal]},
-			// randomize spawn too
-			// {grove_of_trees: [enemy_fake_tree, enemy_fake_tree, enemy_fake_tree, enemy_suspicious_tree]},
-			{hellhound_duo: [enemy_hellhound, enemy_hellhound]},
-			{giant_puff: [enemy_giant_puff]}
-		];
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD;
-		return _encounters[irandom(array_length(_encounters) - 1)];
+		return array_pop(global.hard_encounter)
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.ELITE) {
-		var _encounters = [
-			{duelist: [enemy_duelist, enemy_cover, enemy_cover, enemy_cover]}
-			// {guardians: [enemy_guardian_of_hell_1, enemy_guardian_of_hell_2, enemy_guardian_of_hell_3]},
-			// {corrupted_slime: [enemy_corrupted_slime]}
-		];
 		global.combat_reward = ENCOUNTER_REWARD.ELITE;
-		return _encounters[irandom(array_length(_encounters) - 1)];
+		return array_pop(global.elite_encounter)
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.BOSS) {
 		var _encounters = [{boss_1: [enemy_boss_placeholder]}];
 		global.combat_reward = ENCOUNTER_REWARD.BOSS;
 		return _encounters[irandom(array_length(_encounters) - 1)];
 	} else {
-		return {};
+		return {}
 	}
 }
 
@@ -152,7 +138,7 @@ function build_map() {
 
 	// Level 1 - 4 nodes
 	var _l1 = [];
-	array_push(_l1, create_root_node(_x[1], map_root_node));
+	array_push(_l1, create_root_node(_x[1], map_test_node));
 	array_push(_l1, create_root_node(_x[3], map_root_node));
 	array_push(_l1, create_root_node(_x[4], map_root_node));
 	array_push(_l1, create_root_node(_x[6], map_root_node));

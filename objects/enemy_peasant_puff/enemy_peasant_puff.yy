@@ -1,15 +1,15 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_demonic_projection",
+  "%Name":"enemy_peasant_puff",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_demonic_projection",
+  "name":"enemy_peasant_puff",
   "overriddenProperties":[],
   "parent":{
-    "name":"standalone",
-    "path":"folders/Objects/enemies/standalone.yy",
+    "name":"puffs",
+    "path":"folders/Objects/enemies/puffs.yy",
   },
   "parentObjectId":{
     "name":"enemy_base",
@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_demon_head",
-    "path":"sprites/spr_demon_head/spr_demon_head.yy",
+    "name":"spr_enemy_base",
+    "path":"sprites/spr_enemy_base/spr_enemy_base.yy",
   },
   "spriteMaskId":null,
   "visible":true,

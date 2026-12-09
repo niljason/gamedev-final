@@ -5,7 +5,7 @@
   "managed":true,
   "name":"a_summon",
   "overriddenProperties":[],
-  "parent":{"name":"skill_cards","path":"folders/Objects/cards/player_cards/skill_cards.yy",},
+  "parent":{"name":"skill_cards","path":"folders/Objects/cards/player cards/skill_cards.yy",},
   "parentObjectId":{"name":"base_common_card","path":"objects/base_common_card/base_common_card.yy",},
   "persistent":false,
   "physicsAngularDamping":0.1,"physicsDensity":0.5,"physicsFriction":0.2,"physicsGroup":1,"physicsKinematic":false,"physicsLinearDamping":0.1,"physicsObject":false,"physicsRestitution":0.1,"physicsSensor":false,"physicsShape":1,"physicsShapePoints":[],"physicsStartAwake":true,
