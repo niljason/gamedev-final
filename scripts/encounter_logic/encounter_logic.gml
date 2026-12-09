@@ -112,15 +112,15 @@ function random_encounter(_id) {
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
 		var _encounters = [
 			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
-			{two_puffs: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
-			{demon_below: [enemy_demonic_projection]},
+			{puff_party: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
+			{demon_below: [enemy_demon_head]},
 			{poltergeist: [enemy_polter, enemy_geist]}
 		];
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD;
 		return _encounters[irandom(array_length(_encounters) - 1)];
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.HARD) {
 		var _encounters = [
-			// {bones_and_wizard: [enemy_pile_bones, enemy_pile_bones, enemy_pile_bones, enemy_wizard_puff]},
+			{wizard_and_fire: [enemy_cursed_brazier, enemy_cursed_brazier, enemy_cursed_brazier, enemy_wizard_puff]},
 			{giant_skull: [enemy_giant_skull]},
 			// {void_portal: [enemy_void_portal]},
 			// randomize spawn too

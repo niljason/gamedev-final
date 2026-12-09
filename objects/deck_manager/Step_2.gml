@@ -46,6 +46,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	// discard hand (might need more code for retain cards)
 	while (array_length(hand) > 0) {
 		var discarded_card = array_pop(hand);
+		if(discarded_card.object_index == a_burn_card) {
+			obj_player.hp -= 2
+		}
 		discarded_card.in_hand = false;
 		array_push(discard, discarded_card);
 	}

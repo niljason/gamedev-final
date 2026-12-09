@@ -1,19 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_demonic_projection",
+  "%Name":"a_burn_card",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_demonic_projection",
+  "name":"a_burn_card",
   "overriddenProperties":[],
   "parent":{
-    "name":"standalone",
-    "path":"folders/Objects/enemies/standalone.yy",
+    "name":"junk cards",
+    "path":"folders/Objects/cards/junk cards.yy",
   },
   "parentObjectId":{
-    "name":"enemy_base",
-    "path":"objects/enemy_base/enemy_base.yy",
+    "name":"base_junk_card",
+    "path":"objects/base_junk_card/base_junk_card.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_demon_head",
-    "path":"sprites/spr_demon_head/spr_demon_head.yy",
+    "name":"spr_card",
+    "path":"sprites/spr_card/spr_card.yy",
   },
   "spriteMaskId":null,
   "visible":true,

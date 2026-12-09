@@ -31,6 +31,7 @@
   ],
   "ResourceOrderSettings":[
     {"name":"a_block","order":1,"path":"objects/a_block/a_block.yy",},
+    {"name":"a_burn_card","order":1,"path":"objects/a_burn_card/a_burn_card.yy",},
     {"name":"a_drain","order":4,"path":"objects/a_drain/a_drain.yy",},
     {"name":"a_draw_test","order":7,"path":"objects/a_draw_test/a_draw_test.yy",},
     {"name":"a_ghastly_haunt","order":3,"path":"objects/a_ghastly_haunt/a_ghastly_haunt.yy",},
@@ -59,6 +60,7 @@
     {"name":"deck_hud","order":4,"path":"objects/deck_hud/deck_hud.yy",},
     {"name":"draw_pile_hud","order":1,"path":"objects/draw_pile_hud/draw_pile_hud.yy",},
     {"name":"end_turn_hud","order":2,"path":"objects/end_turn_hud/end_turn_hud.yy",},
+    {"name":"enemy_cursed_brazier","order":3,"path":"objects/enemy_cursed_brazier/enemy_cursed_brazier.yy",},
     {"name":"enemy_duelist","order":1,"path":"objects/enemy_duelist/enemy_duelist.yy",},
     {"name":"enemy_geist","order":1,"path":"objects/enemy_geist/enemy_geist.yy",},
     {"name":"enemy_giant_puff","order":2,"path":"objects/enemy_giant_puff/enemy_giant_puff.yy",},

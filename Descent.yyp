@@ -62,6 +62,7 @@
   "name":"Descent",
   "resources":[
     {"id":{"name":"a_block","path":"objects/a_block/a_block.yy",},},
+    {"id":{"name":"a_burn_card","path":"objects/a_burn_card/a_burn_card.yy",},},
     {"id":{"name":"a_covet","path":"objects/a_covet/a_covet.yy",},},
     {"id":{"name":"a_drain","path":"objects/a_drain/a_drain.yy",},},
     {"id":{"name":"a_draw_test","path":"objects/a_draw_test/a_draw_test.yy",},},
@@ -102,7 +103,8 @@
     {"id":{"name":"enemy_base","path":"objects/enemy_base/enemy_base.yy",},},
     {"id":{"name":"enemy_boss_placeholder","path":"objects/enemy_boss_placeholder/enemy_boss_placeholder.yy",},},
     {"id":{"name":"enemy_cover","path":"objects/enemy_cover/enemy_cover.yy",},},
-    {"id":{"name":"enemy_demonic_projection","path":"objects/enemy_demonic_projection/enemy_demonic_projection.yy",},},
+    {"id":{"name":"enemy_cursed_brazier","path":"objects/enemy_cursed_brazier/enemy_cursed_brazier.yy",},},
+    {"id":{"name":"enemy_demon_head","path":"objects/enemy_demon_head/enemy_demon_head.yy",},},
     {"id":{"name":"enemy_duelist","path":"objects/enemy_duelist/enemy_duelist.yy",},},
     {"id":{"name":"enemy_geist","path":"objects/enemy_geist/enemy_geist.yy",},},
     {"id":{"name":"enemy_giant_puff","path":"objects/enemy_giant_puff/enemy_giant_puff.yy",},},
