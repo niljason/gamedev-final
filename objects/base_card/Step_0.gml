@@ -112,6 +112,7 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 			global.selected_card = undefined
 		} else {
 			state = CARD_STATE.HAND
+			global.selected_card = undefined
 		}
 		deck_manager.hand_needs_reposition = true;
 	}
