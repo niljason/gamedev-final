@@ -176,6 +176,7 @@
     {"id":{"name":"enemy_logic","path":"scripts/enemy_logic/enemy_logic.yy",},},
     {"id":{"name":"event_logic","path":"scripts/event_logic/event_logic.yy",},},
     {"id":{"name":"move_to_room","path":"scripts/move_to_room/move_to_room.yy",},},
+	{"id":{"name":"power_logic","path":"scripts/power_logic/power_logic.yy",},},
     {"id":{"name":"utility","path":"scripts/utility/utility.yy",},},
     {"id":{"name":"spr_attack","path":"sprites/spr_attack/spr_attack.yy",},},
     {"id":{"name":"spr_block","path":"sprites/spr_block/spr_block.yy",},},

@@ -2,7 +2,10 @@ global.card_width = 256;
 global.card_height = 256;
 global.card_offset = -64;
 global.input_locked = false;
-global.current_encounter = undefined
+global.current_encounter = undefined;
+
+// Combat-only aura effects from enemies and player powers.
+global.power_effects = {};
 
 map_built = false
 
@@ -85,7 +88,7 @@ asset_add_tags(a_ritual_test, "skill", asset_object)
 asset_add_tags(a_siphon_test, "skill", asset_object)
 asset_add_tags(a_strength_test, "skill", asset_object)
 asset_add_tags(a_weak_test, "skill", asset_object)
-// no powers yet lol
+// Add future power cards to the power tag list here.
 
 scroll_vel = 0
 scroll_accel = 16

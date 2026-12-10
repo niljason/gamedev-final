@@ -77,8 +77,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	obj_player.status_effects.ritual += _next_turn_ritual;
 	record_player_status_gain("ritual", _next_turn_ritual);
 	obj_player.status_effects.next_turn_ritual = 0;
-	draw_cards(_turn_draw_count);
 	obj_player.status_effects.block = 0;
+	trigger_combat_power_hook("on_player_turn_start");
+	draw_cards(_turn_draw_count);
 	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10);
 	energy_count = combat_energy;
 	global.enemy_turn += 1;
@@ -100,6 +101,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		if (_card.retain) {
 			array_push(_retained_hand, _card);
 		} else {
+			if (_card.object_index == a_burn_card) {
+				obj_player.hp -= 2;
+			}
 			_card.in_hand = false;
 			_card.state = CARD_STATE.DECK;
 			array_push(discard, _card);

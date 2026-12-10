@@ -4,8 +4,30 @@ function enemy_death(_id) {
 	array_delete(global.enemy_instances, _index, 1);
 	array_delete(global.enemy_types, _index, 1);
 
+	if (array_length(global.enemy_instances) > 0) {
+		global.target_enemy = global.enemy_instances[0];
+	} else {
+		global.target_enemy = undefined;
+	}
+
+	// trees
+	if (_id.object_index == enemy_bloodroot_tree && _id.phase == 1) {
+		with (enemy_bloodroot_tree) {
+			if (id != _id) {
+				hp = 0;
+			}
+		}
+	}
+
 	instance_destroy(_id);
 	update_enemy_pos(_index);
+
+	// hell hound
+	if (instance_number(enemy_hellhound) == 1) {
+		with (enemy_hellhound) {
+			phase_turn = global.enemy_turn;
+		}
+	}
 }
 
 function update_enemy_pos(idx) {
@@ -25,10 +47,32 @@ function spawn_enemies() {
 	var _offset = 128;
 
 	for (var i = 0; i < array_length(global.enemy_types); i++) {
-		array_push(
-			global.enemy_instances,
-			instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
-		);
+		// for specific enemies
+		if (global.enemy_types[0] == enemy_slime) {
+			var _set = [1, 2, 0];
+			array_push(
+				global.enemy_instances,
+				instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
+			);
+
+			var _moveset = global.enemy_instances[i].moveset;
+			repeat (_set[i]) {
+				array_push(_moveset, array_shift(_moveset));
+			}
+		} else {
+			array_push(
+				global.enemy_instances,
+				instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
+			);
+		}
+	}
+
+	// bloodrot tree
+	if (
+		array_length(global.enemy_instances) > 0
+		&& global.enemy_instances[0].object_index == enemy_bloodroot_tree
+	) {
+		global.enemy_instances[irandom(array_length(global.enemy_instances) - 1)].phase = 1;
 	}
 }
 
@@ -112,11 +156,23 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "statuses":
 				apply_statuses(_value, id);
 				break;
+			case "shuffle":
+				enemy_shuffle(_actor, _value);
+				break;
 			case "push":
 				enemy_move_back(_value);
 				break;
 			case "pull":
 				enemy_move_up(_value);
+				break;
+			case "light":
+				light_enemies(_value);
+				break;
+			case "summon":
+				summon(_value);
+				break;
+			case "flames_of_hell":
+				apply_flames_of_hell();
 				break;
 		}
 	}
@@ -307,6 +363,15 @@ function enemy_move_up(_val) {
 	array_insert(global.enemy_instances, _idx - enemy_passed, id);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
+}
+
+function enemy_shuffle(_actor, _val) {
+	for (var i = 0; i < _val.amount; i++) {
+		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card);
+		_card.temporary = true;
+		_card.shuffling = true;
+		_card.shuffle_wait = 16 + i * 16;
+	}
 }
 
 // value is a struct with damage & hits

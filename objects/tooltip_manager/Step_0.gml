@@ -217,6 +217,7 @@ if (_hovered_entity != noone && _hovered_card == noone) {
 					_effect_names[j] == "attack"
 					|| _effect_names[j] == "attack_all"
 					|| _effect_names[j] == "draw"
+					|| _effect_names[j] == "power"
 					|| _effect_names[j] == "heal"
 				) {
 					continue;
