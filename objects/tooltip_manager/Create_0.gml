@@ -178,8 +178,8 @@ descriptions = {
 	ascension: {
 		title: "Ascension",
 		icon: noone,
-		description: "At the start of your turn, draw X extra cards if you have over 13 Ritual.",
-		card_description: "At the start of your turn, draw X extra cards if you have over 13 Ritual.",
+		description: "At the start of your turn, draw X extra cards if you have at least 13 Ritual.",
+		card_description: "At the start of your turn, draw X extra cards if you have at least 13 Ritual.",
 	},
 	self_consumption: {
 		title: "Self Consumption",

@@ -85,7 +85,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	var _freeze = obj_player.status_effects.freeze == 1
 	var _ascension_draw = (
 		obj_player.status_effects.ascension > 0
-		&& obj_player.status_effects.ritual > 13
+		&& obj_player.status_effects.ritual >= obj_player.status_effects.ascension_threshold
 	) ? obj_player.status_effects.ascension : 0;
 	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw + _ascension_draw
 	: turn_start_draw + obj_player.status_effects.next_turn_draw + _ascension_draw;
@@ -103,9 +103,14 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	obj_player.status_effects.ritual += _circle_ritual;
 	record_player_status_gain("ritual", _circle_ritual);
 
+	// self consumption (power)
+	var _self_consumption_siphon = obj_player.status_effects.self_consumption_siphon;
+	obj_player.status_effects.siphon += _self_consumption_siphon;
+	record_player_status_gain("siphon", _self_consumption_siphon);
+
 	obj_player.status_effects.block = 0;
 	draw_cards(_turn_draw_count);
-	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10);
+	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10) + obj_player.status_effects.self_consumption;
 	energy_count = combat_energy;
 	global.enemy_turn += 1;
 	global.enemy_actions_remaining = instance_number(enemy_base);
