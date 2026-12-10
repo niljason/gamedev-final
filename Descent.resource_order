@@ -44,6 +44,7 @@
     {"name":"a_miasma","order":6,"path":"objects/a_miasma/a_miasma.yy",},
     {"name":"a_multi_status_test","order":2,"path":"objects/a_multi_status_test/a_multi_status_test.yy",},
     {"name":"a_oneshot_test","order":3,"path":"objects/a_oneshot_test/a_oneshot_test.yy",},
+	{"name":"a_overwhelming_power","order":10,"path":"objects/a_overwhelming_power/a_overwhelming_power.yy",},
     {"name":"a_possess","order":2,"path":"objects/a_possess/a_possess.yy",},
     {"name":"a_prepare","order":1,"path":"objects/a_prepare/a_prepare.yy",},
     {"name":"a_pull_test","order":1,"path":"objects/a_pull_test/a_pull_test.yy",},

@@ -39,6 +39,7 @@ var _attacks = [
 	a_intimidating_strike,
 	a_lick,
 	a_miasma,
+	a_overwhelming_power,
 	a_possess,
 	a_purge,
 	a_sacrifice,

@@ -5,28 +5,30 @@ energy = 2;
 name = "Sacrifice Body";
 targets_single_enemy = false;
 
+ritual_requirement = 10;
+ritual_cost = 5;
+block_amount = 30;
 card_effects = [
 	{
-		statuses: [
-			{
-				name: "siphon",
-				value: 0,
-				remove_all: true,
-				targets: {player: false, enemy: true, all_enemies: false},
-			}
-		],
+		conditional: {
+			condition: {player_has_status: {name: "ritual", minimum: ritual_requirement}},
+			effects: [
+				{
+					statuses: [
+						{
+							name: "ritual",
+							value: -ritual_cost,
+							targets: {player: true, enemy: false, all_enemies: false},
+						},
+					],
+				},
+				{block: block_amount},
+			],
+		},
 	},
 ];
 
-before_card_effects = function(_target) {
-	if (instance_exists(_target) && _target.hp > 0) {
-		var _ritual_gained = _target.status_effects.siphon;
-		obj_player.status_effects.ritual += _ritual_gained;
-		record_player_status_gain("ritual", _ritual_gained);
-	}
-};
-
-text = "Gain Ritual equal to Siphon and remove all Siphon.";
+text = "If you have at least 10 Ritual, lose 5 Ritual and gain 30 Block.";
 base_text = text;
 
 apply_upgrade = function() {
@@ -35,7 +37,28 @@ apply_upgrade = function() {
 	}
 
 	upgraded = true;
-	energy = 0;
+	block_amount = 40;
+	card_effects = [
+		{
+			conditional: {
+				condition: {player_has_status: {name: "ritual", minimum: ritual_requirement}},
+				effects: [
+					{
+						statuses: [
+							{
+								name: "ritual",
+								value: -ritual_cost,
+								targets: {player: true, enemy: false, all_enemies: false},
+							},
+						],
+					},
+					{block: block_amount},
+				],
+			},
+		},
+	];
+	text = "If you have at least 10 Ritual, lose 5 Ritual and gain 40 Block.";
+	base_text = text;
 
 	return true;
 };

@@ -225,6 +225,9 @@ function resolve_card_effect(_effect, _target) {
 		case "attack":
 			attack(_value, _target);
 			break;
+		case "attack_all":
+			attack_all(_value);
+			break;
 		case "block":
 			gain_block(_value);
 			break;
@@ -382,6 +385,31 @@ function attack(_base_damage, _target) {
 
 	if (_target.hp <= 0) {
 		_target.state = ENEMY_STATE.DEAD;
+	}
+}
+
+// Resolves one attack against every living enemy. This is one attack action,
+// so Siphon is consumed once rather than once per affected enemy.
+function attack_all(_base_damage) {
+	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
+
+	for (var i = 0; i < array_length(global.enemy_instances); i++) {
+		var _target = global.enemy_instances[i];
+		if (!instance_exists(_target) || _target.hp <= 0) {
+			continue;
+		}
+
+		var _damage = get_damage_against(_base_damage, _target) * _base_damage.hits;
+		var _enemy_block = _target.status_effects.block;
+		var _remaining_damage = max(0, _damage - _enemy_block);
+		_target.status_effects.block = max(0, _enemy_block - _damage);
+		_target.hp -= _remaining_damage;
+		_target.hit_flash = 5;
+		resolve_unblocked_attack_reward(_base_damage, _remaining_damage);
+
+		if (_target.hp <= 0) {
+			_target.state = ENEMY_STATE.DEAD;
+		}
 	}
 }
 

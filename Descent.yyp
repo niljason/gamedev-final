@@ -82,6 +82,7 @@
     {"id":{"name":"a_miasma","path":"objects/a_miasma/a_miasma.yy",},},
     {"id":{"name":"a_multi_status_test","path":"objects/a_multi_status_test/a_multi_status_test.yy",},},
     {"id":{"name":"a_oneshot_test","path":"objects/a_oneshot_test/a_oneshot_test.yy",},},
+	{"id":{"name":"a_overwhelming_power","path":"objects/a_overwhelming_power/a_overwhelming_power.yy",},},
     {"id":{"name":"a_possess","path":"objects/a_possess/a_possess.yy",},},
     {"id":{"name":"a_prepare","path":"objects/a_prepare/a_prepare.yy",},},
     {"id":{"name":"a_pull_test","path":"objects/a_pull_test/a_pull_test.yy",},},
