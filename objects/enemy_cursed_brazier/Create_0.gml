@@ -7,7 +7,7 @@ planned_phase_turn = -1
 // 0 - idle; 1 - light; 2 - attack
 moveset_state = 0
 
-idle_move = {idle: true}
+idle_move = {}
 light_move = {light: true}
 attack_move = {attack: {damage: 3, hits: 3}}
 moveset = [idle_move]

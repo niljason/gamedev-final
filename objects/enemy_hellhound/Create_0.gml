@@ -7,12 +7,12 @@ hp = max_hp;
 // update to 1 when enraged
 
 moveset = [
-	{shuffle: {amount: 2, card: a_burn_card}},
+	{cards: {amount: 2, card: a_burn_card, where: "discard"}},
 	{attack: {damage: 10, hits: 1}}
 ];
 
 enraged_moveset = [
-	{shuffle: {amount: 2, card: a_burn_card}, attack: {damage: 3, hits: 2}},
+	{cards: {amount: 2, card: a_burn_card, where: "discard"}, attack: {damage: 3, hits: 2}},
 	{
 		attack: {damage: 10, hits: 1},
 		statuses: [

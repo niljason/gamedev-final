@@ -53,17 +53,25 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	draw = array_create(array_length(global.base_deck));
 	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
 	array_shuffle_ext(draw);
-
+	with (obj_player) {
+		last_turn_vuln = 0
+		last_turn_weak = 0
+	}
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
-	// decrement statuses
 	with (obj_player) {
-		var _ritual = status_effects.ritual - 10;
-		if (_ritual > 0) {
-			status_effects.ritual = 10 + floor(_ritual * 0.75);
+		// if last turn, you had 0 weak/vuln, don't decrement because it just got applied
+		// well the conditional is different, but the logic is the same
+		if (last_turn_vuln != 0) {
+			status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 		}
+		last_turn_vuln = status_effects.vulnerable
+		if (last_turn_weak != 0) {
+			status_effects.weak = max(0, status_effects.weak - 1);
+		}
+		last_turn_weak = status_effects.weak
 	}
-	
+
 	// retain card in hand
 	with(base_player_card) {
 		if(!in_hand) {
@@ -92,10 +100,12 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 } else if (global.game_state == GAME_STATE.END_TURN) {
 	// reset selected card state since old card can be in discard
 	global.selected_card = undefined;
-	
+	// decrement ritual
 	with (obj_player) {
-		status_effects.weak = max(0, status_effects.weak - 1);
-		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
+		var _ritual = status_effects.ritual - 10;
+		if (_ritual > 0) {
+			status_effects.ritual = 10 + floor(_ritual * 0.75);
+		}
 	}
 	
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves

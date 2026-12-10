@@ -19,8 +19,8 @@ buff_3 = false
 second_phase_moveset = [
 	{
 		attack: {damage: 16, hits: 2}, 
-		shuffle_top: {amount: 1, card: a_burn_card}, 
-		shuffle: {amount: 1, card: a_burn_card}
+		cards: {amount: 1, card: a_burn_card, where: "top_draw"}, 
+		cards: {amount: 1, card: a_burn_card, where: "discard"}
 	},
 	{attack: {damage: 6, hits: 6}},
 	{block: 20,
