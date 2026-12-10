@@ -28,6 +28,7 @@ global.enemy_instances = [];
 enum ENCOUNTER_REWARD {
 	STANDARD,
 	ELITE,
+	ELITE_EVENT,
 	BOSS,
 }
 global.combat_reward = 0;

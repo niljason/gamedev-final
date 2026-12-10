@@ -6,7 +6,8 @@ var _hover = hover();
 visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
-	start_combat({test: [enemy_cover, enemy_cover, enemy_cover, enemy_duelist]});
+	global.current_encounter = id;
+	start_event(ENCOUNTER_EVENT.CAMPFIRE);
 }
 
 time += 0.1;
