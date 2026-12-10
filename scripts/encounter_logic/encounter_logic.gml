@@ -55,6 +55,8 @@ function reward_combat() {
 			return reward_selection(_standard_odds);
 		case ENCOUNTER_REWARD.ELITE:
 			return reward_selection(_elite_odds);
+		case ENCOUNTER_REWARD.ELITE_EVENT:
+			return [] // implement
 		case ENCOUNTER_REWARD.BOSS:
 			print("end game");
 			return [];
