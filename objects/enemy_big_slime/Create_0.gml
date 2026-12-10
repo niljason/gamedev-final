@@ -9,12 +9,12 @@ base_moveset = [
 		statuses: [irandom(1) ? 
 			{
 				name: "weak",
-				value: 3,
+				value: 2,
 				targets: {enemy: false, all_enemies: false, player: true},
 			} :
 			{
 				name: "vulnerable",
-				value: 3,
+				value: 2,
 				targets: {enemy: false, all_enemies: false, player: true},
 			}
 		],

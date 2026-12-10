@@ -8,7 +8,8 @@ with (base_junk_card) {
 
 if (global.game_state == GAME_STATE.ENEMY_TURN and global.enemy_actions_remaining <= 0 and !_shuffling) {
 	with (enemy_base) {
-		status_effects.weak = max(0, status_effects.weak - 1);
+		status_effects.weak = max(0, status_effects.weak - 1)
+		status_effects.vulnerable = max(0, status_effects.vulnerable - 1)
 	}
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 }

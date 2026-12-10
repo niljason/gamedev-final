@@ -62,9 +62,6 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		if (_ritual > 0) {
 			status_effects.ritual = 10 + floor(_ritual * 0.75);
 		}
-
-		status_effects.weak = max(0, status_effects.weak - 1);
-		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 	}
 	
 	// retain card in hand
@@ -91,7 +88,12 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 } else if (global.game_state == GAME_STATE.END_TURN) {
 	// reset selected card state since old card can be in discard
 	global.selected_card = undefined;
-
+	
+	with (obj_player) {
+		status_effects.weak = max(0, status_effects.weak - 1);
+		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
+	}
+	
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
 	with (enemy_base) {
 		status_effects.block = 0;
