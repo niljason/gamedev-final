@@ -43,12 +43,6 @@ descriptions = {
 		description: "Gives The Chained One 5 an extra move when absorbed. If destroyed, grants you Vital.",
 		card_description: "Gives The Chained One 5 an extra move when absorbed. If destroyed, grants you Vital.",
 	},
-	shield_breaker: {
-		title: "Shield Breaker",
-		icon: noone,
-		description: "Attack damage increases by 1 for every 2 block you have.",
-		card_description: "Attack damage increases by 1 for every 2 block you have.",
-	},
 	vital: {
 		title: "Vital",
 		icon: noone,
@@ -156,6 +150,60 @@ descriptions = {
 		icon: spr_camouflaged,
 		description: "This enemy is camouflaged. You can't tell them apart!. Loses 1 stack on hit.",
 		card_description: "This enemy is camouflaged. You can't tell them apart!. Loses 1 stack on hit.",
+	},
+	sunderer: {
+		title: "Sunderer",
+		icon: noone,
+		description: "Every 4 turns, deals extra damage equal to half your block.",
+		card_description: "Every 4 turns, deals extra damage equal to half your block.",
+	},
+	linger: {
+		title: "Linger",
+		icon: noone,
+		description: "At the start of your turn, apply X Siphon to a random enemy.",
+		card_description: "At the start of your turn, apply X Siphon to a random enemy.",
+	},
+	solomonic_circle: {
+		title: "Solomonic Circle",
+		icon: noone,
+		description: "Gain X Ritual at the start of your turn.",
+		card_description: "Gain X Ritual at the start of your turn.",
+	},
+	plague: {
+		title: "Plague",
+		icon: noone,
+		description: "Enemies with Siphon take X% additional damage.",
+		card_description: "Enemies with Siphon take X% additional damage.",
+	},
+	ascension: {
+		title: "Ascension",
+		icon: noone,
+		description: "At the start of your turn, draw X extra cards if you have over 13 Ritual.",
+		card_description: "At the start of your turn, draw X extra cards if you have over 13 Ritual.",
+	},
+	self_consumption: {
+		title: "Self Consumption",
+		icon: noone,
+		description: "Gain X more Energy per turn. At the start of your turn, apply Y Siphon to yourself.",
+		card_description: "Gain X more Energy per turn. At the start of your turn, apply Y Siphon to yourself.",
+	},
+	defiled: {
+		title: "Defiled",
+		icon: noone,
+		description: "Whenever you deal unblocked attack damage, apply X Siphon.",
+		card_description: "Whenever you deal unblocked attack damage, apply X Siphon.",
+	},
+	perfect_rite: {
+		title: "Perfect Rite",
+		icon: noone,
+		description: "Ritual no longer decays.",
+		card_description: "Ritual no longer decays.",
+	},
+	psychopomp: {
+		title: "Psychopomp",
+		icon: noone,
+		description: "Whenever you Siphon, draw X card(s).",
+		card_description: "Whenever you Siphon, draw X card(s).",
 	},
 };
 
