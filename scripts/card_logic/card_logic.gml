@@ -180,10 +180,18 @@ function resolve_card_effect(_effect, _target) {
 }
 
 function finish_card_play(id, _exhaust) {
-	// guardian of hell 2 -- flames of hell
 	var _flames = obj_player.status_effects.flames_of_hell == 1
-	if (_flames) {
-		obj_player.status_effects.flames_of_hell = 0;
+	with(obj_player) {
+		var _s = status_effects
+		// flames of hell
+		if (_flames) {
+			_s.flames_of_hell = 0;
+		}
+	
+		// vital
+		if( _s.vital > 0) {
+			_s.block += _s.vital
+		}
 	}
 
 	if (_exhaust || _flames) {

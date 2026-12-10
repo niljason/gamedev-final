@@ -52,6 +52,7 @@ function absorb_soul() {
 		
 		if(object_is_ancestor(_type, enemy_soul_base)) {
 			_inst.hp = 0	
+			_inst.killed_by_player = false
 			return
 		}
 	}

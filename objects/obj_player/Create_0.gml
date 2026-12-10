@@ -18,6 +18,7 @@ status_effects = {
 	shackled: 0,
 	extra_turn: 0,
 	flames_of_hell: 0,
+	vital: 0
 };
 
 flames_of_hell_active = false
