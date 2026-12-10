@@ -219,9 +219,9 @@ function resolve_card_effect(_effect, _target) {
 	var _value = struct_get(_effect, _key);
 	switch (_key) {
 		// removed as reaper specific
-		//case "heal":
-		//	heal(_target);
-		//	break;
+		case "heal":
+			heal(_value, _target);
+			break;
 		case "attack":
 			attack(_value, _target);
 			break;
@@ -392,8 +392,7 @@ function attack(_base_damage, _target) {
 	}
 }
 
-// Resolves one attack against every living enemy. This is one attack action,
-// so Siphon is consumed once rather than once per affected enemy.
+// consumes siphon only once
 function attack_all(_base_damage) {
 	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
 
@@ -425,13 +424,13 @@ function resolve_unblocked_attack_reward(_attack_data, _remaining_damage) {
 	obj_player.status_effects.next_turn_ritual += _attack_data.next_turn_ritual_on_unblocked;
 }
 
-//function heal(_target) {
-//	if (!instance_exists(_target) || _target.hp <= 0) {
-//		return;
-//	}
-//	obj_player.hp += _target.status_effects.siphon;
-//	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
-//}
+function heal(_amount, _target) {
+	if (!instance_exists(_target) || _target.hp <= 0) {
+		return;
+	}
+	obj_player.hp += _amount;
+	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
+}
 
 function gain_block(_val) {
 	obj_player.status_effects.block += _val;
