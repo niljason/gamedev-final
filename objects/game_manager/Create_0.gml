@@ -82,6 +82,7 @@ for(var i = 0; i<array_length(_skills); i++) {
 
 var _powers = [
 	p_ascension,
+	p_plague,
 	p_self_consumption,
 	p_solomonic_circle,
 ]

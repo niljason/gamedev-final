@@ -362,6 +362,9 @@ function get_damage_against(_base_damage, _target) {
 	if (_target.status_effects.vulnerable > 0) {
 		_damage *= vulnerable_mult;
 	}
+	if (_target.status_effects.siphon > 0 && _status.plague > 0) {
+		_damage *= 1 + _status.plague / 100;
+	}
 
 	_damage *= 1 - dmg_falloff * _idx;
 

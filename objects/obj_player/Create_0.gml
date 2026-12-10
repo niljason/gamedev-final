@@ -17,6 +17,7 @@ status_effects = {
 	solomonic_circle: 0,
 	ascension: 0,
 	ascension_threshold: 0,
+	plague: 0,
 	self_consumption: 0,
 	self_consumption_siphon: 0,
 	next_turn_draw: 0,

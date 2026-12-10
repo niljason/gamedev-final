@@ -100,6 +100,7 @@
     {"name":"map_test_node","order":4,"path":"objects/map_test_node/map_test_node.yy",},
     {"name":"map","order":3,"path":"objects/map/map.yy",},
     {"name":"p_ascension","order":2,"path":"objects/p_ascension/p_ascension.yy",},
+    {"name":"p_plague","order":4,"path":"objects/p_plague/p_plague.yy",},
     {"name":"p_self_consumption","order":3,"path":"objects/p_self_consumption/p_self_consumption.yy",},
     {"name":"p_solomonic_circle","order":1,"path":"objects/p_solomonic_circle/p_solomonic_circle.yy",},
     {"name":"pile_hud","order":4,"path":"objects/pile_hud/pile_hud.yy",},
