@@ -18,3 +18,8 @@ moveset = [
 	},
 	{pull: 1} // TODO: add sharpen
 ];
+
+
+function enemy_sharpen() {
+	
+}
