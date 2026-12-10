@@ -2,19 +2,12 @@ event_inherited();
 
 max_hp = 333;
 hp = max_hp
+remove_absorb = true
 
 moveset = [
 	{attack: {damage: 10, hits: 2}},
 	{block_souls: 20},
-	{
-		statuses: [
-			{
-				name: "siphon",
-				value: 3,
-				targets: {enemy: true, all_enemies: false, player: false},
-			}
-		],
-	},
+	{attack: {damage: 4, hits: 8}},
 	{absorb: true}
 ];
 
@@ -39,8 +32,9 @@ second_phase_moveset = [
 			}
 		]
 	},
-	{attack: {damage: 15, hits: 1}}
 ]
+
+injured_soul_move = {attack: {damage: 15, hits: 1}}
 
 function give_souls_block(_value) {
 	with(enemy_soul_base) {
