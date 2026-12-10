@@ -67,12 +67,6 @@ descriptions = {
 		description: "Gain 1 more Energy per turn for every 10 Ritual you have. If Ritual is over 10, lose 25% of any excess (X) at the end of your turn.",
 		card_description: "Gain 1 more Energy per turn for every 10 Ritual you have. If Ritual is over 10, lose 25% of any excess at the end of your turn.",
 	},
-	solomonic_circle: {
-		title: "Solomonic Circle",
-		icon: spr_ritual,
-		description: "Gain X Ritual at the start of each turn. Removed when combat ends.",
-		card_description: "Gains Ritual at the start of each turn for the rest of combat.",
-	},
 	next_turn_draw: {
 		title: "Next-turn Draw",
 		icon: spr_draw_icon,
