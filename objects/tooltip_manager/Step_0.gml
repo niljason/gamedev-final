@@ -137,15 +137,11 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 			_instance.y = _box_y;
 
 			var _description = struct_get(descriptions, _status_names[i]);
-			var _tooltip_y = _status_names[i] == "self_consumption"
-				? _hovered_entity.status_effects.self_consumption_siphon
-				: _val;
 			_instance.reset_text(
 				_description.title,
 				_description.description,
 				_description.icon,
-				_val,
-				_tooltip_y
+				_val
 			);
 			// now increment the y by the height of this instance plus some offset for the next box
 
@@ -194,15 +190,11 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 					_instance.y = _box_y;
 
 					var _description = struct_get(descriptions, _statuses[j].name);
-					var _tooltip_y = _statuses[j].name == "self_consumption"
-						? 1
-						: _statuses[j].value;
 					_instance.reset_text(
 						_description.title,
 						_description.card_description,
 						_description.icon,
-						_statuses[j].value,
-						_tooltip_y
+						0
 					);
 					// now increment the y by the height of this instance plus some offset for the next box
 

@@ -164,6 +164,7 @@
     {"id":{"name":"obj_fade","path":"objects/obj_fade/obj_fade.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
     {"id":{"name":"p_ascension","path":"objects/p_ascension/p_ascension.yy",},},
+    {"id":{"name":"p_self_consumption","path":"objects/p_self_consumption/p_self_consumption.yy",},},
     {"id":{"name":"p_solomonic_circle","path":"objects/p_solomonic_circle/p_solomonic_circle.yy",},},
     {"id":{"name":"pile_hud","path":"objects/pile_hud/pile_hud.yy",},},
     {"id":{"name":"pile_viewer","path":"objects/pile_viewer/pile_viewer.yy",},},

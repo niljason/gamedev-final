@@ -20,7 +20,11 @@ card_effects = [
 	{exhaust: true},
 ];
 
-text = "At the start of your turn, draw 2 extra cards if you at least 13 Ritual. Exhaust.";
+before_card_effects = function(_target) {
+	obj_player.status_effects.ascension_threshold = ritual_threshold;
+};
+
+text = "At the start of your turn, draw 2 extra cards if you have at least 13 Ritual. Exhaust.";
 base_text = text;
 
 apply_upgrade = function() {
