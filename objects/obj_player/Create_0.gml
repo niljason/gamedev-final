@@ -13,10 +13,12 @@ status_effects = {
 	ritual: 0,
 	next_turn_draw: 0,
 	next_turn_ritual: 0,
-	// unimplemented/untested stuff
 	vulnerable: 0,
 	freeze: 0,
 	shackled: 0,
 	extra_turn: 0,
 	flames_of_hell: 0,
+	vital: 0
 };
+
+flames_of_hell_active = false

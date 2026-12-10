@@ -10,17 +10,51 @@ function enemy_death(_id) {
 		global.target_enemy = undefined;
 	}
 	
-	// trees
-	if (_id.object_index == enemy_bloodroot_tree && _id.phase == 1) {
-		with (enemy_bloodroot_tree) {
-			if (id != _id) {
-				hp = 0
+	var _obj = _id.object_index
+	var _spawning = false
+	switch(_obj) {
+		case enemy_bloodroot_tree:
+			if(_id.phase == 1) {
+				with (enemy_bloodroot_tree) {
+					if (id != _id) {
+						hp = 0
+					}
+				}
 			}
-		}
+			break
+		case enemy_corrupted_slime: 
+			spawn_enemy(enemy_big_slime, 2)	
+			_spawning = true
+			break
+		case enemy_big_slime: 
+			spawn_enemy(enemy_slime, 2)	
+			_spawning = true
+			break
+		case enemy_old_soul:
+			if(_id.killed_by_player) {
+				obj_player.status_effects.strength += 3	
+			}
+			break
+		case enemy_injured_soul:
+			if(_id.killed_by_player) {
+				obj_player.status_effects.vital = 1	
+			}
+			break
+		case enemy_ill_soul:
+			if(_id.killed_by_player) {
+				with (obj_player) {
+					var _heal = floor(max_hp / 3);
+					_heal = min(_heal, max_hp - hp);
+					hp += _heal;
+				}
+			}
+			break
 	}
 	
 	instance_destroy(_id);
-	update_enemy_pos(_index);
+	if(!_spawning) {
+		update_enemy_pos(_index);
+	}
 	
 	// hell hound
 	if (instance_number(enemy_hellhound) == 1) {
@@ -37,6 +71,16 @@ function update_enemy_pos(idx) {
 			pulled_x = x - 128;
 		}
 	}
+}
+
+function enemy_is_next(_id) {
+	for (var i = 0; i < array_length(global.enemy_instances); i++) {
+		var _enemy = global.enemy_instances[i]
+		if (_enemy.last_action_turn != global.enemy_turn) {
+			return _enemy == _id
+		}
+	}
+	return false
 }
 
 function spawn_enemies() {
@@ -157,6 +201,9 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "shuffle":
 				enemy_shuffle(_actor, _value);
 				break;
+			case "shuffle_top":
+				enemy_shuffle_top(_actor, _value);
+				break;
 			case "push":
 				enemy_move_back(_value);
 				break;
@@ -171,6 +218,26 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 				break;
 			case "flames_of_hell":
 				apply_flames_of_hell()
+				break
+			case "freeze":
+				apply_freeze()
+				break
+			case "stun":
+				if(spawned == true) {
+					spawned = false
+					move_index = 0
+					needs_damage_recalculation = true
+					moveset = base_moveset
+				}
+				break
+			case "block_souls":
+				give_souls_block(_value)
+				break
+			case "absorb":
+				absorb_soul()
+				break
+			case "sunder":
+				sunder_block()
 				break
 		}
 	}
@@ -224,7 +291,7 @@ function update_enemy_action() {
 		} else {
 			resolve_enemy_non_attack(_action.actor, _name, _value);
 			_action.action_index++;
-			if (_name == "push" || _name == "pull") {
+			if (_name == "push" || _name == "pull" || _name == "summon") {
 				_action.phase = "WAIT_FOR_MOVE";
 			}
 		}
@@ -334,6 +401,42 @@ function enemy_shuffle(_actor, _val) {
 	}
 }
 
+function enemy_shuffle_top(_actor, _val) {
+	for (var i = 0; i < _val.amount; i++) {
+		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card)
+		_card.temporary = true
+		_card.shuffling = true
+		_card.to_draw_pile = true
+		_card.shuffle_wait = 16 + i * 16
+	}
+}
+
+function spawn_enemy(_enemy, _count = 1) {
+	var _front_x = room_width / 2 + 200
+	var _mid_enemy_turn = (global.game_state == GAME_STATE.ENEMY_TURN or global.game_state == GAME_STATE.ENEMY_ACTION)
+
+	for (var i = 0; i < _count; i++) {
+		var _inst = instance_create_depth(_front_x + i * 128, y, 0, _enemy)
+		
+		if (_mid_enemy_turn) {
+			_inst.last_action_turn = global.enemy_turn
+		} else {
+			_inst.spawned = true
+			global.enemy_actions_remaining += 1
+		}
+
+		array_insert(global.enemy_instances, i, _inst)
+		array_insert(global.enemy_types, i, _enemy)
+	}
+
+	for (var i = _count; i < array_length(global.enemy_instances); i++) {
+		with (global.enemy_instances[i]) {
+			state = ENEMY_STATE.PUSHED
+			pushed_x = _front_x + i * 128
+		}
+	}
+}
+
 // value is a struct with damage & hits
 // doesn't actually use hits though for display reasons
 // this function ONLY calculates the damage, doesn't modify anything
@@ -353,4 +456,15 @@ function calculate_enemy_damage(_value) {
 	}
 	_damage = floor(_damage);
 	return _damage;
+}
+
+
+function reset_enemy_status() {
+	for(var i = 0; i< array_length(global.enemy_instances); i++) {
+		var _enemy = global.enemy_instances[i]
+		var status_names = struct_get_names(_enemy.status_effects);
+		for (var j = 0; j < array_length(status_names); j++) {
+			struct_set(status_effects, status_names[j], 0);
+		}
+	}
 }

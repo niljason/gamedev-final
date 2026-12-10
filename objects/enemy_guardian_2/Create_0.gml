@@ -10,6 +10,7 @@ moveset = [
 ];
 
 function apply_flames_of_hell() {
-	global.power_effects.flames_of_hell = true
+	obj_player.flames_of_hell_active = true
+	obj_player.status_effects.flames_of_hell = 1
 	array_shift(moveset)
 }

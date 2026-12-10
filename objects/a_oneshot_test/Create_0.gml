@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 energy = 1;
-atk_val = 100;
+atk_val = 500;
 name = "Oneshot...";
 targets_single_enemy = true
 card_effects = [{attack: {damage: atk_val, hits: 1}}];
