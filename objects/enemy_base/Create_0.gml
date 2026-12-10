@@ -19,6 +19,8 @@ status_effects = {
 };
 
 phase = 0;
+phase_turn = -1
+
 state = ENEMY_STATE.IDLE;
 enum ENEMY_STATE {
 	IDLE,
