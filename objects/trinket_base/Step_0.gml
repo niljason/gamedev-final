@@ -18,6 +18,8 @@ if(collecting_trinket) {
 
 	if (collect_t >= 1) {
 		collecting_trinket = false
-		
+		with (deck_manager) {
+			move_reward_states(-1)
+		}
 	}
 }

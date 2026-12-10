@@ -123,29 +123,27 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	global.game_state = GAME_STATE.ENEMY_TURN;
 } else if (global.game_state == GAME_STATE.END_BATTLE) {
-	if (global.combat_reward == ENCOUNTER_REWARD.STANDARD and reward_state == REWARD_STATE.REWARD_1 or reward_state == REWARD_STATE.REWARD_2) {
-		reward_state = REWARD_STATE.NONE;
-		reward_count++;
-		handle_card_selection(reward_combat());
-	}
-	else if (global.combat_reward == ENCOUNTER_REWARD.ELITE and reward_state == REWARD_STATE.REWARD_1 or reward_state == REWARD_STATE.REWARD_2) {
-		switch (reward_state) {
-			case REWARD_STATE.REWARD_1:
-			case REWARD_STATE.REWARD_2:
-				reward_state = REWARD_STATE.NONE;
-				reward_count++;
-				handle_card_selection(reward_combat());
+	if (reward_state != REWARD_STATE.NONE) {
+		var _state = reward_state
+		reward_state = REWARD_STATE.NONE
+		reward_count++
+
+		switch (global.combat_reward) {
+			case ENCOUNTER_REWARD.STANDARD:
+				handle_card_selection(reward_combat())
 				break
-			case REWARD_STATE.REWARD_3:
-				reward_state = REWARD_STATE.NONE;
-				reward_count++;
+			case ENCOUNTER_REWARD.ELITE:
+				if (_state == REWARD_STATE.REWARD_3) {
+					handle_trinket_selection()
+				} else {
+					handle_card_selection(reward_combat())
+				}
+				break
+			case ENCOUNTER_REWARD.ELITE_EVENT:
+				// pain event
 				handle_trinket_selection()
+				break
 		}
-	}
-	else if (global.combat_reward == ENCOUNTER_REWARD.ELITE_EVENT and reward_state == REWARD_STATE.REWARD_1 or reward_state == REWARD_STATE.REWARD_2) {
-		reward_state = REWARD_STATE.NONE;
-		reward_count++;
-		handle_trinket_selection()
 	}
 }
 
