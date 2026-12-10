@@ -53,10 +53,6 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	draw = array_create(array_length(global.base_deck));
 	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
 	array_shuffle_ext(draw);
-	with (obj_player) {
-		last_turn_vuln = 0
-		last_turn_weak = 0
-	}
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
 	with (obj_player) {
@@ -77,10 +73,6 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		if(!in_hand) {
 			x = draw_pile_hud.x
 		}
-	}
-	
-	if (obj_player.flames_of_hell_active) {
-		obj_player.status_effects.flames_of_hell = 1;
 	}
 	
 	var _freeze = obj_player.status_effects.freeze == 1

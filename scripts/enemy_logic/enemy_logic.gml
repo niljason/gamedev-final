@@ -217,12 +217,6 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "summon":
 				summon(_value);
 				break;
-			case "flames_of_hell":
-				apply_flames_of_hell()
-				break
-			case "freeze":
-				apply_freeze()
-				break
 			case "stun":
 				if(spawned == true) {
 					spawned = false
@@ -277,10 +271,6 @@ function update_enemy_action() {
 		var _value = struct_get(_action.move, _name);
 		if (_name == "attack") {
 			_action.damage = enemy_action_damage(_action.actor, _value);
-			print("attack: dmg " + string(_action.damage)
-			+ " | player vuln " + string(obj_player.status_effects.vulnerable)
-			+ " | sharpen " + string(_action.actor.status_effects.sharpen)
-			+ " | player block " + string(obj_player.status_effects.block))
 			_action.hits = _value.hits;
 			_action.hit_index = 0;
 			_action.hit_delay = 0;
