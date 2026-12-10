@@ -62,6 +62,7 @@
   "name":"Descent",
   "resources":[
     {"id":{"name":"a_absorb","path":"objects/a_absorb/a_absorb.yy",},},
+    {"id":{"name":"a_blob_card","path":"objects/a_blob_card/a_blob_card.yy",},},
     {"id":{"name":"a_block","path":"objects/a_block/a_block.yy",},},
     {"id":{"name":"a_bully","path":"objects/a_bully/a_bully.yy",},},
     {"id":{"name":"a_burn_card","path":"objects/a_burn_card/a_burn_card.yy",},},
@@ -118,8 +119,10 @@
     {"id":{"name":"draw_pile_hud","path":"objects/draw_pile_hud/draw_pile_hud.yy",},},
     {"id":{"name":"end_turn_hud","path":"objects/end_turn_hud/end_turn_hud.yy",},},
     {"id":{"name":"enemy_base","path":"objects/enemy_base/enemy_base.yy",},},
+    {"id":{"name":"enemy_big_slime","path":"objects/enemy_big_slime/enemy_big_slime.yy",},},
     {"id":{"name":"enemy_bloodroot_tree","path":"objects/enemy_bloodroot_tree/enemy_bloodroot_tree.yy",},},
     {"id":{"name":"enemy_boss_placeholder","path":"objects/enemy_boss_placeholder/enemy_boss_placeholder.yy",},},
+    {"id":{"name":"enemy_corrupted_slime","path":"objects/enemy_corrupted_slime/enemy_corrupted_slime.yy",},},
     {"id":{"name":"enemy_cover","path":"objects/enemy_cover/enemy_cover.yy",},},
     {"id":{"name":"enemy_cursed_brazier","path":"objects/enemy_cursed_brazier/enemy_cursed_brazier.yy",},},
     {"id":{"name":"enemy_demon_head","path":"objects/enemy_demon_head/enemy_demon_head.yy",},},

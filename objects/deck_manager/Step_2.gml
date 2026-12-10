@@ -66,9 +66,18 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		status_effects.weak = max(0, status_effects.weak - 1);
 		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 	}
-	// move all cards to the deck so it looks like drawing
-	base_player_card.x = draw_pile_hud.x;
-	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
+	
+	// retain card in hand
+	with(base_player_card) {
+		if(!in_hand) {
+			x = draw_pile_hud.x
+		}
+	}
+	
+	var _freeze = struct_exists(global.power_effects, "freeze")
+	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
+	: turn_start_draw + obj_player.status_effects.next_turn_draw;
+	
 	obj_player.status_effects.next_turn_draw = 0;
 	obj_player.status_effects.ritual += obj_player.status_effects.next_turn_ritual;
 	obj_player.status_effects.next_turn_ritual = 0;
@@ -88,15 +97,19 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		status_effects.block = 0;
 	}
 
-	// discard hand (might need more code for retain cards)
-	while (array_length(hand) > 0) {
-		var discarded_card = array_pop(hand);
-		if(discarded_card.object_index == a_burn_card) {
-			obj_player.hp -= 2
+	// dont discard if freeze -- corrupted slime
+	var _freeze = struct_exists(global.power_effects, "freeze")
+	if(!_freeze) {
+		// discard hand (might need more code for retain cards)
+		while (array_length(hand) > 0) {
+			var discarded_card = array_pop(hand);
+			if(discarded_card.object_index == a_burn_card) {
+				obj_player.hp -= 2
+			}
+			discarded_card.in_hand = false;
+			discarded_card.state = CARD_STATE.DECK
+			array_push(discard, discarded_card);
 		}
-		discarded_card.in_hand = false;
-		discarded_card.state = CARD_STATE.DECK
-		array_push(discard, discarded_card);
 	}
 
 	global.game_state = GAME_STATE.ENEMY_TURN;

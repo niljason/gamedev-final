@@ -10,17 +10,32 @@ function enemy_death(_id) {
 		global.target_enemy = undefined;
 	}
 	
-	// trees
-	if (_id.object_index == enemy_bloodroot_tree && _id.phase == 1) {
-		with (enemy_bloodroot_tree) {
-			if (id != _id) {
-				hp = 0
+	var _obj = _id.object_index
+	var _spawning = false
+	switch(_obj) {
+		case enemy_bloodroot_tree:
+			if(_id.phase == 1) {
+				with (enemy_bloodroot_tree) {
+					if (id != _id) {
+						hp = 0
+					}
+				}
 			}
-		}
+			break
+		case enemy_corrupted_slime: 
+			spawn_enemy(enemy_big_slime, 2)	
+			_spawning = true
+			break
+		case enemy_big_slime: 
+			spawn_enemy(enemy_slime, 2)	
+			_spawning = true
+			break
 	}
 	
 	instance_destroy(_id);
-	update_enemy_pos(_index);
+	if(!_spawning) {
+		update_enemy_pos(_index);
+	}
 	
 	// hell hound
 	if (instance_number(enemy_hellhound) == 1) {
@@ -174,6 +189,17 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 				break;
 			case "flames_of_hell":
 				apply_flames_of_hell()
+				break
+			case "freeze":
+				apply_freeze()
+				break
+			case "stun":
+				if(spawned == true) {
+					spawned = false
+					move_index = 0
+					needs_damage_recalculation = true
+					moveset = base_moveset
+				}
 				break
 		}
 	}
@@ -344,6 +370,25 @@ function enemy_shuffle_top(_actor, _val) {
 		_card.shuffling = true
 		_card.to_draw_pile = true
 		_card.shuffle_wait = 16 + i * 16
+	}
+}
+
+function spawn_enemy(_enemy, _count = 1) {
+	var _front_x = room_width / 2 + 200
+
+	for (var j = 0; j < _count; j++) {
+		var _inst = instance_create_depth(_front_x + j * 128, y, 0, _enemy)
+		_inst.spawned = true
+
+		array_insert(global.enemy_instances, j, _inst)
+		array_insert(global.enemy_types, j, _enemy)
+	}
+
+	for (var i = _count; i < array_length(global.enemy_instances); i++) {
+		with (global.enemy_instances[i]) {
+			state = ENEMY_STATE.PUSHED
+			pushed_x = _front_x + i * 128
+		}
 	}
 }
 

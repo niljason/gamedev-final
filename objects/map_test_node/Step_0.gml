@@ -7,7 +7,7 @@ visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
 
-	start_combat({guardians: [enemy_guardian_1, enemy_guardian_2, enemy_guardian_3]});
+	start_combat({corrupted_slime: [enemy_corrupted_slime]});
 }
 
 time += 0.1;

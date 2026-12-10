@@ -20,6 +20,7 @@ status_effects = {
 
 phase = 0;
 phase_turn = -1
+spawned = false
 
 state = ENEMY_STATE.IDLE;
 enum ENEMY_STATE {
