@@ -5,7 +5,7 @@ energy = 3;
 name = "Overwhelming Power";
 targets_single_enemy = false;
 
-ritual_threshold = 18;
+ritual_threshold = 17;
 damage = 100;
 card_effects = [
 	{
@@ -28,7 +28,7 @@ card_effects = [
 	},
 ];
 
-text = "Remove all Ritual. If more than 17 Ritual is removed, deal 100 damage to all enemies.";
+text = "Remove all Ritual. If at least 17 Ritual is removed, deal 100 damage to all enemies.";
 base_text = text;
 
 apply_upgrade = function() {
@@ -37,7 +37,7 @@ apply_upgrade = function() {
 	}
 
 	upgraded = true;
-	ritual_threshold = 16;
+	ritual_threshold = 15;
 	card_effects = [
 		{
 			statuses: [
@@ -58,7 +58,7 @@ apply_upgrade = function() {
 			},
 		},
 	];
-	text = "Remove all Ritual. If more than 15 Ritual is removed, deal 100 damage to all enemies.";
+	text = "Remove all Ritual. If at least 15 Ritual is removed, deal 100 damage to all enemies.";
 	base_text = text;
 
 	return true;
