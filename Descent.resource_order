@@ -69,6 +69,7 @@
     {"name":"base_uncommon_card","order":3,"path":"objects/base_uncommon_card/base_uncommon_card.yy",},
     {"name":"death_screen_hud","order":4,"path":"objects/death_screen_hud/death_screen_hud.yy",},
     {"name":"deck_hud","order":4,"path":"objects/deck_hud/deck_hud.yy",},
+    {"name":"decline_hud","order":5,"path":"objects/decline_hud/decline_hud.yy",},
     {"name":"draw_pile_hud","order":1,"path":"objects/draw_pile_hud/draw_pile_hud.yy",},
     {"name":"end_turn_hud","order":2,"path":"objects/end_turn_hud/end_turn_hud.yy",},
     {"name":"enemy_big_slime","order":2,"path":"objects/enemy_big_slime/enemy_big_slime.yy",},

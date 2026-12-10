@@ -116,6 +116,7 @@
     {"id":{"name":"death_screen_hud","path":"objects/death_screen_hud/death_screen_hud.yy",},},
     {"id":{"name":"deck_hud","path":"objects/deck_hud/deck_hud.yy",},},
     {"id":{"name":"deck_manager","path":"objects/deck_manager/deck_manager.yy",},},
+    {"id":{"name":"decline_hud","path":"objects/decline_hud/decline_hud.yy",},},
     {"id":{"name":"discard_pile_hud","path":"objects/discard_pile_hud/discard_pile_hud.yy",},},
     {"id":{"name":"draw_pile_hud","path":"objects/draw_pile_hud/draw_pile_hud.yy",},},
     {"id":{"name":"end_turn_hud","path":"objects/end_turn_hud/end_turn_hud.yy",},},
