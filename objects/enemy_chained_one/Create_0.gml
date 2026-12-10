@@ -3,11 +3,6 @@ event_inherited();
 max_hp = 333;
 hp = max_hp
 
-second_phase_hp = 666
-buff_1 = false
-buff_2 = false
-buff_3 = false
-
 moveset = [
 	{attack: {damage: 10, hits: 2}},
 	{block_souls: 20},
@@ -23,8 +18,28 @@ moveset = [
 	{absorb: true}
 ];
 
-second_phase_moveset = [
+second_phase_hp = 666
+buff_1 = false
+buff_2 = false
+buff_3 = false
 
+second_phase_moveset = [
+	{
+		attack: {damage: 16, hits: 2}, 
+		shuffle_top: {amount: 1, card: a_burn_card}, 
+		shuffle: {amount: 1, card: a_burn_card}
+	},
+	{attack: {damage: 6, hits: 6}},
+	{block: 20,
+		statuses: [
+			{
+				name: "strength",
+				value: 4,
+				targets: {enemy: true, all_enemies: false, player: false},
+			}
+		]
+	},
+	{attack: {damage: 15, hits: 1}}
 ]
 
 function give_souls_block(_value) {
@@ -56,4 +71,8 @@ function absorb_soul() {
 			return
 		}
 	}
+}
+
+function sunder_block() {
+	obj_player.status_effects.block = floor(obj_player.status_effects.block/2)
 }

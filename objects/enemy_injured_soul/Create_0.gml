@@ -1,7 +1,11 @@
 event_inherited();
 
-moveset = [{sunder: true}]
-
-function sunder_block() {
-	obj_player.status_effects.block = floor(obj_player.status_effects.block/2)
-}
+moveset = [{
+	statuses: [
+		{
+			name: "vulnerable",
+			value: 1,
+			targets: {enemy: false, all_enemies: false, player: true},
+		}
+	],
+}]

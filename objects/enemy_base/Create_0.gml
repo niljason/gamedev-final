@@ -11,11 +11,10 @@ status_effects = {
 	strength: 0,
 	siphon: 0,
 	weak: 0,
-	// unimplemented stuff
-	camouflage: 0,
 	sharpen: 0,
 	stunned: 0,
 	vulnerable: 0,
+	sunder: 0
 };
 
 phase = 0;

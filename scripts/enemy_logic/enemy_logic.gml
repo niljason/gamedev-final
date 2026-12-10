@@ -46,6 +46,22 @@ function enemy_death(_id) {
 					hp += _heal;
 				}
 			}
+		case enemy_chained_one:
+			with(_id) {
+				if(phase == 0) {
+					phase = 1
+					
+					status_effects.strength = buff_1 ? status_effects.strength + 5 : status_effects.strength
+					
+					moveset = second_phase_moveset
+					if(buff_2) {
+						status_effects.sunder = 1
+						array_pop(moveset)	
+					}
+					
+					hp = buff_3 ? second_phase_hp : second_phase_hp/2
+				}
+			}
 	}
 	
 	instance_destroy(_id);
