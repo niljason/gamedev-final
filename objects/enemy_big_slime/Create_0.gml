@@ -5,7 +5,6 @@ hp = max_hp;
 
 spawn_move = [{stun: true}]
 base_moveset = [
-	{stun: true},
 	{
 		statuses: [irandom(1) ? 
 			{

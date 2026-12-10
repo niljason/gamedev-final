@@ -158,16 +158,7 @@ function replace_deck_with_op_cards() {
 		a_oneshot_test,
 		a_oneshot_test,
 		a_oneshot_test,
-		a_ghastly_haunt,
-		a_gust,
-		a_miasma,
-		a_bully,
-		a_drain,
-		a_drain,
-		a_draw_test,
-		a_draw_test,
-		a_draw_test,
-		a_draw_test,
+		a_invulnerable_test,
 		a_draw_test,
 	];
 	for (var i = 0; i < array_length(_op_cards); i++) {

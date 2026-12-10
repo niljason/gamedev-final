@@ -20,5 +20,7 @@ moveset = [
 
 function apply_freeze() {
 	global.power_effects.freeze = true
-	array_shift(moveset)	
+	array_shift(moveset)
+	move_index = 0
+	needs_damage_recalculation = true
 }

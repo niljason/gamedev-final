@@ -7,7 +7,7 @@ visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
 
-	start_combat({corrupted_slime: [enemy_corrupted_slime]});
+	start_combat({test: [enemy_void_portal]});
 }
 
 time += 0.1;

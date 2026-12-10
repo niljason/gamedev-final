@@ -253,7 +253,7 @@ function update_enemy_action() {
 		} else {
 			resolve_enemy_non_attack(_action.actor, _name, _value);
 			_action.action_index++;
-			if (_name == "push" || _name == "pull") {
+			if (_name == "push" || _name == "pull" || _name == "summon") {
 				_action.phase = "WAIT_FOR_MOVE";
 			}
 		}
@@ -375,13 +375,20 @@ function enemy_shuffle_top(_actor, _val) {
 
 function spawn_enemy(_enemy, _count = 1) {
 	var _front_x = room_width / 2 + 200
+	var _mid_enemy_turn = (global.game_state == GAME_STATE.ENEMY_TURN or global.game_state == GAME_STATE.ENEMY_ACTION)
 
-	for (var j = 0; j < _count; j++) {
-		var _inst = instance_create_depth(_front_x + j * 128, y, 0, _enemy)
-		_inst.spawned = true
+	for (var i = 0; i < _count; i++) {
+		var _inst = instance_create_depth(_front_x + i * 128, y, 0, _enemy)
+		
+		if (_mid_enemy_turn) {
+			_inst.last_action_turn = global.enemy_turn
+		} else {
+			_inst.spawned = true
+			global.enemy_actions_remaining += 1
+		}
 
-		array_insert(global.enemy_instances, j, _inst)
-		array_insert(global.enemy_types, j, _enemy)
+		array_insert(global.enemy_instances, i, _inst)
+		array_insert(global.enemy_types, i, _enemy)
 	}
 
 	for (var i = _count; i < array_length(global.enemy_instances); i++) {

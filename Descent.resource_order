@@ -40,6 +40,7 @@
     {"name":"a_ghastly_haunt","order":3,"path":"objects/a_ghastly_haunt/a_ghastly_haunt.yy",},
     {"name":"a_ghostly_barrier","order":7,"path":"objects/a_ghostly_barrier/a_ghostly_barrier.yy",},
     {"name":"a_intimidating_strike","order":4,"path":"objects/a_intimidating_strike/a_intimidating_strike.yy",},
+    {"name":"a_invulnerable_test","order":5,"path":"objects/a_invulnerable_test/a_invulnerable_test.yy",},
     {"name":"a_lick","order":5,"path":"objects/a_lick/a_lick.yy",},
     {"name":"a_meat_shield","order":8,"path":"objects/a_meat_shield/a_meat_shield.yy",},
     {"name":"a_miasma","order":6,"path":"objects/a_miasma/a_miasma.yy",},
