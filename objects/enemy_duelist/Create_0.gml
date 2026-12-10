@@ -11,7 +11,7 @@ moveset = [
 		statuses: [
 			{
 				name: "vulnerable",
-				value: 2,
+				value: 3,
 				targets: {enemy: false, all_enemies: false, player: true},
 			}
 		],

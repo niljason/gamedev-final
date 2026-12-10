@@ -7,19 +7,12 @@ moveset = [
 	{freeze: true},
 	{
 		shuffle_top: {amount: 1, card: a_blob_card},
-		statuses: [
-			{
-				name: "strength",
-				value: 5,
-				targets: {enemy: true, all_enemies: false, player: false},
-			}
-		],
 	},
-	{attack: {damage: 4, hits: 6}}
+	{attack: {damage: 4, hits: 8}}
 ];
 
 function apply_freeze() {
-	global.power_effects.freeze = true
+	obj_player.status_effects.freeze = 1
 	array_shift(moveset)
 	move_index = 0
 	needs_damage_recalculation = true

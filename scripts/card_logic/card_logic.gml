@@ -181,17 +181,15 @@ function resolve_card_effect(_effect, _target) {
 
 function finish_card_play(id, _exhaust) {
 	// guardian of hell 2 -- flames of hell
-	var _foh = struct_exists(global.power_effects, "flames_of_hell")
-	if(_foh and global.power_effects.flames_of_hell) {
-		global.power_effects.flames_of_hell = false
-		array_push(deck_manager.exhaust, id);
+	var _flames = obj_player.status_effects.flames_of_hell == 1
+	if (_flames) {
+		obj_player.status_effects.flames_of_hell = 0;
 	}
-	else {
-		if (_exhaust) {
-			array_push(deck_manager.exhaust, id);
-		} else {
-			array_push(deck_manager.discard, id);
-		}
+
+	if (_exhaust || _flames) {
+		array_push(deck_manager.exhaust, id);
+	} else {
+		array_push(deck_manager.discard, id);
 	}
 	
 	array_delete(deck_manager.hand, array_get_index(deck_manager.hand, id), 1);
@@ -465,6 +463,7 @@ function reset_status() {
 	for (var i = 0; i < array_length(status_names); i++) {
 		struct_set(obj_player.status_effects, status_names[i], 0);
 	}
+	obj_player.flames_of_hell_active = false
 }
 
 function is_rarity(_list, _rarity) {

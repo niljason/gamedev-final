@@ -1,19 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_weakening_conduit",
+  "%Name":"enemy_injured_soul",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_weakening_conduit",
+  "name":"enemy_injured_soul",
   "overriddenProperties":[],
   "parent":{
     "name":"boss",
     "path":"folders/Objects/enemies/boss.yy",
   },
   "parentObjectId":{
-    "name":"enemy_conduit_base",
-    "path":"objects/enemy_conduit_base/enemy_conduit_base.yy",
+    "name":"enemy_soul_base",
+    "path":"objects/enemy_soul_base/enemy_soul_base.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

@@ -211,8 +211,11 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 					moveset = base_moveset
 				}
 				break
-			case "block_conduits":
-				give_conduits_block(_value)
+			case "block_souls":
+				give_souls_block(_value)
+				break
+			case "absorb":
+				absorb_soul()
 				break
 			case "sunder":
 				sunder_block()

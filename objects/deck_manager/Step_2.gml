@@ -71,7 +71,11 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		}
 	}
 	
-	var _freeze = struct_exists(global.power_effects, "freeze")
+	if (obj_player.flames_of_hell_active) {
+		obj_player.status_effects.flames_of_hell = 1;
+	}
+	
+	var _freeze = obj_player.status_effects.freeze == 1
 	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
 	: turn_start_draw + obj_player.status_effects.next_turn_draw;
 	
@@ -100,7 +104,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 
 	// dont discard if freeze -- corrupted slime
-	var _freeze = struct_exists(global.power_effects, "freeze")
+	var _freeze = obj_player.status_effects.freeze == 1
 	if(!_freeze) {
 		// discard hand (might need more code for retain cards)
 		while (array_length(hand) > 0) {

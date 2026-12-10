@@ -58,10 +58,6 @@ base_energy = 3;
 combat_energy = base_energy;
 energy_count = base_energy;
 
-// list of all like aura effects form eenmies or power
-global.power_effects = {}
-
-
 enum GAME_STATE {
 	MAP,
 	START_BATTLE,

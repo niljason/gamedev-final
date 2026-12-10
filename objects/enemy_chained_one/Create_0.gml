@@ -10,7 +10,7 @@ buff_3 = false
 
 moveset = [
 	{attack: {damage: 10, hits: 2}},
-	{block_conduits: 20},
+	{block_souls: 20},
 	{
 		statuses: [
 			{
@@ -27,17 +27,32 @@ second_phase_moveset = [
 
 ]
 
-function give_conduits_block(_value) {
-	with(enemy_conduit_base) {
+function give_souls_block(_value) {
+	with(enemy_soul_base) {
 		status_effects.block += _value
 	}
 }
 
-function absorb_conduit() {
+function absorb_soul() {
 	for(var i = 0; i<array_length(global.enemy_instances); i++) {
 		var _inst = global.enemy_instances[i]
-		if(object_is_ancestor(_inst, enemy_conduit_base)) {
-			enemy_death(_inst)	
+		var _type = _inst.object_index
+		
+		switch(_type) {
+			case enemy_old_soul:
+				buff_1 = true
+				break
+			case enemy_injured_soul:
+				buff_2 = true
+				break
+			case enemy_ill_soul:
+				buff_3 = true
+				break
+		}
+		
+		if(object_is_ancestor(_type, enemy_soul_base)) {
+			_inst.hp = 0	
+			return
 		}
 	}
 }

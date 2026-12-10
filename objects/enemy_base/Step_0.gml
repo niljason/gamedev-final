@@ -5,7 +5,9 @@ if (hp <= 0) {
 }
 
 if (state == ENEMY_STATE.DEAD) {
-	global.enemy_actions_remaining -= 1;
+	if (last_action_turn != global.enemy_turn) {
+		global.enemy_actions_remaining -= 1;
+	}
 	enemy_death(id);
 	exit;
 }
