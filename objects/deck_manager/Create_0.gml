@@ -58,10 +58,6 @@ base_energy = 3;
 combat_energy = base_energy;
 energy_count = base_energy;
 
-// list of all like aura effects form eenmies or power
-global.power_effects = {}
-
-
 enum GAME_STATE {
 	MAP,
 	START_BATTLE,
@@ -159,16 +155,7 @@ function replace_deck_with_op_cards() {
 		a_oneshot_test,
 		a_oneshot_test,
 		a_oneshot_test,
-		a_ghastly_haunt,
-		a_gust,
-		a_miasma,
-		a_bully,
-		a_drain,
-		a_drain,
-		a_draw_test,
-		a_draw_test,
-		a_draw_test,
-		a_draw_test,
+		a_invulnerable_test,
 		a_draw_test,
 	];
 	for (var i = 0; i < array_length(_op_cards); i++) {

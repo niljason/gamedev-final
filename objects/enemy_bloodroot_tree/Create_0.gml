@@ -50,3 +50,4 @@ function random_enemy_move() {
 	
 	return _move
 }
+

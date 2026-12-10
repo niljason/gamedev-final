@@ -62,13 +62,23 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		if (_ritual > 0) {
 			status_effects.ritual = 10 + floor(_ritual * 0.75);
 		}
-
-		status_effects.weak = max(0, status_effects.weak - 1);
-		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 	}
-	// move all cards to the deck so it looks like drawing
-	base_player_card.x = draw_pile_hud.x;
-	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
+	
+	// retain card in hand
+	with(base_player_card) {
+		if(!in_hand) {
+			x = draw_pile_hud.x
+		}
+	}
+	
+	if (obj_player.flames_of_hell_active) {
+		obj_player.status_effects.flames_of_hell = 1;
+	}
+	
+	var _freeze = obj_player.status_effects.freeze == 1
+	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
+	: turn_start_draw + obj_player.status_effects.next_turn_draw;
+	
 	obj_player.status_effects.next_turn_draw = 0;
 	obj_player.status_effects.ritual += obj_player.status_effects.next_turn_ritual;
 	obj_player.status_effects.next_turn_ritual = 0;
@@ -82,25 +92,33 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 } else if (global.game_state == GAME_STATE.END_TURN) {
 	// reset selected card state since old card can be in discard
 	global.selected_card = undefined;
-
+	
+	with (obj_player) {
+		status_effects.weak = max(0, status_effects.weak - 1);
+		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
+	}
+	
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
 	with (enemy_base) {
 		status_effects.block = 0;
 	}
 
-	// discard hand (might need more code for retain cards)
-	while (array_length(hand) > 0) {
-		var discarded_card = array_pop(hand);
-		if(discarded_card.object_index == a_burn_card) {
-			obj_player.hp -= 2
+	// dont discard if freeze -- corrupted slime
+	var _freeze = obj_player.status_effects.freeze == 1
+	if(!_freeze) {
+		// discard hand (might need more code for retain cards)
+		while (array_length(hand) > 0) {
+			var discarded_card = array_pop(hand);
+			if(discarded_card.object_index == a_burn_card) {
+				obj_player.hp -= 2
+			}
+			discarded_card.in_hand = false;
+			discarded_card.visible = false;
+			discarded_card.x = draw_pile_hud.x
+			discarded_card.state = CARD_STATE.DECK
+			array_push(discard, discarded_card);
 		}
-		discarded_card.in_hand = false;
-		discarded_card.visible = false;
-		discarded_card.x = draw_pile_hud.x
-		discarded_card.state = CARD_STATE.DECK
-		array_push(discard, discarded_card);
 	}
-
 	global.game_state = GAME_STATE.ENEMY_TURN;
 } else if (global.game_state == GAME_STATE.END_BATTLE) {
 	if (reward_state == REWARD_STATE.CARD1 || reward_state == REWARD_STATE.CARD2) {

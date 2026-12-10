@@ -29,7 +29,6 @@ enum ENCOUNTER_REWARD {
 global.combat_reward = 0;
 combat_state = false;
 
-
 global.easy_encounter = [
 			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
 			{puff_party: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
@@ -47,7 +46,7 @@ global.hard_encounter = [
 global.elite_encounter = [
 			{duelist: [enemy_duelist, enemy_cover, enemy_cover, enemy_cover]},
 			{guardians: [enemy_guardian_1, enemy_guardian_2, enemy_guardian_3]},
-			// {corrupted_slime: [enemy_corrupted_slime]}
+			{corrupted_slime: [enemy_corrupted_slime]}
 		];
 		
 array_shuffle_ext(global.easy_encounter)

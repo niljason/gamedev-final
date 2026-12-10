@@ -5,7 +5,9 @@ if (hp <= 0) {
 }
 
 if (state == ENEMY_STATE.DEAD) {
-	global.enemy_actions_remaining -= 1;
+	if (last_action_turn != global.enemy_turn) {
+		global.enemy_actions_remaining -= 1;
+	}
 	enemy_death(id);
 	exit;
 }
@@ -35,7 +37,7 @@ if (needs_damage_recalculation) {
 	}
 }
 
-if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.enemy_turn) {
+if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.enemy_turn && enemy_is_next(id)) {
 	needs_damage_recalculation = true;
 	var _move = moveset[move_index];
 	var _actions = struct_get_names(_move);
