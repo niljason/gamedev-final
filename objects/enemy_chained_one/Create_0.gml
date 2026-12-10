@@ -6,7 +6,7 @@ remove_absorb = true
 
 moveset = [
 	{attack: {damage: 10, hits: 2}},
-	{block_souls: 20},
+	{block: 20},
 	{attack: {damage: 4, hits: 8}},
 	{absorb: true}
 ];

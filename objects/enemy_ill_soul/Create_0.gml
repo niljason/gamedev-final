@@ -8,4 +8,4 @@ moveset = [{
 			targets: {enemy: false, all_enemies: false, player: true},
 		}
 	],
-}]
+}, {block: 20}]
