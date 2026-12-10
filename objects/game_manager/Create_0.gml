@@ -71,6 +71,7 @@ var _skills = [
 	a_summon,
 	a_swallow_soul,
 	s_hells_friend,
+	s_remove_impurities,
 	s_sacrifice_body,
 	s_soul_snatch,
 ]

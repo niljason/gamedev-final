@@ -96,6 +96,7 @@
 	{"name":"p_solomonic_circle","order":1,"path":"objects/p_solomonic_circle/p_solomonic_circle.yy",},
     {"name":"s_hells_friend","order":12,"path":"objects/s_hells_friend/s_hells_friend.yy",},
     {"name":"s_phase_through","order":14,"path":"objects/s_phase_through/s_phase_through.yy",},
+	{"name":"s_remove_impurities","order":17,"path":"objects/s_remove_impurities/s_remove_impurities.yy",},
     {"name":"s_sacrifice_body","order":15,"path":"objects/s_sacrifice_body/s_sacrifice_body.yy",},
 	{"name":"s_soul_snatch","order":16,"path":"objects/s_soul_snatch/s_soul_snatch.yy",},
     {"name":"s_transmute","order":13,"path":"objects/s_transmute/s_transmute.yy",},
