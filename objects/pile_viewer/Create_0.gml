@@ -1,4 +1,5 @@
 is_open = false;
+new_open = true;
 depth = -100000;
 pile_key = "";
 pile_label = "";

@@ -53,7 +53,6 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	draw = array_create(array_length(global.base_deck));
 	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
 	array_shuffle_ext(draw);
-
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
 	// Conditional cards only care about statuses gained during this player turn.
@@ -61,17 +60,32 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	// decrement statuses
 	with (obj_player) {
-		var _ritual = status_effects.ritual - 10;
-		if (_ritual > 0) {
-			status_effects.ritual = 10 + floor(_ritual * 0.75);
+		// if last turn, you had 0 weak/vuln, don't decrement because it just got applied
+		// well the conditional is different, but the logic is the same
+		if (last_turn_vuln != 0) {
+			status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 		}
-
-		status_effects.weak = max(0, status_effects.weak - 1);
-		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
+		last_turn_vuln = status_effects.vulnerable
+		if (last_turn_weak != 0) {
+			status_effects.weak = max(0, status_effects.weak - 1);
+		}
+		last_turn_weak = status_effects.weak
 	}
 	// move all cards to the deck so it looks like drawing
 	base_card.x = draw_pile_hud.x;
 	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
+
+	// retain card in hand
+	with(base_player_card) {
+		if(!in_hand) {
+			x = draw_pile_hud.x
+		}
+	}
+	
+	var _freeze = obj_player.status_effects.freeze == 1
+	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
+	: turn_start_draw + obj_player.status_effects.next_turn_draw;
+	
 	obj_player.status_effects.next_turn_draw = 0;
 	
 	// summoners lash
@@ -95,25 +109,40 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 } else if (global.game_state == GAME_STATE.END_TURN) {
 	// reset selected card state since old card can be in discard
 	global.selected_card = undefined;
-
+	// decrement ritual
+	with (obj_player) {
+		var _ritual = status_effects.ritual - 10;
+		if (_ritual > 0) {
+			status_effects.ritual = 10 + floor(_ritual * 0.75);
+		}
+	}
+	
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
 	with (enemy_base) {
 		status_effects.block = 0;
 	}
 
-	// Keep retained cards in hand and discard the rest.
+	// dont discard if freeze -- corrupted slime
+	var _freeze = obj_player.status_effects.freeze == 1
 	var _retained_hand = [];
-	for (var i = 0; i < array_length(hand); i++) {
-		var _card = hand[i];
-		if (_card.retain) {
-			array_push(_retained_hand, _card);
-		} else {
-			if (_card.object_index == a_burn_card) {
-				obj_player.hp -= 2;
+	if(!_freeze) {
+		// discard hand
+		while (array_length(hand) > 0) {
+			var discarded_card = array_pop(hand);
+			// retain code
+			if (discarded_card.retain) {
+				array_push(_retained_hand, discarded_card);
 			}
-			_card.in_hand = false;
-			_card.state = CARD_STATE.DECK;
-			array_push(discard, _card);
+			else {
+				if(discarded_card.object_index == a_burn_card) {
+					obj_player.hp -= 2;
+				}
+				discarded_card.in_hand = false;
+				discarded_card.visible = false;
+				discarded_card.x = draw_pile_hud.x
+				discarded_card.state = CARD_STATE.DECK
+				array_push(discard, discarded_card);
+			}
 		}
 	}
 	hand = _retained_hand;

@@ -1,12 +1,10 @@
-if (!in_hand && !in_card_reward) {
+if (!visible) {
 	return;
 }
 
 if (is_undefined(targets_single_enemy)) {
-	while (true) {
-		print("HELLO user, you probably added a card and you forgot to set targets_single_enemy variable. Fix your code pls.")
-		print("card obj: " + string(object_index));
-	}
+	print("HELLO user, you probably added a card and you forgot to set targets_single_enemy variable. Fix your code pls.")
+	print("card obj: " + string(object_index));
 }
 
 var _prev_hover_state = hovered;
@@ -44,6 +42,7 @@ if (in_card_reward && hovered && mouse_check_button_pressed(mb_left)) {
 	selection_index = -1;
 	in_card_reward = false;
 	state = CARD_STATE.DECK
+	visible = false;
 	image_xscale = 1;
 	image_yscale = 1;
 	with (deck_manager) {
@@ -100,12 +99,16 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
 			begin_player_card_action(id, card_effects, _selected_enemy);
+			x = draw_pile_hud.x
+			visible = false;
 			in_hand = false;
 			state = CARD_STATE.DECK
 		} else if (can_play_card and !targets_single_enemy) {
 			deck_manager.energy_count -= energy;
 			deck_manager.hand_needs_reposition = true;
 			begin_player_card_action(id, card_effects, noone);
+			x = draw_pile_hud.x
+			visible = false;
 			in_hand = false;
 			state = CARD_STATE.DECK
 		} else {

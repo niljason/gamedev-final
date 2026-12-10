@@ -1,5 +1,5 @@
 function print(str) {
-	show_debug_message(str);
+	show_debug_message(string(str));
 }
 
 function reset() {

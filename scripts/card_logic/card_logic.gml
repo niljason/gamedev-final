@@ -253,20 +253,24 @@ function resolve_card_effect(_effect, _target) {
 }
 
 function finish_card_play(id, _exhaust) {
-	// guardian of hell 2 -- flames of hell
-	var _foh = struct_exists(global.power_effects, "flames_of_hell")
-	print(global.power_effects)
-	print(_foh ? global.power_effects.flames_of_hell : "no")
-	if(_foh and global.power_effects.flames_of_hell) {
-		global.power_effects.flames_of_hell = false
-		array_push(deck_manager.exhaust, id);
-	}
-	else {
-		if (_exhaust) {
-			array_push(deck_manager.exhaust, id);
-		} else {
-			array_push(deck_manager.discard, id);
+	var _flames = obj_player.status_effects.flames_of_hell == 1
+	with(obj_player) {
+		var _s = status_effects
+		// flames of hell
+		if (_flames) {
+			_s.flames_of_hell = 0;
 		}
+	
+		// vital
+		if( _s.vital > 0) {
+			_s.block += _s.vital
+		}
+	}
+
+	if (_exhaust || _flames) {
+		array_push(deck_manager.exhaust, id);
+	} else {
+		array_push(deck_manager.discard, id);
 	}
 	
 	array_delete(deck_manager.hand, array_get_index(deck_manager.hand, id), 1);
@@ -473,6 +477,17 @@ function apply_statuses(_statuses, _target) {
 		if (_statuses[i].targets.player) {
 			_target_status = obj_player.status_effects;
 			var _curr_val = struct_get(_target_status, _status_name);
+			if (_status_name == "flames_of_hell") {
+				with (enemy_guardian_2) {
+					array_shift(moveset)
+					move_index = 0
+				}
+			} else if (_status_name == "freeze") {
+				with (enemy_corrupted_slime) {
+					array_shift(moveset)
+					move_index = 0
+				}
+			}
 			struct_set(_target_status, _status_name, _remove_all ? 0 : _curr_val + _add_val);
 			if (!_remove_all) {
 				record_player_status_gain(_status_name, _add_val);
@@ -500,6 +515,7 @@ function return_siphon_reactive_cards() {
 		) {
 			array_delete(deck_manager.discard, i, 1);
 			_card.y = deck_manager.hand_y;
+			_card.visible = true;
 			_card.card_original_y = deck_manager.hand_y;
 			_card.target_y = deck_manager.hand_y - global.card_height * 3 / 4;
 			_card.in_hand = true;
@@ -585,6 +601,8 @@ function reset_status() {
 	for (var i = 0; i < array_length(status_names); i++) {
 		struct_set(obj_player.status_effects, status_names[i], 0);
 	}
+	obj_player.last_turn_vuln = 0
+	obj_player.last_turn_weak = 0
 }
 
 function is_rarity(_list, _rarity) {

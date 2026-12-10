@@ -5,7 +5,9 @@ if (hp <= 0) {
 }
 
 if (state == ENEMY_STATE.DEAD) {
-	global.enemy_actions_remaining -= 1;
+	if (last_action_turn != global.enemy_turn) {
+		global.enemy_actions_remaining -= 1;
+	}
 	enemy_death(id);
 	exit;
 }
@@ -29,13 +31,13 @@ if (needs_damage_recalculation) {
 		var _key = _keys[i];
 		var _value = struct_get(_next_move, _key);
 		if (_key == "attack") {
-			shown_damage = calculate_enemy_damage(_value); // shown_damage
+			shown_damage = enemy_action_damage(id, _value); // shown_damage
 			break;
 		}
 	}
 }
 
-if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.enemy_turn) {
+if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.enemy_turn && enemy_is_next(id)) {
 	needs_damage_recalculation = true;
 	var _move = moveset[move_index];
 	var _actions = struct_get_names(_move);
@@ -50,6 +52,8 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.ene
 	}
 	begin_enemy_action(id, _move, _actions);
 
-	move_index = (move_index + 1) % array_length(moveset);
+	if (object_index != enemy_duelist) {
+		move_index = (move_index + 1) % array_length(moveset);
+	}
 	last_action_turn = global.enemy_turn;
 }

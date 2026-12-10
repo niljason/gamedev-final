@@ -22,11 +22,13 @@ for (var i = 0; i < array_length(_intent_names); i++) {
 	struct_get(intent_description_instances, _intent_names[i]).visible = false;
 }
 
-var _box_width = 340;
+// width of tooltips + 2 * padding
+var _box_width = 320 + 2 * 12;
 var _x_offset = 8;
 var _y_offset = 16;
 
-if (_hovered_entity != noone && _hovered_card == noone) {
+// probably don't want to show tooltips when the player is trying to play a card
+if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.selected_card)) {
 	// scan the enemy intent? probably make the key intent_attack or something
 
 	// look at the entity's statuses and display the correct values for each
@@ -157,7 +159,7 @@ if (_hovered_entity != noone && _hovered_card == noone) {
 			}
 		}
 	}
-} else if (_hovered_card != noone && _hovered_card.in_hand && _hovered_card.state != CARD_STATE.TARGETING) {
+} else if (_hovered_card != noone and _hovered_card.state != CARD_STATE.TARGETING) {
 	// look at the card effects
 	var _effects = get_card_tooltip_effects(_hovered_card.card_effects);
 
@@ -166,11 +168,11 @@ if (_hovered_entity != noone && _hovered_card == noone) {
 		_x_direction = -1;
 	}
 	var _box_y = _hovered_card.y - _hovered_card.sprite_height / 2;
-	// -48 for the part of the sprite that doesn't have anything
-	var _box_x = _hovered_card.x + _x_direction * (_hovered_card.sprite_width / 2 - 48);
+	// -36 for the part of the sprite that doesn't have anything and scale it
+	var _box_x = _hovered_card.x + _x_direction * (_hovered_card.sprite_width / 2 - 36 * _hovered_card.image_xscale);
 	// if the boxes are going left, then move the boxes left to account for text going right
 	if (_x_direction != 1) {
-		_box_x -= _box_width;
+		_box_x -= _box_width ;
 	}
 
 	// currently only accounts for statuses and not other effects like block
@@ -219,6 +221,7 @@ if (_hovered_entity != noone && _hovered_card == noone) {
 					|| _effect_names[j] == "draw"
 					|| _effect_names[j] == "power"
 					|| _effect_names[j] == "heal"
+					|| _effect_names[j] == "conditional"
 				) {
 					continue;
 				}

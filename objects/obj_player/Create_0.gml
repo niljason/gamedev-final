@@ -2,6 +2,9 @@ max_hp = 66;
 hp = max_hp;
 hit_flash = 0
 
+last_turn_vuln = 0
+last_turn_weak = 0
+
 x = room_width / 2 - 400;
 y = room_height / 2 + 100;
 
@@ -14,12 +17,12 @@ status_effects = {
 	solomonic_circle: 0,
 	next_turn_draw: 0,
 	next_turn_ritual: 0,
-	// unimplemented/untested stuff
 	vulnerable: 0,
 	freeze: 0,
 	shackled: 0,
 	extra_turn: 0,
 	flames_of_hell: 0,
+	vital: 0
 };
 
 // track status gains here

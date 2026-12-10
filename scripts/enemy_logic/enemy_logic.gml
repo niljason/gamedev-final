@@ -9,19 +9,53 @@ function enemy_death(_id) {
 	} else {
 		global.target_enemy = undefined;
 	}
-
-	// trees
-	if (_id.object_index == enemy_bloodroot_tree && _id.phase == 1) {
-		with (enemy_bloodroot_tree) {
-			if (id != _id) {
-				hp = 0;
+	
+	var _obj = _id.object_index
+	var _spawning = false
+	switch(_obj) {
+		case enemy_bloodroot_tree:
+			if(_id.phase == 1) {
+				with (enemy_bloodroot_tree) {
+					if (id != _id) {
+						hp = 0
+					}
+				}
 			}
-		}
+			break
+		case enemy_corrupted_slime: 
+			spawn_enemy(enemy_big_slime, 2)	
+			_spawning = true
+			break
+		case enemy_big_slime: 
+			spawn_enemy(enemy_slime, 2)	
+			_spawning = true
+			break
+		case enemy_old_soul:
+			if(_id.killed_by_player) {
+				obj_player.status_effects.strength += 3	
+			}
+			break
+		case enemy_injured_soul:
+			if(_id.killed_by_player) {
+				obj_player.status_effects.vital = 1	
+			}
+			break
+		case enemy_ill_soul:
+			if(_id.killed_by_player) {
+				with (obj_player) {
+					var _heal = floor(max_hp / 3);
+					_heal = min(_heal, max_hp - hp);
+					hp += _heal;
+				}
+			}
+			break
 	}
 
 	instance_destroy(_id);
-	update_enemy_pos(_index);
-
+	if(!_spawning) {
+		update_enemy_pos(_index);
+	}
+	
 	// hell hound
 	if (instance_number(enemy_hellhound) == 1) {
 		with (enemy_hellhound) {
@@ -37,6 +71,16 @@ function update_enemy_pos(idx) {
 			pulled_x = x - 128;
 		}
 	}
+}
+
+function enemy_is_next(_id) {
+	for (var i = 0; i < array_length(global.enemy_instances); i++) {
+		var _enemy = global.enemy_instances[i]
+		if (_enemy.last_action_turn != global.enemy_turn) {
+			return _enemy == _id
+		}
+	}
+	return false
 }
 
 function spawn_enemies() {
@@ -133,6 +177,11 @@ function begin_enemy_action(_actor, _move, _actions) {
 	global.game_state = GAME_STATE.ENEMY_ACTION;
 }
 
+// value is a struct with damage & hits
+// _actor is the id of the enemy
+// doesn't actually use hits though for display reasons
+// this function ONLY calculates the damage, doesn't modify anything
+// so siphon needs to be decremented in enemy logic
 function enemy_action_damage(_actor, _value) {
 	var _weakness_mult = 0.75;
 	var _vulnerable_mult = 1.5;
@@ -144,7 +193,11 @@ function enemy_action_damage(_actor, _value) {
 	if (obj_player.status_effects.vulnerable > 0) {
 		_damage *= _vulnerable_mult;
 	}
+	if (_actor.status_effects.sharpen > 0) {
+		_damage *= 1 + _actor.status_effects.sharpen/100
+	}
 	return floor(_damage);
+	
 }
 
 function resolve_enemy_non_attack(_actor, _name, _value) {
@@ -156,8 +209,8 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "statuses":
 				apply_statuses(_value, id);
 				break;
-			case "shuffle":
-				enemy_shuffle(_actor, _value);
+			case "cards":
+				enemy_shuffle_cards(_actor, _value);
 				break;
 			case "push":
 				enemy_move_back(_value);
@@ -165,15 +218,29 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "pull":
 				enemy_move_up(_value);
 				break;
-			case "light":
-				light_enemies(_value);
-				break;
 			case "summon":
 				summon(_value);
 				break;
 			case "flames_of_hell":
 				apply_flames_of_hell();
 				break;
+			case "stun":
+				if(spawned == true) {
+					spawned = false
+					move_index = 0
+					needs_damage_recalculation = true
+					moveset = base_moveset
+				}
+				break
+			case "mystery":
+				if (_actor.object_index == enemy_chained_one) {
+					absorb_soul()
+				} else if (_actor.object_index == enemy_cursed_brazier) {
+					light_enemies();
+				} else {
+					print("mysterious move has been called by a non chained on or brazier enemy");
+				}
+				break
 		}
 	}
 }
@@ -214,9 +281,6 @@ function update_enemy_action() {
 			_action.hits = _value.hits;
 			_action.hit_index = 0;
 			_action.hit_delay = 0;
-			if (_action.actor.status_effects.siphon > 0) {
-				_action.actor.status_effects.siphon -= 1;
-			}
 			// reposition may have occurred earlier in this move, so dash and
 			// return from the actor's current slot rather than the action's start.
 			_action.start_x = _action.actor.x;
@@ -226,19 +290,6 @@ function update_enemy_action() {
 		} else {
 			resolve_enemy_non_attack(_action.actor, _name, _value);
 			_action.action_index++;
-			if (_name == "push" || _name == "pull") {
-				_action.phase = "WAIT_FOR_MOVE";
-			}
-		}
-	} else if (_action.phase == "WAIT_FOR_MOVE") {
-		var _all_enemies_settled = true;
-		for (var i = 0; i < array_length(global.enemy_instances); i++) {
-			if (global.enemy_instances[i].state != ENEMY_STATE.IDLE) {
-				_all_enemies_settled = false;
-				break;
-			}
-		}
-		if (_all_enemies_settled) {
 			_action.phase = "NEXT";
 		}
 	} else if (_action.phase == "DASH_OUT") {
@@ -259,6 +310,10 @@ function update_enemy_action() {
 			_action.hit_index++;
 			if (_action.hit_index >= _action.hits) {
 				_action.phase = "RETURN";
+				if (_action.actor.status_effects.siphon > 0) {
+					_action.actor.status_effects.siphon -= 1;
+				}
+				_action.actor.status_effects.sharpen = 0
 			} else {
 				_action.hit_delay = 8;
 			}
@@ -337,6 +392,9 @@ function enemy_move_back(_val) {
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
 	array_insert(global.enemy_instances, _idx + enemy_passed, id);
+	if (object_index == enemy_duelist) {
+		move_index = _idx + enemy_passed
+	}
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx + enemy_passed, _type);
 }
@@ -361,36 +419,55 @@ function enemy_move_up(_val) {
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
 	array_insert(global.enemy_instances, _idx - enemy_passed, id);
+	if (object_index == enemy_duelist) {
+		move_index = _idx - enemy_passed
+	}
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
 }
 
-function enemy_shuffle(_actor, _val) {
+function enemy_shuffle_cards(_actor, _val) {
 	for (var i = 0; i < _val.amount; i++) {
-		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card);
-		_card.temporary = true;
-		_card.shuffling = true;
-		_card.shuffle_wait = 16 + i * 16;
+		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card)
+		_card.temporary = true
+		_card.shuffling = true
+		_card.shuffle_wait = 16 + i * 16
+		_card.to_where = _val.where
 	}
 }
 
-// value is a struct with damage & hits
-// doesn't actually use hits though for display reasons
-// this function ONLY calculates the damage, doesn't modify anything
-// so siphon needs to be decremented in enemy logic
-function calculate_enemy_damage(_value) {
-	var weakness_mult = 0.75;
-	var vulnerable_mult = 1.5;
-	var _damage = _value.damage + status_effects.strength - status_effects.siphon;
-	if (_damage < 0) {
-		_damage = 0;
+function spawn_enemy(_enemy, _count = 1) {
+	var _front_x = room_width / 2 + 200
+	var _mid_enemy_turn = (global.game_state == GAME_STATE.ENEMY_TURN or global.game_state == GAME_STATE.ENEMY_ACTION)
+
+	for (var i = 0; i < _count; i++) {
+		var _inst = instance_create_depth(_front_x + i * 128, y, 0, _enemy)
+		
+		if (_mid_enemy_turn) {
+			_inst.last_action_turn = global.enemy_turn
+		} else {
+			_inst.spawned = true
+			global.enemy_actions_remaining += 1
+		}
+
+		array_insert(global.enemy_instances, i, _inst)
+		array_insert(global.enemy_types, i, _enemy)
 	}
-	if (status_effects.weak > 0) {
-		_damage *= weakness_mult;
+
+	for (var i = _count; i < array_length(global.enemy_instances); i++) {
+		with (global.enemy_instances[i]) {
+			state = ENEMY_STATE.PUSHED
+			pushed_x = _front_x + i * 128
+		}
 	}
-	if (instance_exists(obj_player) && obj_player.status_effects.vulnerable > 0) {
-		_damage *= vulnerable_mult;
+}
+
+function reset_enemy_status() {
+	for(var i = 0; i< array_length(global.enemy_instances); i++) {
+		var _enemy = global.enemy_instances[i]
+		var status_names = struct_get_names(_enemy.status_effects);
+		for (var j = 0; j < array_length(status_names); j++) {
+			struct_set(_enemy.status_effects, status_names[j], 0);
+		}
 	}
-	_damage = floor(_damage);
-	return _damage;
 }

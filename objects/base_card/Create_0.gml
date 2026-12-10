@@ -3,7 +3,6 @@ text = "DefaultT";
 base_text = text;
 energy = 0;
 art_sprite = noone;
-card_sprite = spr_card;
 
 card_original_y = y;
 target_y = y - 64;

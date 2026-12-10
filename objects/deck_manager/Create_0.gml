@@ -59,7 +59,10 @@ base_energy = 3;
 combat_energy = base_energy;
 energy_count = base_energy;
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin
 enum GAME_STATE {
 	MAP,
 	START_BATTLE,
@@ -129,6 +132,7 @@ function draw_cards(num_cards) {
 		next_card.target_y = hand_y - global.card_height * 3 / 4;
 		next_card.in_hand = true;
 		next_card.state = CARD_STATE.HAND
+		next_card.visible = true
 		array_push(hand, next_card);
 		hand_needs_reposition = true;
 	}
@@ -163,6 +167,7 @@ function replace_deck_with_op_cards() {
 		a_draw_test,
 		a_draw_test,
 		a_draw_test,
+		a_invulnerable_test,
 		a_draw_test,
 	];
 	for (var i = 0; i < array_length(_op_cards); i++) {

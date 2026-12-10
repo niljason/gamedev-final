@@ -3,12 +3,27 @@ if (!is_open) {
 	exit;
 }
 
+var _cards = get_pile_cards();
+
 if (keyboard_check_pressed(vk_escape)) {
 	is_open = false;
+	new_open = true;
+	for (var i = 0; i < array_length(_cards); i++) {
+		var _card = _cards[i];
+		_card.x = draw_pile_hud.x
+		_card.visible = false
+	}
 	exit;
 }
 
-var _cards = get_pile_cards();
+if (new_open) {
+	new_open = false;
+	for (var i = 0; i < array_length(_cards); i++) {
+		var _card = _cards[i];
+		_card.visible = true
+	}
+}
+
 var _header_height = header_line_height * 3;
 var _total_rows = ceil(array_length(_cards) / cards_per_row);
 var _content_height =

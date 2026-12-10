@@ -31,6 +31,7 @@ function end_combat() {
 			var _card = hand[i];
 			_card.in_hand = false;
 			_card.x = draw_pile_hud.x;
+			_card.visible = false;
 		}
 		draw = [];
 		hand = [];
@@ -120,9 +121,8 @@ function random_encounter(_id) {
 		global.combat_reward = ENCOUNTER_REWARD.ELITE;
 		return array_pop(global.elite_encounter)
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.BOSS) {
-		var _encounters = [{boss_1: [enemy_boss_placeholder]}];
 		global.combat_reward = ENCOUNTER_REWARD.BOSS;
-		return _encounters[irandom(array_length(_encounters) - 1)];
+		return {boss: [enemy_chained_one]}
 	} else {
 		return {}
 	}
