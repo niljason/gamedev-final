@@ -95,8 +95,9 @@ global.rare = is_rarity(_all_objects, base_rare_card)
 
 enum REWARD_STATE {
 	NONE,
-	CARD1,
-	CARD2
+	REWARD_1,
+	REWARD_2,
+	REWARD_3,
 }
 reward_state = REWARD_STATE.NONE
 reward_count = 0
@@ -195,16 +196,40 @@ function handle_card_selection(_card_types) {
 	skip.visible = true
 }
 
+function handle_trinket_selection() {
+	var _startx = room_width / 2
+	var _starty = room_height / 2
+	
+	var _trinket = instance_create_depth(_startx, _starty, 0, array_pop(global.trinket_pool));
+	_trinket.in_reward = true
+	_trinket.image_xscale = 8
+	_trinket.image_yscale = 8
+
+	skip.visible = true
+}
+
 function move_reward_states(_selected_index) {	
 	if (reward_count == 1) {
-		reward_state = REWARD_STATE.CARD2
+		reward_state = REWARD_STATE.REWARD_2
 	}
 	if (reward_count == 2) {
+		if(global.combat_reward == ENCOUNTER_REWARD.ELITE) {
+			reward_state = REWARD_STATE.REWARD_3
+		}
+		else {
+			global.game_state = GAME_STATE.MAP
+			reward_state = REWARD_STATE.NONE
+			reward_count = 0
+			skip.visible = false
+		}
+	}
+	if (reward_count == 3) {
 		global.game_state = GAME_STATE.MAP
 		reward_state = REWARD_STATE.NONE
 		reward_count = 0
 		skip.visible = false
 	}
+	
 	// don't delete the instance that got selected
 	for (var i = 0; i < array_length(selection); i++) {
 		if (i != _selected_index) {

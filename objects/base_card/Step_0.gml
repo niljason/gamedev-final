@@ -69,8 +69,6 @@ if (shuffling) {
 	exit
 }
 
-
-
 if (!visible) {
 	return;
 }

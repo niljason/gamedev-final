@@ -7,7 +7,7 @@ visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
 	global.current_encounter = id;
-	start_combat({test: [enemy_hellhound]});
+	start_event(ENCOUNTER_EVENT.PAIN);
 }
 
 time += 0.1;

@@ -37,7 +37,7 @@ function end_combat() {
 		hand = [];
 		discard = [];
 		exhaust = [];
-		reward_state = REWARD_STATE.CARD1;
+		reward_state = REWARD_STATE.REWARD_1;
 	}
 
 	reset_status();
@@ -49,6 +49,7 @@ function end_combat() {
 }
 
 function reward_combat() {
+	print(global.combat_reward)
 	var _standard_odds = [60, 30, 10];
 	var _elite_odds = [40, 40, 20];
 

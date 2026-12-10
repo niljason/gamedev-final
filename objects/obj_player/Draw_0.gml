@@ -11,3 +11,4 @@ if (global.game_state != GAME_STATE.MAP) {
 	draw_text(_hud_x, _hud_y - 48, string(hp) + "/" + string(max_hp));
 	draw_status_icons(status_effects, x, _hud_y + sprite_height + 8);
 }
+

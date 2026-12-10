@@ -23,3 +23,5 @@ status_effects = {
 	flames_of_hell: 0,
 	vital: 0
 };
+
+trinkets = []

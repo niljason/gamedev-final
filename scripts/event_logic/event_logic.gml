@@ -25,10 +25,20 @@ function accept_handling() {
 			
 			break
 		case ENCOUNTER_EVENT.PAIN:
-			// set global reward to just 2 trinkets
-			// encounter an elite enemy 
+			var _count = array_length(global.elite_encounter)
+
+			if (_count == 0) {
+				print("error: no elite encounters left for event")
+				end_event()
+				break
+			}
 			
+			var _elite = global.elite_encounter[irandom(_count - 1)]
+			global.event = ENCOUNTER_EVENT.NONE
+			global.event_ending = false
+			global.combat_reward = ENCOUNTER_REWARD.ELITE_EVENT
 			
+			start_combat(_elite)
 			break
 		case ENCOUNTER_EVENT.HELPING_HAND:
 			with (obj_player) {
