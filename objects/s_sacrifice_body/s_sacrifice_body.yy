@@ -32,7 +32,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_card",
+    "path":"sprites/spr_card/spr_card.yy",
+  },
   "spriteMaskId":{
     "name":"spr_card",
     "path":"sprites/spr_card/spr_card.yy",
