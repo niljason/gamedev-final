@@ -29,6 +29,7 @@ function end_combat() {
 			var _card = hand[i];
 			_card.in_hand = false;
 			_card.x = draw_pile_hud.x;
+			_card.visible = false;
 		}
 		draw = [];
 		hand = [];

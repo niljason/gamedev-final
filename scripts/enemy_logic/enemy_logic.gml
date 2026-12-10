@@ -175,6 +175,11 @@ function begin_enemy_action(_actor, _move, _actions) {
 	global.game_state = GAME_STATE.ENEMY_ACTION;
 }
 
+// value is a struct with damage & hits
+// _actor is the id of the enemy
+// doesn't actually use hits though for display reasons
+// this function ONLY calculates the damage, doesn't modify anything
+// so siphon needs to be decremented in enemy logic
 function enemy_action_damage(_actor, _value) {
 	var _weakness_mult = 0.75;
 	var _vulnerable_mult = 1.5;
@@ -202,11 +207,8 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "statuses":
 				apply_statuses(_value, id);
 				break;
-			case "shuffle":
-				enemy_shuffle(_actor, _value);
-				break;
-			case "shuffle_top":
-				enemy_shuffle_top(_actor, _value);
+			case "cards":
+				enemy_shuffle_cards(_actor, _value);
 				break;
 			case "push":
 				enemy_move_back(_value);
@@ -214,18 +216,9 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "pull":
 				enemy_move_up(_value);
 				break;
-			case "light":
-				light_enemies(_value);
-				break;
 			case "summon":
 				summon(_value);
 				break;
-			case "flames_of_hell":
-				apply_flames_of_hell()
-				break
-			case "freeze":
-				apply_freeze()
-				break
 			case "stun":
 				if(spawned == true) {
 					spawned = false
@@ -234,14 +227,14 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 					moveset = base_moveset
 				}
 				break
-			case "block_souls":
-				give_souls_block(_value)
-				break
-			case "absorb":
-				absorb_soul()
-				break
-			case "sunder":
-				sunder_block()
+			case "mystery":
+				if (_actor.object_index == enemy_chained_one) {
+					absorb_soul()
+				} else if (_actor.object_index == enemy_cursed_brazier) {
+					light_enemies();
+				} else {
+					print("mysterious move has been called by a non chained on or brazier enemy");
+				}
 				break
 		}
 	}
@@ -280,18 +273,9 @@ function update_enemy_action() {
 		var _value = struct_get(_action.move, _name);
 		if (_name == "attack") {
 			_action.damage = enemy_action_damage(_action.actor, _value);
-			print("attack: dmg " + string(_action.damage)
-			+ " | player vuln " + string(obj_player.status_effects.vulnerable)
-			+ " | sharpen " + string(_action.actor.status_effects.sharpen)
-			+ " | player block " + string(obj_player.status_effects.block))
 			_action.hits = _value.hits;
 			_action.hit_index = 0;
 			_action.hit_delay = 0;
-			if (_action.actor.status_effects.siphon > 0) {
-				_action.actor.status_effects.siphon -= 1;
-			}
-			_action.actor.status_effects.sharpen = 0
-			_action.actor.needs_damage_recalculation = true
 			// reposition may have occurred earlier in this move, so dash and
 			// return from the actor's current slot rather than the action's start.
 			_action.start_x = _action.actor.x;
@@ -301,19 +285,6 @@ function update_enemy_action() {
 		} else {
 			resolve_enemy_non_attack(_action.actor, _name, _value);
 			_action.action_index++;
-			if (_name == "push" || _name == "pull" || _name == "summon") {
-				_action.phase = "WAIT_FOR_MOVE";
-			}
-		}
-	} else if (_action.phase == "WAIT_FOR_MOVE") {
-		var _all_enemies_settled = true;
-		for (var i = 0; i < array_length(global.enemy_instances); i++) {
-			if (global.enemy_instances[i].state != ENEMY_STATE.IDLE) {
-				_all_enemies_settled = false;
-				break;
-			}
-		}
-		if (_all_enemies_settled) {
 			_action.phase = "NEXT";
 		}
 	} else if (_action.phase == "DASH_OUT") {
@@ -334,6 +305,10 @@ function update_enemy_action() {
 			_action.hit_index++;
 			if (_action.hit_index >= _action.hits) {
 				_action.phase = "RETURN";
+				if (_action.actor.status_effects.siphon > 0) {
+					_action.actor.status_effects.siphon -= 1;
+				}
+				_action.actor.status_effects.sharpen = 0
 			} else {
 				_action.hit_delay = 8;
 			}
@@ -374,6 +349,9 @@ function enemy_move_back(_val) {
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
 	array_insert(global.enemy_instances, _idx + enemy_passed, id);
+	if (object_index == enemy_duelist) {
+		move_index = _idx + enemy_passed
+	}
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx + enemy_passed, _type);
 }
@@ -398,26 +376,20 @@ function enemy_move_up(_val) {
 	var _type = global.enemy_types[_idx];
 	array_delete(global.enemy_instances, _idx, 1);
 	array_insert(global.enemy_instances, _idx - enemy_passed, id);
+	if (object_index == enemy_duelist) {
+		move_index = _idx - enemy_passed
+	}
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
 }
 
-function enemy_shuffle(_actor, _val) {
+function enemy_shuffle_cards(_actor, _val) {
 	for (var i = 0; i < _val.amount; i++) {
 		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card)
 		_card.temporary = true
 		_card.shuffling = true
 		_card.shuffle_wait = 16 + i * 16
-	}
-}
-
-function enemy_shuffle_top(_actor, _val) {
-	for (var i = 0; i < _val.amount; i++) {
-		var _card = instance_create_depth(_actor.x, _actor.y, -100, _val.card)
-		_card.temporary = true
-		_card.shuffling = true
-		_card.to_draw_pile = true
-		_card.shuffle_wait = 16 + i * 16
+		_card.to_where = _val.where
 	}
 }
 
@@ -446,31 +418,6 @@ function spawn_enemy(_enemy, _count = 1) {
 		}
 	}
 }
-
-// value is a struct with damage & hits
-// doesn't actually use hits though for display reasons
-// this function ONLY calculates the damage, doesn't modify anything
-// so siphon needs to be decremented in enemy logic
-function calculate_enemy_damage(_value) {
-	var weakness_mult = 0.75;
-	var vulnerable_mult = 1.5;
-	var _damage = _value.damage + status_effects.strength - status_effects.siphon;
-	if (_damage < 0) {
-		_damage = 0;
-	}
-	if (status_effects.weak > 0) {
-		_damage *= weakness_mult;
-	}
-	if (instance_exists(obj_player) && obj_player.status_effects.vulnerable > 0) {
-		_damage *= vulnerable_mult;
-	}
-	if (status_effects.sharpen > 0) {
-		_damage *= 1 + status_effects.sharpen/100
-	}
-	_damage = floor(_damage);
-	return _damage;
-}
-
 
 function reset_enemy_status() {
 	for(var i = 0; i< array_length(global.enemy_instances); i++) {

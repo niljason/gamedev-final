@@ -15,7 +15,7 @@ function draw_card_at(_card, _x, _y) {
 	var _previous_alpha = draw_get_alpha();
 
 	draw_sprite_ext(
-		_card.card_sprite,
+		_card.sprite_index,
 		_card.image_index,
 		_x,
 		_y,

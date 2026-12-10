@@ -7,6 +7,54 @@ descriptions = {
 		description: "Prevents damage until next turn.",
 		card_description: "Prevents damage until next turn.",
 	},
+	covered_one: {
+		title: "Covered I",
+		icon: noone,
+		description: "The enemy is covered by those in front of them! Takes 20% less damage from attacks.",
+		card_description: "The enemy is covered by those in front of them! Takes 20% less damage from attacks.",
+	},
+	covered_two: {
+		title: "Covered II",
+		icon: noone,
+		description: "The enemy is covered by those in front of them! Takes 40% less damage from attacks.",
+		card_description: "The enemy is covered by those in front of them! Takes 20% less damage from attacks.",
+	},
+	covered_three: {
+		title: "Covered III",
+		icon: noone,
+		description: "The enemy is covered by those in front of them! Takes 60% less damage from attacks.",
+		card_description: "The enemy is covered by those in front of them! Takes 20% less damage from attacks.",
+	},
+	soul_eater: {
+		title: "Soul Eater",
+		icon: noone,
+		description: "Every 3 turns, absorbs the soul in the front.",
+		card_description: "Every 3 turns, absorbs the soul in the front.",
+	},
+	elder_soul: {
+		title: "Elder Soul",
+		icon: noone,
+		description: "Gives The Chained One 5 Strength when absorbed. If destroyed, grants you 3 Strength.",
+		card_description: "Gives The Chained One 5 Strength when absorbed. If destroyed, grants you 3 Strength.",
+	},
+	injured_soul: {
+		title: "Injured Soul",
+		icon: noone,
+		description: "Gives The Chained One 5 an extra move when absorbed. If destroyed, grants you Vital.",
+		card_description: "Gives The Chained One 5 an extra move when absorbed. If destroyed, grants you Vital.",
+	},
+	vital: {
+		title: "Vital",
+		icon: noone,
+		description: "Whenever you play a card, gain 1 block.",
+		card_description: "Whenever you play a card, gain 1 block.",
+	},
+	ill_soul: {
+		title: "Ill Soul",
+		icon: noone,
+		description: "Gives The Chained One more total health when absorbed. If destroyed, heals a third of your health.",
+		card_description: "Gives The Chained One more total health when absorbed. If destroyed, heals a third of your health.",
+	},
 	exhaust: {
 		title: "Exhaust",
 		icon: spr_block,
@@ -79,7 +127,7 @@ descriptions = {
 		description: "You can only play X card(s) per turn. Increases every turn.",
 		card_description: "You can only play X card(s) per turn. Increases every turn.",
 	},
-	extra_turn: {
+	extra_turn: { // unused maybe
 		title: "Extra turn",
 		icon: spr_extra_turn,
 		description: "Gives player an Extra Turn when destroyed.",
@@ -100,8 +148,62 @@ descriptions = {
 	camouflage: {
 		title: "Camouflage",
 		icon: spr_camouflaged,
-		description: "This enemy is camouflaged. Loses 1 stack on hit.",
-		card_description: "This enemy is camouflaged. Loses 1 stack on hit.",
+		description: "This enemy is camouflaged. You can't tell them apart!. Loses 1 stack on hit.",
+		card_description: "This enemy is camouflaged. You can't tell them apart!. Loses 1 stack on hit.",
+	},
+	sunderer: {
+		title: "Sunderer",
+		icon: noone,
+		description: "Every 4 turns, deals extra damage equal to half your block.",
+		card_description: "Every 4 turns, deals extra damage equal to half your block.",
+	},
+	linger: {
+		title: "Linger",
+		icon: noone,
+		description: "At the start of your turn, apply X Siphon to a random enemy.",
+		card_description: "At the start of your turn, apply X Siphon to a random enemy.",
+	},
+	solomonic_circle: {
+		title: "Solomonic Circle",
+		icon: noone,
+		description: "Gain X Ritual at the start of your turn.",
+		card_description: "Gain X Ritual at the start of your turn.",
+	},
+	plague: {
+		title: "Plague",
+		icon: noone,
+		description: "Enemies with Siphon take X% additional damage.",
+		card_description: "Enemies with Siphon take X% additional damage.",
+	},
+	ascension: {
+		title: "Ascension",
+		icon: noone,
+		description: "At the start of your turn, draw X extra cards if you have over 13 Ritual.",
+		card_description: "At the start of your turn, draw X extra cards if you have over 13 Ritual.",
+	},
+	self_consumption: {
+		title: "Self Consumption",
+		icon: noone,
+		description: "Gain X more Energy per turn. At the start of your turn, apply Y Siphon to yourself.",
+		card_description: "Gain X more Energy per turn. At the start of your turn, apply Y Siphon to yourself.",
+	},
+	defiled: {
+		title: "Defiled",
+		icon: noone,
+		description: "Whenever you deal unblocked attack damage, apply X Siphon.",
+		card_description: "Whenever you deal unblocked attack damage, apply X Siphon.",
+	},
+	perfect_rite: {
+		title: "Perfect Rite",
+		icon: noone,
+		description: "Ritual no longer decays.",
+		card_description: "Ritual no longer decays.",
+	},
+	psychopomp: {
+		title: "Psychopomp",
+		icon: noone,
+		description: "Whenever you Siphon, draw X card(s).",
+		card_description: "Whenever you Siphon, draw X card(s).",
 	},
 };
 
@@ -151,6 +253,13 @@ intent_descriptions = {
 		icon: spr_push,
 		description: "This enemy intends to move right.",
 	},
+	mystery: { // use this for absorbing conduits/brazier lighting other braziers
+		title: "Unknown",
+		icon: noone,
+		description: "This enemy's intentions are unknown this turn (not attacking).",
+	},
+	// powers from your cards
+	
 };
 
 description_instances = {};

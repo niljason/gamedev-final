@@ -4,8 +4,8 @@ max_hp = 30;
 hp = max_hp;
 
 moveset = [
-	{shuffle_top: {amount: 1, card: a_burn_card}},
-	{shuffle: {amount: 1, card: a_burn_card}},
-	{shuffle: {amount: 1, card: a_burn_card}},
-	{shuffle: {amount: 1, card: a_burn_card}}
+	{cards: {amount: 1, card: a_burn_card, where: "top_draw"}},
+	{cards: {amount: 1, card: a_burn_card, where: "discard"}},
+	{cards: {amount: 1, card: a_burn_card, where: "discard"}},
+	{cards: {amount: 1, card: a_burn_card, where: "discard"}},
 ];

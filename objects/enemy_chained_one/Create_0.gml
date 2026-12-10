@@ -6,7 +6,7 @@ remove_absorb = true
 
 moveset = [
 	{attack: {damage: 10, hits: 2}},
-	{block_souls: 20},
+	{block: 20},
 	{attack: {damage: 4, hits: 8}},
 	{absorb: true}
 ];
@@ -19,8 +19,8 @@ buff_3 = false
 second_phase_moveset = [
 	{
 		attack: {damage: 16, hits: 2}, 
-		shuffle_top: {amount: 1, card: a_burn_card}, 
-		shuffle: {amount: 1, card: a_burn_card}
+		cards: {amount: 1, card: a_burn_card, where: "top_draw"}, 
+		cards: {amount: 1, card: a_burn_card, where: "discard"}
 	},
 	{attack: {damage: 6, hits: 6}},
 	{block: 20,
@@ -65,8 +65,4 @@ function absorb_soul() {
 			return
 		}
 	}
-}
-
-function sunder_block() {
-	obj_player.status_effects.block = floor(obj_player.status_effects.block/2)
 }

@@ -379,6 +379,17 @@ function apply_statuses(_statuses, _target) {
 		if (_statuses[i].targets.player) {
 			_target_status = obj_player.status_effects;
 			var _curr_val = struct_get(_target_status, _status_name);
+			if (_status_name == "flames_of_hell") {
+				with (enemy_guardian_2) {
+					array_shift(moveset)
+					move_index = 0
+				}
+			} else if (_status_name == "freeze") {
+				with (enemy_corrupted_slime) {
+					array_shift(moveset)
+					move_index = 0
+				}
+			}
 			struct_set(_target_status, _status_name, _remove_all ? 0 : _curr_val + _add_val);
 			_applied_siphon = _applied_siphon || (_status_name == "siphon" && _add_val > 0 && !_remove_all);
 		}
@@ -403,6 +414,7 @@ function return_siphon_reactive_cards() {
 		) {
 			array_delete(deck_manager.discard, i, 1);
 			_card.y = deck_manager.hand_y;
+			_card.visible = true;
 			_card.card_original_y = deck_manager.hand_y;
 			_card.target_y = deck_manager.hand_y - global.card_height * 3 / 4;
 			_card.in_hand = true;
@@ -471,7 +483,8 @@ function reset_status() {
 	for (var i = 0; i < array_length(status_names); i++) {
 		struct_set(obj_player.status_effects, status_names[i], 0);
 	}
-	obj_player.flames_of_hell_active = false
+	obj_player.last_turn_vuln = 0
+	obj_player.last_turn_weak = 0
 }
 
 function is_rarity(_list, _rarity) {
