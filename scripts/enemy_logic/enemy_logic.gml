@@ -54,6 +54,16 @@ function update_enemy_pos(idx) {
 	}
 }
 
+function enemy_is_next(_id) {
+	for (var i = 0; i < array_length(global.enemy_instances); i++) {
+		var _enemy = global.enemy_instances[i]
+		if (_enemy.last_action_turn != global.enemy_turn) {
+			return _enemy == _id
+		}
+	}
+	return false
+}
+
 function spawn_enemies() {
 	global.enemy_instances = [];
 
@@ -200,6 +210,12 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 					needs_damage_recalculation = true
 					moveset = base_moveset
 				}
+				break
+			case "block_conduits":
+				give_conduits_block(_value)
+				break
+			case "sunder":
+				sunder_block()
 				break
 		}
 	}

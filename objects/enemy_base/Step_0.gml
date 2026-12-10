@@ -35,7 +35,7 @@ if (needs_damage_recalculation) {
 	}
 }
 
-if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.enemy_turn) {
+if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.enemy_turn && enemy_is_next(id)) {
 	needs_damage_recalculation = true;
 	var _move = moveset[move_index];
 	var _actions = struct_get_names(_move);

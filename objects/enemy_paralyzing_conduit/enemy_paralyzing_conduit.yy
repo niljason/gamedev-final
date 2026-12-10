@@ -1,19 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_boss_placeholder",
+  "%Name":"enemy_paralyzing_conduit",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_boss_placeholder",
+  "name":"enemy_paralyzing_conduit",
   "overriddenProperties":[],
   "parent":{
     "name":"boss",
     "path":"folders/Objects/enemies/boss.yy",
   },
   "parentObjectId":{
-    "name":"enemy_base",
-    "path":"objects/enemy_base/enemy_base.yy",
+    "name":"enemy_conduit_base",
+    "path":"objects/enemy_conduit_base/enemy_conduit_base.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

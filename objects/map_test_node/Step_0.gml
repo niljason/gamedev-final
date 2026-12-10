@@ -7,7 +7,7 @@ visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
 
-	start_combat({test: [enemy_void_portal]});
+	start_combat({test: [enemy_weakening_conduit, enemy_paralyzing_conduit ,enemy_crippling_conduit ,enemy_chained_one]});
 }
 
 time += 0.1;
