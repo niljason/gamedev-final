@@ -7,7 +7,7 @@ visitable();
 
 if (_hover && mouse_check_button_pressed(mb_left)) {
 	global.current_encounter = id;
-	start_event(ENCOUNTER_EVENT.PAIN);
+	start_combat(random_encounter(id));
 }
 
 time += 0.1;
