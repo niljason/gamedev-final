@@ -31,7 +31,7 @@ if (needs_damage_recalculation) {
 		var _key = _keys[i];
 		var _value = struct_get(_next_move, _key);
 		if (_key == "attack") {
-			shown_damage = calculate_enemy_damage(_value); // shown_damage
+			shown_damage = enemy_action_damage(id, _value); // shown_damage
 			break;
 		}
 	}
@@ -52,6 +52,8 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.ene
 	}
 	begin_enemy_action(id, _move, _actions);
 
-	move_index = (move_index + 1) % array_length(moveset);
+	if (object_index != enemy_duelist) {
+		move_index = (move_index + 1) % array_length(moveset);
+	}
 	last_action_turn = global.enemy_turn;
 }

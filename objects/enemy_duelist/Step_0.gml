@@ -3,4 +3,5 @@ if (hp <= 0) {
 		hp = 0;
 	}
 }
+
 event_inherited()

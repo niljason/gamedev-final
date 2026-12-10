@@ -2,6 +2,7 @@ event_inherited();
 
 max_hp = 60;
 hp = max_hp;
+move_index = 3
 
 moveset = [
     {attack: {damage: 20, hits: 1}, push: 3},
