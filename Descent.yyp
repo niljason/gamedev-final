@@ -161,6 +161,7 @@
     {"id":{"name":"s_hells_friend","path":"objects/s_hells_friend/s_hells_friend.yy",},},
     {"id":{"name":"s_phase_through","path":"objects/s_phase_through/s_phase_through.yy",},},
     {"id":{"name":"s_sacrifice_body","path":"objects/s_sacrifice_body/s_sacrifice_body.yy",},},
+	{"id":{"name":"s_soul_snatch","path":"objects/s_soul_snatch/s_soul_snatch.yy",},},
     {"id":{"name":"s_transmute","path":"objects/s_transmute/s_transmute.yy",},},
     {"id":{"name":"skip","path":"objects/skip/skip.yy",},},
     {"id":{"name":"start","path":"objects/start/start.yy",},},

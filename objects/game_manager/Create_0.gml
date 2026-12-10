@@ -72,6 +72,7 @@ var _skills = [
 	a_swallow_soul,
 	s_hells_friend,
 	s_sacrifice_body,
+	s_soul_snatch,
 ]
 
 for(var i = 0; i<array_length(_skills); i++) {
