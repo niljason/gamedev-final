@@ -161,7 +161,7 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 	}
 } else if (_hovered_card != noone and _hovered_card.state != CARD_STATE.TARGETING) {
 	// look at the card effects
-	var _effects = _hovered_card.card_effects;
+	var _effects = get_card_tooltip_effects(_hovered_card.card_effects);
 
 	var _x_direction = 1;
 	if (_hovered_card.x > room_width / 2) {
@@ -217,7 +217,9 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 			for (var j = 0; j < array_length(_effect_names); j++) {
 				if (
 					_effect_names[j] == "attack"
+					|| _effect_names[j] == "attack_all"
 					|| _effect_names[j] == "draw"
+					|| _effect_names[j] == "power"
 					|| _effect_names[j] == "heal"
 					|| _effect_names[j] == "conditional"
 				) {

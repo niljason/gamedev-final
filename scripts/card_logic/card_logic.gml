@@ -20,9 +20,31 @@ function card_affects_enemy(_effects, _target) {
 }
 
 function condition_is_met(_condition, _target) {
+	if (struct_exists(_condition, "player_gained_status")) {
+		if (!instance_exists(obj_player)) {
+			return false;
+		}
+
+		var _status_name = _condition.player_gained_status;
+		var _gains = obj_player.turn_status_gains;
+		return struct_exists(_gains, _status_name)
+			&& struct_get(_gains, _status_name) > 0;
+	}
+
+	if (struct_exists(_condition, "player_has_status")) {
+		if (!instance_exists(obj_player)) {
+			return false;
+		}
+
+		var _status = _condition.player_has_status;
+		return struct_exists(obj_player.status_effects, _status.name)
+			&& struct_get(obj_player.status_effects, _status.name) >= _status.minimum;
+	}
+
 	if (!instance_exists(_target) || _target.hp <= 0) {
 		return false;
 	}
+
 	if (struct_exists(_condition, "target_has_status")) {
 		var _status_name = _condition.target_has_status;
 		return struct_exists(_target.status_effects, _status_name)
@@ -30,6 +52,18 @@ function condition_is_met(_condition, _target) {
 	}
 
 	return false;
+}
+
+function record_player_status_gain(_status_name, _amount) {
+	if (_amount <= 0 || !instance_exists(obj_player)) {
+		return;
+	}
+
+	var _gains = obj_player.turn_status_gains;
+	var _current = struct_exists(_gains, _status_name)
+		? struct_get(_gains, _status_name)
+		: 0;
+	struct_set(_gains, _status_name, _current + _amount);
 }
 
 function resolve_conditional_effects(_effects, _target) {
@@ -50,6 +84,24 @@ function resolve_conditional_effects(_effects, _target) {
 		}
 	}
 	return _resolved_effects;
+}
+
+// Tooltips describe every possible card effect, whether or not its condition
+// is currently met.
+function get_card_tooltip_effects(_effects) {
+	var _tooltip_effects = [];
+	for (var i = 0; i < array_length(_effects); i++) {
+		var _effect = _effects[i];
+		if (struct_exists(_effect, "conditional")) {
+			var _nested_effects = get_card_tooltip_effects(_effect.conditional.effects);
+			for (var j = 0; j < array_length(_nested_effects); j++) {
+				array_push(_tooltip_effects, _nested_effects[j]);
+			}
+		} else {
+			array_push(_tooltip_effects, _effect);
+		}
+	}
+	return _tooltip_effects;
 }
 
 function begin_player_card_action(_card, _effects, _target) {
@@ -117,6 +169,9 @@ function update_player_card_action() {
 			} else {
 				_action.exhaust = resolve_card_effect(_effect, _action.target) || _action.exhaust;
 				_action.effect_index++;
+				if (_key == "shuffle") {
+					_action.phase = "WAIT_FOR_SHUFFLE";
+				}
 			}
 		}
 	} else if (_action.phase == "HIT") {
@@ -131,6 +186,17 @@ function update_player_card_action() {
 			} else {
 				_action.hit_delay = 8;
 			}
+		}
+	} else if (_action.phase == "WAIT_FOR_SHUFFLE") {
+		var _all_enemies_settled = true;
+		for (var i = 0; i < array_length(global.enemy_instances); i++) {
+			if (global.enemy_instances[i].state != ENEMY_STATE.IDLE) {
+				_all_enemies_settled = false;
+				break;
+			}
+		}
+		if (_all_enemies_settled) {
+			_action.phase = "NEXT_EFFECT";
 		}
 	} else if (_action.phase == "RETURN") {
 		obj_player.x = lerp(obj_player.x, _action.start_x, 0.35);
@@ -152,11 +218,15 @@ function resolve_card_effect(_effect, _target) {
 	var _key = struct_get_names(_effect)[0];
 	var _value = struct_get(_effect, _key);
 	switch (_key) {
+		// removed as reaper specific
 		case "heal":
-			heal(_target);
+			heal(_value, _target);
 			break;
 		case "attack":
 			attack(_value, _target);
+			break;
+		case "attack_all":
+			attack_all(_value);
 			break;
 		case "block":
 			gain_block(_value);
@@ -172,6 +242,9 @@ function resolve_card_effect(_effect, _target) {
 			break;
 		case "pull":
 			pull(_value, _target);
+			break;
+		case "shuffle":
+			shuffle_enemies();
 			break;
 		case "exhaust":
 			return true;
@@ -319,6 +392,30 @@ function attack(_base_damage, _target) {
 	}
 }
 
+// consumes siphon only once
+function attack_all(_base_damage) {
+	obj_player.status_effects.siphon = max(0, obj_player.status_effects.siphon - 1);
+
+	for (var i = 0; i < array_length(global.enemy_instances); i++) {
+		var _target = global.enemy_instances[i];
+		if (!instance_exists(_target) || _target.hp <= 0) {
+			continue;
+		}
+
+		var _damage = get_damage_against(_base_damage, _target) * _base_damage.hits;
+		var _enemy_block = _target.status_effects.block;
+		var _remaining_damage = max(0, _damage - _enemy_block);
+		_target.status_effects.block = max(0, _enemy_block - _damage);
+		_target.hp -= _remaining_damage;
+		_target.hit_flash = 5;
+		resolve_unblocked_attack_reward(_base_damage, _remaining_damage);
+
+		if (_target.hp <= 0) {
+			_target.state = ENEMY_STATE.DEAD;
+		}
+	}
+}
+
 function resolve_unblocked_attack_reward(_attack_data, _remaining_damage) {
 	if (_remaining_damage <= 0 || !struct_exists(_attack_data, "next_turn_ritual_on_unblocked")) {
 		return;
@@ -327,11 +424,11 @@ function resolve_unblocked_attack_reward(_attack_data, _remaining_damage) {
 	obj_player.status_effects.next_turn_ritual += _attack_data.next_turn_ritual_on_unblocked;
 }
 
-function heal(_target) {
+function heal(_amount, _target) {
 	if (!instance_exists(_target) || _target.hp <= 0) {
 		return;
 	}
-	obj_player.hp += _target.status_effects.siphon;
+	obj_player.hp += _amount;
 	obj_player.hp = min(obj_player.hp, obj_player.max_hp);
 }
 
@@ -391,6 +488,9 @@ function apply_statuses(_statuses, _target) {
 				}
 			}
 			struct_set(_target_status, _status_name, _remove_all ? 0 : _curr_val + _add_val);
+			if (!_remove_all) {
+				record_player_status_gain(_status_name, _add_val);
+			}
 			_applied_siphon = _applied_siphon || (_status_name == "siphon" && _add_val > 0 && !_remove_all);
 		}
 	}
@@ -476,6 +576,23 @@ function pull(_val, _target) {
 	array_insert(global.enemy_instances, _idx - enemy_passed, _target);
 	array_delete(global.enemy_types, _idx, 1);
 	array_insert(global.enemy_types, _idx - enemy_passed, _type);
+}
+
+function shuffle_enemies() {
+	// snapshot the targets because push() and pull() update the live ordering
+	// like Bloodroot Tree's move, each enemy independently chooses a direction
+	var _enemies = [];
+	var _enemy_count = array_length(global.enemy_instances);
+	array_copy(_enemies, 0, global.enemy_instances, 0, _enemy_count);
+
+	for (var i = 0; i < _enemy_count; i++) {
+		var _amount = irandom_range(2, 3);
+		if (irandom(1)) {
+			push(_amount, _enemies[i]);
+		} else {
+			pull(_amount, _enemies[i]);
+		}
+	}
 }
 
 function reset_status() {

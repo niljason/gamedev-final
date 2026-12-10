@@ -55,6 +55,10 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	array_shuffle_ext(draw);
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
+	// Conditional cards only care about statuses gained during this player turn.
+	obj_player.turn_status_gains = {};
+
+	// decrement statuses
 	with (obj_player) {
 		// if last turn, you had 0 weak/vuln, don't decrement because it just got applied
 		// well the conditional is different, but the logic is the same
@@ -67,6 +71,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		}
 		last_turn_weak = status_effects.weak
 	}
+	// move all cards to the deck so it looks like drawing
+	base_card.x = draw_pile_hud.x;
+	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
 
 	// retain card in hand
 	with(base_player_card) {
@@ -80,10 +87,20 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	: turn_start_draw + obj_player.status_effects.next_turn_draw;
 	
 	obj_player.status_effects.next_turn_draw = 0;
-	obj_player.status_effects.ritual += obj_player.status_effects.next_turn_ritual;
+	
+	// summoners lash
+	var _next_turn_ritual = obj_player.status_effects.next_turn_ritual;
+	obj_player.status_effects.ritual += _next_turn_ritual;
+	record_player_status_gain("ritual", _next_turn_ritual);
 	obj_player.status_effects.next_turn_ritual = 0;
-	draw_cards(_turn_draw_count);
+
+	// solomonic circle (power)
+	var _circle_ritual = obj_player.status_effects.solomonic_circle;
+	obj_player.status_effects.ritual += _circle_ritual;
+	record_player_status_gain("ritual", _circle_ritual);
+
 	obj_player.status_effects.block = 0;
+	draw_cards(_turn_draw_count);
 	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10);
 	energy_count = combat_energy;
 	global.enemy_turn += 1;
@@ -107,20 +124,30 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	// dont discard if freeze -- corrupted slime
 	var _freeze = obj_player.status_effects.freeze == 1
+	var _retained_hand = [];
 	if(!_freeze) {
-		// discard hand (might need more code for retain cards)
+		// discard hand
 		while (array_length(hand) > 0) {
 			var discarded_card = array_pop(hand);
-			if(discarded_card.object_index == a_burn_card) {
-				obj_player.hp -= 2
+			// retain code
+			if (discarded_card.retain) {
+				array_push(_retained_hand, discarded_card);
 			}
-			discarded_card.in_hand = false;
-			discarded_card.visible = false;
-			discarded_card.x = draw_pile_hud.x
-			discarded_card.state = CARD_STATE.DECK
-			array_push(discard, discarded_card);
+			else {
+				if(discarded_card.object_index == a_burn_card) {
+					obj_player.hp -= 2;
+				}
+				discarded_card.in_hand = false;
+				discarded_card.visible = false;
+				discarded_card.x = draw_pile_hud.x
+				discarded_card.state = CARD_STATE.DECK
+				array_push(discard, discarded_card);
+			}
 		}
 	}
+	hand = _retained_hand;
+	hand_needs_reposition = true;
+
 	global.game_state = GAME_STATE.ENEMY_TURN;
 } else if (global.game_state == GAME_STATE.END_BATTLE) {
 	if (reward_state == REWARD_STATE.CARD1 || reward_state == REWARD_STATE.CARD2) {

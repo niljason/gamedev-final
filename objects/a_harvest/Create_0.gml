@@ -20,7 +20,9 @@ card_effects = [
 
 before_card_effects = function(_target) {
 	if (instance_exists(_target) && _target.hp > 0) {
-		obj_player.status_effects.ritual += _target.status_effects.siphon;
+		var _ritual_gained = _target.status_effects.siphon;
+		obj_player.status_effects.ritual += _ritual_gained;
+		record_player_status_gain("ritual", _ritual_gained);
 	}
 };
 
