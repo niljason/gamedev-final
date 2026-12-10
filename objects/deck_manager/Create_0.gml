@@ -53,6 +53,7 @@ exhaust = [];
 hand_needs_reposition = false;
 hand_y = room_height;
 turn_start_draw = 5;
+// for now hand just draw 5 from draw and removes those from the draw
 
 base_energy = 3;
 combat_energy = base_energy;
@@ -122,9 +123,7 @@ function draw_cards(num_cards) {
 
 		// we can always determine where the y of the card is supposed to be
 		var next_card = array_pop(draw);
-		next_card.x = draw_pile_hud.x
 		next_card.y = hand_y;
-		
 		next_card.card_original_y = hand_y;
 		next_card.target_y = hand_y - global.card_height * 3 / 4;
 		next_card.in_hand = true;
@@ -155,6 +154,15 @@ function replace_deck_with_op_cards() {
 		a_oneshot_test,
 		a_oneshot_test,
 		a_oneshot_test,
+		a_ghastly_haunt,
+		a_summon,
+		s_hells_friend,
+		a_drain,
+		a_drain,
+		a_draw_test,
+		a_draw_test,
+		a_draw_test,
+		a_draw_test,
 		a_invulnerable_test,
 		a_draw_test,
 	];
