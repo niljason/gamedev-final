@@ -8,7 +8,7 @@ hud_x = display_get_gui_width() / 2 + gui_x_offset;
 hud_y = display_get_gui_height() / 2 + gui_y_offset;
 
 if (global.event_ending) {
-	if (!cards_shuffling()) {
+	if (!is_shuffling()) {
 		end_event()
 	}
 	exit

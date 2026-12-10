@@ -30,6 +30,11 @@ if (shuffling) {
 	var _x = _pile.hud_x
 	var _y = _pile.hud_y
 	
+	if (to_where == "deck") {
+		_x = display_get_gui_width() - deck_hud.gui_right_margin
+		_y = deck_hud.gui_top_margin
+	}
+	
 	x = lerp(x, _x, 0.10)
 	y = lerp(y, _y, 0.10)
 
@@ -50,17 +55,21 @@ if (shuffling) {
 				break
 			case "deck": 
 				add_card(id)
-				visible = false
-				x = deck_hud.x
-				y = -200
 				break
 		}
+		
 		shuffling = false
+		visible = false
+		hovered = false
+		in_hand = false
+		state = CARD_STATE.DECK
 	}
+	
+	
 	exit
 }
 
-event_inherited()	
+
 
 if (!visible) {
 	return;
