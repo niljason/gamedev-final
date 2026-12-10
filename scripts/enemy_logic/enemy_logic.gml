@@ -186,7 +186,11 @@ function enemy_action_damage(_actor, _value) {
 	if (obj_player.status_effects.vulnerable > 0) {
 		_damage *= _vulnerable_mult;
 	}
+	if (_actor.status_effects.sharpen > 0) {
+		_damage *= 1 + _actor.status_effects.sharpen/100
+	}
 	return floor(_damage);
+	
 }
 
 function resolve_enemy_non_attack(_actor, _name, _value) {
@@ -276,12 +280,18 @@ function update_enemy_action() {
 		var _value = struct_get(_action.move, _name);
 		if (_name == "attack") {
 			_action.damage = enemy_action_damage(_action.actor, _value);
+			print("attack: dmg " + string(_action.damage)
+			+ " | player vuln " + string(obj_player.status_effects.vulnerable)
+			+ " | sharpen " + string(_action.actor.status_effects.sharpen)
+			+ " | player block " + string(obj_player.status_effects.block))
 			_action.hits = _value.hits;
 			_action.hit_index = 0;
 			_action.hit_delay = 0;
 			if (_action.actor.status_effects.siphon > 0) {
 				_action.actor.status_effects.siphon -= 1;
 			}
+			_action.actor.status_effects.sharpen = 0
+			_action.actor.needs_damage_recalculation = true
 			// reposition may have occurred earlier in this move, so dash and
 			// return from the actor's current slot rather than the action's start.
 			_action.start_x = _action.actor.x;
@@ -454,6 +464,9 @@ function calculate_enemy_damage(_value) {
 	if (instance_exists(obj_player) && obj_player.status_effects.vulnerable > 0) {
 		_damage *= vulnerable_mult;
 	}
+	if (status_effects.sharpen > 0) {
+		_damage *= 1 + status_effects.sharpen/100
+	}
 	_damage = floor(_damage);
 	return _damage;
 }
@@ -464,7 +477,7 @@ function reset_enemy_status() {
 		var _enemy = global.enemy_instances[i]
 		var status_names = struct_get_names(_enemy.status_effects);
 		for (var j = 0; j < array_length(status_names); j++) {
-			struct_set(status_effects, status_names[j], 0);
+			struct_set(_enemy.status_effects, status_names[j], 0);
 		}
 	}
 }

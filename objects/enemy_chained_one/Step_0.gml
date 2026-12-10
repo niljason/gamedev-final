@@ -6,6 +6,10 @@ if (instance_number(enemy_soul_base) == 0 and remove_absorb) {
 if (hp <= 0 and phase == 0) {
 	reset_enemy_status()
 	
+	with(enemy_soul_base) {
+		hp = 0	
+	}
+	
 	phase = 1
 	state = ENEMY_STATE.IDLE
 	moveset = second_phase_moveset
