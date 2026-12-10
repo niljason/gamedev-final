@@ -118,11 +118,13 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 } else if (global.game_state == GAME_STATE.END_TURN) {
 	// reset selected card state since old card can be in discard
 	global.selected_card = undefined;
-	// decrement ritual
+	// decrement ritual unless Perfect Rite is active
 	with (obj_player) {
-		var _ritual = status_effects.ritual - 10;
-		if (_ritual > 0) {
-			status_effects.ritual = 10 + floor(_ritual * 0.75);
+		if (status_effects.perfect_rite <= 0) {
+			var _ritual = status_effects.ritual - 10;
+			if (_ritual > 0) {
+				status_effects.ritual = 10 + floor(_ritual * 0.75);
+			}
 		}
 	}
 	
