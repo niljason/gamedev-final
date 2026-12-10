@@ -21,7 +21,9 @@ function end_combat() {
 	global.target_enemy = undefined;
 	
 	with (base_junk_card) {
-		instance_destroy()
+		if (temporary) {
+			instance_destroy()
+		}
 	}
 
 	with (deck_manager) {

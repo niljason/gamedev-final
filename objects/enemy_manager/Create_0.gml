@@ -19,6 +19,7 @@ enum ENCOUNTER_EVENT {
 }
 
 global.event = ENCOUNTER_EVENT.NONE;
+global.event_ending = false
 global.enemy_types = [];
 global.enemy_instances = [];
 

@@ -1,5 +1,5 @@
-if (!in_hand && !in_card_reward) {
-	return;
+if (!in_hand && !in_card_reward && !shuffling) {
+	return
 }
 
 if (is_undefined(targets_single_enemy)) {

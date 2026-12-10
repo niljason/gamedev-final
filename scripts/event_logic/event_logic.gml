@@ -37,11 +37,11 @@ function accept_handling() {
 				hp += _heal;
 			}
 			
-			// shuffle a junk into deck
-			
+			shuffle_cards_into_deck([a_junk_card])
 			break
 		case ENCOUNTER_EVENT.GAMBLE:
-			// shuffle 3 random cards from standard selection
+			shuffle_cards_into_deck(reward_selection([60, 30, 10]))
+			global.event_ending = true
 			break
 		
 	}
@@ -49,10 +49,12 @@ function accept_handling() {
 
 function start_event(_event) {
 	global.game_state = GAME_STATE.END_BATTLE;
+	global.event_ending = false
 	global.event = _event;
 }
 
 function end_event() {
+	global.event_ending = false
 	global.event = ENCOUNTER_EVENT.NONE;
 	global.game_state = GAME_STATE.MAP;
 
@@ -60,3 +62,29 @@ function end_event() {
 		y = ystart;
 	}
 }
+
+function shuffle_cards_into_deck(_card_types) {
+	var _count = array_length(_card_types)
+	var _offset = 300
+	var _start_x = room_width / 2 - _offset * (_count - 1) / 2
+
+	for (var i = 0; i < _count; i++) {
+		var _card = instance_create_depth(_start_x + _offset * i, room_height / 2, -100, _card_types[i])
+		_card.state = CARD_STATE.DECK
+		_card.visible = true
+		_card.shuffling = true
+		_card.shuffle_wait = 45 + i * 16
+		_card.to_where = "deck"
+	}
+}
+
+function is_shuffling() {
+	var _shuffling = false
+	with (base_card) {
+		if (shuffling) {
+			_shuffling = true
+		}
+	}
+	return _shuffling
+}
+
