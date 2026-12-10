@@ -4,7 +4,7 @@ global.card_offset = -64;
 global.input_locked = false;
 global.current_encounter = undefined;
 
-// Combat-only aura effects from enemies and player powers.
+// Combat-only enemy aura effects.
 global.power_effects = {};
 
 map_built = false
@@ -78,6 +78,14 @@ for(var i = 0; i<array_length(_skills); i++) {
 	asset_add_tags(_skills[i], "skill", asset_object)
 }
 
+var _powers = [
+	p_solomonic_circle,
+]
+
+for(var i = 0; i<array_length(_powers); i++) {
+	asset_add_tags(_powers[i], "power", asset_object)
+}
+
 // just gonna leave the tests as manuals
 asset_add_tags(a_pull_test, "attack", asset_object)
 asset_add_tags(a_push_test, "attack", asset_object)
@@ -88,7 +96,6 @@ asset_add_tags(a_ritual_test, "skill", asset_object)
 asset_add_tags(a_siphon_test, "skill", asset_object)
 asset_add_tags(a_strength_test, "skill", asset_object)
 asset_add_tags(a_weak_test, "skill", asset_object)
-// Add future power cards to the power tag list here.
 
 scroll_vel = 0
 scroll_accel = 16

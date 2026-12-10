@@ -234,9 +234,6 @@ function resolve_card_effect(_effect, _target) {
 		case "draw":
 			draw_from_deck(_value);
 			break;
-		case "power":
-			activate_combat_power(_value);
-			break;
 		case "statuses":
 			apply_statuses(_value, _target);
 			break;

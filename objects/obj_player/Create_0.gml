@@ -11,6 +11,7 @@ status_effects = {
 	siphon: 0,
 	weak: 0,
 	ritual: 0,
+	solomonic_circle: 0,
 	next_turn_draw: 0,
 	next_turn_ritual: 0,
 	// unimplemented/untested stuff
