@@ -20,7 +20,7 @@ card_effects = [
 	{exhaust: true},
 ];
 
-text = "At the start of your turn, draw 2 extra cards if you have over 13 Ritual. Exhaust.";
+text = "At the start of your turn, draw 2 extra cards if you at least 13 Ritual. Exhaust.";
 base_text = text;
 
 apply_upgrade = function() {
