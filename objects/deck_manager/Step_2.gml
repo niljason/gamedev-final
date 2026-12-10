@@ -83,8 +83,12 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	
 	var _freeze = obj_player.status_effects.freeze == 1
-	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
-	: turn_start_draw + obj_player.status_effects.next_turn_draw;
+	var _ascension_draw = (
+		obj_player.status_effects.ascension > 0
+		&& obj_player.status_effects.ritual > 13
+	) ? obj_player.status_effects.ascension : 0;
+	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw + _ascension_draw
+	: turn_start_draw + obj_player.status_effects.next_turn_draw + _ascension_draw;
 	
 	obj_player.status_effects.next_turn_draw = 0;
 	
