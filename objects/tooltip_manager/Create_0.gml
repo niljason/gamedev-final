@@ -49,7 +49,7 @@ descriptions = {
 		description: "Attack damage increases by 1 for every 2 block you have.",
 		card_description: "Attack damage increases by 1 for every 2 block you have.",
 	},
-	injured_soul_power: {
+	vital: {
 		title: "Vital",
 		icon: noone,
 		description: "Whenever you play a card, gain 1 block.",
