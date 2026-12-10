@@ -3,7 +3,6 @@ if (global.game_state == GAME_STATE.MAP || global.game_state == GAME_STATE.END_B
 	exit;
 }
 
-var _viewer = instance_find(pile_viewer, 0);
 if (global.input_locked) {
 	hovered = false;
 	exit;
@@ -17,5 +16,5 @@ if (
 	&& instance_exists(_viewer)
 	&& !_viewer.is_open
 ) {
-	_viewer.open_pile(pile_key, pile_label);
+	pile_viewer.open_pile(pile_key, pile_label);
 }

@@ -12,6 +12,10 @@ scroll_target_y = 0;
 scroll_step = 64;
 scroll_smoothing = 0.2;
 
+top_deck = false
+num_cards = 0
+selection = false
+
 function open_pile(_pile_key, _pile_label) {
 	is_open = true;
 	global.input_locked = true; // switch it
@@ -21,6 +25,7 @@ function open_pile(_pile_key, _pile_label) {
 	scroll_target_y = 0;
 }
 
+// sorts alphabetically
 function pile_sorter(current, next) {
 	if (current.name > next.name) {
 		return 1;
@@ -53,8 +58,48 @@ function get_pile_cards() {
 			return; // implement later
 	}
 	var len = array_length(cards);
+	if (top_deck) {
+		len = array_length(num_cards)
+	}
 	var sorted = array_create(len);
-	array_copy(sorted, 0, cards, 0, len);
-	array_sort(sorted, pile_sorter);
+	if (top_deck) { // for peek
+		array_copy(sorted, 0, cards, len - num_cards, len)
+		// displays cards in draw order
+		sorted = array_reverse(sorted)
+	} else {
+		array_copy(sorted, 0, cards, 0, len);
+		array_sort(sorted, pile_sorter);
+	}
+	for (var i = 0; i < array_length(sorted); i++) {
+		if (selection) {
+			sorted[i].state = CARD_STATE.SELECTION
+		}
+		var _card_width = global.card_width;
+		var _card_height = global.card_height;
+		var _header_height = header_line_height * 3;
+		var _grid_width = 
+			cards_per_row * _card_width
+			+ (cards_per_row - 1) * global.card_offset * 0.75;
+		var _grid_left = display_get_gui_width() / 2 - _grid_width / 2;
+		var _grid_top = viewer_margin + _header_height;
+		var _grid_bottom = display_get_gui_height() - viewer_margin;
+		var _card = sorted[i];
+		var _row = floor(i / cards_per_row);
+		if (!instance_exists(_card)) {
+			continue;
+		}
+
+		var _column = i % cards_per_row;
+		var _x =
+			_grid_left
+			+ _card_width / 2
+			+ _column * (_card_width + global.card_offset * 0.75);
+		var _y = _grid_top + _card_height / 2 + _row * (_card_height + row_gap) - scroll_y;
+			_card.x = _x
+			_card.y = _y
+	}
+	
+
+	// set the positions of all the cards in sorted
 	return sorted;
 }

@@ -3,9 +3,11 @@ if (!is_open) {
 	exit;
 }
 
-var _cards = get_pile_cards();
 
-if (keyboard_check_pressed(vk_escape)) {
+if (keyboard_check_pressed(vk_escape) and !selection) {
+	top_deck = false
+	num_cards = 0
+	selection = false
 	is_open = false;
 	new_open = true;
 	for (var i = 0; i < array_length(_cards); i++) {

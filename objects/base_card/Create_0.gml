@@ -26,6 +26,7 @@ enum CARD_STATE {
 	DECK, // in any piles or viewing deck
 	HAND,
 	TARGETING,
+	SELECTION,
 }
 
 state = CARD_STATE.DECK
