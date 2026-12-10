@@ -21,6 +21,4 @@ status_effects = {
 	vital: 0
 };
 
-weak_at_enemy_turn_start = 0
-vulnerable_at_enemy_turn_start = 0
 flames_of_hell_active = false

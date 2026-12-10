@@ -88,19 +88,14 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	energy_count = combat_energy;
 	global.enemy_turn += 1;
 	global.enemy_actions_remaining = instance_number(enemy_base);
-	
-	with (enemy_base) {
-		needs_damage_recalculation = true;
-	}
-	
 	global.game_state = GAME_STATE.PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.END_TURN) {
 	// reset selected card state since old card can be in discard
 	global.selected_card = undefined;
 	
 	with (obj_player) {
-		weak_at_enemy_turn_start = status_effects.weak;
-		vulnerable_at_enemy_turn_start = status_effects.vulnerable;
+		status_effects.weak = max(0, status_effects.weak - 1);
+		status_effects.vulnerable = max(0, status_effects.vulnerable - 1);
 	}
 	
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
