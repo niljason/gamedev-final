@@ -59,10 +59,6 @@ base_energy = 3;
 combat_energy = base_energy;
 energy_count = base_energy;
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin
 enum GAME_STATE {
 	MAP,
 	START_BATTLE,
