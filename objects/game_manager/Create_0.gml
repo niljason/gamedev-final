@@ -2,7 +2,10 @@ global.card_width = 256;
 global.card_height = 256;
 global.card_offset = -64;
 global.input_locked = false;
-global.current_encounter = undefined
+global.current_encounter = undefined;
+
+// Combat-only enemy aura effects.
+global.power_effects = {};
 
 map_built = false
 
@@ -41,6 +44,7 @@ var _attacks = [
 	a_intimidating_strike,
 	a_lick,
 	a_miasma,
+	a_overwhelming_power,
 	a_possess,
 	a_purge,
 	a_sacrifice,
@@ -68,10 +72,22 @@ var _skills = [
 	a_spook,
 	a_summon,
 	a_swallow_soul,
+	s_hells_friend,
+	s_remove_impurities,
+	s_sacrifice_body,
+	s_soul_snatch,
 ]
 
 for(var i = 0; i<array_length(_skills); i++) {
 	asset_add_tags(_skills[i], "skill", asset_object)
+}
+
+var _powers = [
+	p_solomonic_circle,
+]
+
+for(var i = 0; i<array_length(_powers); i++) {
+	asset_add_tags(_powers[i], "power", asset_object)
 }
 
 // just gonna leave the tests as manuals
@@ -84,7 +100,6 @@ asset_add_tags(a_ritual_test, "skill", asset_object)
 asset_add_tags(a_siphon_test, "skill", asset_object)
 asset_add_tags(a_strength_test, "skill", asset_object)
 asset_add_tags(a_weak_test, "skill", asset_object)
-// no powers yet lol
 
 scroll_vel = 0
 scroll_accel = 16

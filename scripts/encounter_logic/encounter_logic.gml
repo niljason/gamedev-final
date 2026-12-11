@@ -5,6 +5,7 @@ function start_combat(_encounter) {
 	}
 
 	global.enemy_types = struct_get(_encounter, _key[0]);
+	global.power_effects = {};
 	global.game_state = GAME_STATE.START_BATTLE;
 
 	if (
@@ -17,6 +18,7 @@ function start_combat(_encounter) {
 }
 
 function end_combat() {
+	global.power_effects = {};
 	global.game_state = GAME_STATE.END_BATTLE;
 	global.target_enemy = undefined;
 	
