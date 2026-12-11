@@ -107,6 +107,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	var _self_consumption_siphon = obj_player.status_effects.self_consumption_siphon;
 	obj_player.status_effects.siphon += _self_consumption_siphon;
 	record_player_status_gain("siphon", _self_consumption_siphon);
+	if (_self_consumption_siphon > 0) {
+		return_siphon_reactive_cards();
+	}
 
 	obj_player.status_effects.block = 0;
 	draw_cards(_turn_draw_count);
