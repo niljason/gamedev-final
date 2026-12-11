@@ -67,12 +67,6 @@ descriptions = {
 		description: "Gain 1 more Energy per turn for every 10 Ritual you have. If Ritual is over 10, lose 25% of any excess (X) at the end of your turn.",
 		card_description: "Gain 1 more Energy per turn for every 10 Ritual you have. If Ritual is over 10, lose 25% of any excess at the end of your turn.",
 	},
-	solomonic_circle: {
-		title: "Solomonic Circle",
-		icon: spr_ritual,
-		description: "Gain X Ritual at the start of each turn. Removed when combat ends.",
-		card_description: "Gains Ritual at the start of each turn for the rest of combat.",
-	},
 	next_turn_draw: {
 		title: "Next-turn Draw",
 		icon: spr_draw_icon,
@@ -198,6 +192,12 @@ descriptions = {
 		icon: noone,
 		description: "Whenever you deal unblocked attack damage, apply X Siphon.",
 		card_description: "Whenever you deal unblocked attack damage, apply X Siphon.",
+	},
+	die: {
+		title: "Die",
+		icon: noone,
+		description: "At the end of X turn(s), set your HP to 0.",
+		card_description: "At the end of the countdown, set your HP to 0.",
 	},
 	perfect_rite: {
 		title: "Perfect Rite",

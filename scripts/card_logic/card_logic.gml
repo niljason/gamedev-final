@@ -235,7 +235,7 @@ function resolve_card_effect(_effect, _target) {
 			draw_from_deck(_value);
 			break;
 		case "statuses":
-			apply_statuses(_value, _target);
+			apply_statuses(_value, _target, true);
 			break;
 		case "push":
 			push(_value, _target);
@@ -298,7 +298,7 @@ function resolve_player_attack_hit(_action) {
 	var _remaining_damage = max(0, _action.damage - _enemy_block);
 	_action.target.status_effects.block = max(0, _enemy_block - _action.damage);
 	_action.target.hp -= _remaining_damage;
-	resolve_unblocked_attack_reward(_action.attack_data, _remaining_damage);
+	resolve_unblocked_attack_reward(_action.attack_data, _remaining_damage, _action.target);
 	_action.target.hit_flash = 5;
 	if (_action.target.hp <= 0) {
 		_action.target.state = ENEMY_STATE.DEAD;
@@ -362,6 +362,9 @@ function get_damage_against(_base_damage, _target) {
 	if (_target.status_effects.vulnerable > 0) {
 		_damage *= vulnerable_mult;
 	}
+	if (_target.status_effects.siphon > 0 && _status.plague > 0) {
+		_damage *= 1 + _status.plague / 100;
+	}
 
 	_damage *= 1 - dmg_falloff * _idx;
 
@@ -385,7 +388,7 @@ function attack(_base_damage, _target) {
 	} else {
 		_target.hp -= _damage;
 	}
-	resolve_unblocked_attack_reward(_base_damage, _remaining_damage);
+	resolve_unblocked_attack_reward(_base_damage, _remaining_damage, _target);
 
 	if (_target.hp <= 0) {
 		_target.state = ENEMY_STATE.DEAD;
@@ -408,7 +411,7 @@ function attack_all(_base_damage) {
 		_target.status_effects.block = max(0, _enemy_block - _damage);
 		_target.hp -= _remaining_damage;
 		_target.hit_flash = 5;
-		resolve_unblocked_attack_reward(_base_damage, _remaining_damage);
+		resolve_unblocked_attack_reward(_base_damage, _remaining_damage, _target);
 
 		if (_target.hp <= 0) {
 			_target.state = ENEMY_STATE.DEAD;
@@ -416,12 +419,24 @@ function attack_all(_base_damage) {
 	}
 }
 
-function resolve_unblocked_attack_reward(_attack_data, _remaining_damage) {
-	if (_remaining_damage <= 0 || !struct_exists(_attack_data, "next_turn_ritual_on_unblocked")) {
+function resolve_unblocked_attack_reward(_attack_data, _remaining_damage, _target) {
+	if (_remaining_damage <= 0) {
 		return;
 	}
 
-	obj_player.status_effects.next_turn_ritual += _attack_data.next_turn_ritual_on_unblocked;
+	if (
+		obj_player.status_effects.defiled > 0
+		&& instance_exists(_target)
+		&& _target.hp > 0
+	) {
+		_target.status_effects.siphon += obj_player.status_effects.defiled;
+		_target.needs_damage_recalculation = true;
+		trigger_siphon_reactive_cards();
+	}
+
+	if (struct_exists(_attack_data, "next_turn_ritual_on_unblocked")) {
+		obj_player.status_effects.next_turn_ritual += _attack_data.next_turn_ritual_on_unblocked;
+	}
 }
 
 function heal(_amount, _target) {
@@ -442,7 +457,7 @@ function draw_from_deck(num_cards) {
 	}
 }
 
-function apply_statuses(_statuses, _target) {
+function apply_statuses(_statuses, _target, _player_applied) {
 	var _applied_siphon = false;
 	for (var i = 0; i < array_length(_statuses); i++) {
 		var _status_name = _statuses[i].name;
@@ -496,12 +511,12 @@ function apply_statuses(_statuses, _target) {
 		}
 	}
 
-	if (_applied_siphon) {
-		return_siphon_reactive_cards();
+	if (_player_applied && _applied_siphon) {
+		trigger_siphon_reactive_cards();
 	}
 }
 
-function return_siphon_reactive_cards() {
+function trigger_siphon_reactive_cards() {
 	if (!instance_exists(deck_manager)) {
 		return;
 	}
@@ -514,14 +529,21 @@ function return_siphon_reactive_cards() {
 			&& _card.return_to_hand_on_siphon
 		) {
 			array_delete(deck_manager.discard, i, 1);
+			_card.x = draw_pile_hud.x;
 			_card.y = deck_manager.hand_y;
+			_card.card_original_x = draw_pile_hud.x;
 			_card.visible = true;
 			_card.card_original_y = deck_manager.hand_y;
 			_card.target_y = deck_manager.hand_y - global.card_height * 3 / 4;
 			_card.in_hand = true;
+			_card.state = CARD_STATE.HAND;
 			array_push(deck_manager.hand, _card);
 			deck_manager.hand_needs_reposition = true;
 		}
+	}
+
+	if (obj_player.status_effects.psychopomp > 0) {
+		draw_from_deck(obj_player.status_effects.psychopomp);
 	}
 }
 
