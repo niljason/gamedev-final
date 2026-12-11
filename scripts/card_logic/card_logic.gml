@@ -265,6 +265,11 @@ function finish_card_play(id, _exhaust) {
 		if( _s.vital > 0) {
 			_s.block += _s.vital
 		}
+		
+		// black scale
+		if( _s.black_scale > 0 and asset_has_tags(id.object_index, "attack", asset_object)) {
+			_s.block += 1
+		}
 	}
 
 	if (_exhaust || _flames) {
