@@ -150,10 +150,27 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	global.game_state = GAME_STATE.ENEMY_TURN;
 } else if (global.game_state == GAME_STATE.END_BATTLE) {
-	if (reward_state == REWARD_STATE.CARD1 || reward_state == REWARD_STATE.CARD2) {
-		reward_state = REWARD_STATE.NONE;
-		reward_count++;
-		handle_card_selection(reward_combat());
+	if (reward_state != REWARD_STATE.NONE) {
+		var _state = reward_state
+		reward_state = REWARD_STATE.NONE
+		reward_count++
+
+		switch (global.combat_reward) {
+			case ENCOUNTER_REWARD.STANDARD:
+				handle_card_selection(reward_combat())
+				break
+			case ENCOUNTER_REWARD.ELITE:
+				if (_state == REWARD_STATE.REWARD_3) {
+					handle_trinket_selection()
+				} else {
+					handle_card_selection(reward_combat())
+				}
+				break
+			case ENCOUNTER_REWARD.ELITE_EVENT:
+				// pain event
+				handle_trinket_selection()
+				break
+		}
 	}
 }
 
