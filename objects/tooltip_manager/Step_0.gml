@@ -222,6 +222,7 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 					|| _effect_names[j] == "power"
 					|| _effect_names[j] == "heal"
 					|| _effect_names[j] == "conditional"
+					|| _effect_names[j] == "view_pile"
 				) {
 					continue;
 				}

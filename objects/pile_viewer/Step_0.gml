@@ -33,7 +33,6 @@ if (selection) {
 	if (selected_cards == num_selected_cards) {
 		array_foreach(_cards, function(card, index) {
 			if (card.selected) {
-				card.selected = false
 				card_callback(card)
 			}
 		})

@@ -16,6 +16,7 @@ for (var i = 0; i < 4; i++) {
 for (var i = 0; i < 4; i++) {
 	// tetsing
 	// teto???
+	add_base_deck_card(s_peek)
 	add_base_deck_card(a_block)
 	/*
 	var _reaper = instance_create_depth(_deckx, -200, 0, a_reaper);

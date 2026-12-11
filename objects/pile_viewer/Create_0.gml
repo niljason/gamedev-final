@@ -75,12 +75,18 @@ function get_pile_cards() {
 	}
 	var len = array_length(cards);
 	if (top_deck) {
-		len = array_length(viewed_cards)
+		viewed_cards = min(viewed_cards, len)
+		num_selected_cards = min(num_selected_cards, len)
+		if (num_selected_cards == 0) {
+			exit_pile()
+			return
+		}
 	}
-	var sorted = array_create(len);
+	var sorted_array_length = top_deck ? viewed_cards : len;
+	var sorted = array_create(sorted_array_length);
 	if (top_deck) { // for peek
 		// copies the last 3 cards to the sorted array, which are the top 3 cards in draw
-		array_copy(sorted, 0, cards, len - viewed_cards, len)
+		array_copy(sorted, 0, cards, len - viewed_cards, viewed_cards)
 		// displays cards in draw order
 		sorted = array_reverse(sorted)
 	} else {
@@ -132,8 +138,12 @@ function exit_pile() {
 	for (var i = 0; i < array_length(_cards); i++) {
 		var _card = _cards[i];
 		if (instance_exists(_cards[i])) {
-			_card.x = draw_pile_hud.x
-			_card.visible = false
+			if (_card.selected) { // if the card was selected, don't do anything more with it other than deselecting
+				_card.selected = false
+			} else { // make the other cards invisible again
+				_card.x = draw_pile_hud.x
+				_card.visible = false
+			}
 		}
 	}
 }

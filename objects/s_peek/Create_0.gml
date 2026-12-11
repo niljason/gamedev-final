@@ -25,7 +25,16 @@ card_effects = [
 								break
 							}
 						}
-						array_push(deck_manager.hand, card)
+						with (deck_manager) {
+							card.y = hand_y;
+							card.card_original_y = hand_y;
+							card.target_y = hand_y - global.card_height * 3 / 4;
+							card.in_hand = true;
+							card.state = CARD_STATE.HAND
+							card.visible = true
+							array_push(hand, card);
+							hand_needs_reposition = true;
+						}
 					}
 				}
 			}
