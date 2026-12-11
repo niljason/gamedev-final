@@ -23,7 +23,9 @@ function end_combat() {
 	global.target_enemy = undefined;
 	
 	with (base_junk_card) {
-		instance_destroy()
+		if (temporary) {
+			instance_destroy()
+		}
 	}
 
 	with (deck_manager) {
@@ -37,7 +39,7 @@ function end_combat() {
 		hand = [];
 		discard = [];
 		exhaust = [];
-		reward_state = REWARD_STATE.CARD1;
+		reward_state = REWARD_STATE.REWARD_1;
 	}
 
 	reset_status();
@@ -49,6 +51,7 @@ function end_combat() {
 }
 
 function reward_combat() {
+	print(global.combat_reward)
 	var _standard_odds = [60, 30, 10];
 	var _elite_odds = [40, 40, 20];
 
@@ -57,6 +60,9 @@ function reward_combat() {
 			return reward_selection(_standard_odds);
 		case ENCOUNTER_REWARD.ELITE:
 			return reward_selection(_elite_odds);
+		case ENCOUNTER_REWARD.ELITE_EVENT:
+			// pain event returns no cards --> here for formality
+			return []
 		case ENCOUNTER_REWARD.BOSS:
 			print("end game");
 			return [];
@@ -110,7 +116,13 @@ function get_rarity_pool(_rarity) {
 
 function random_encounter(_id) {
 	if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EVENT) {
-		return irandom_range(1, ENCOUNTER_EVENT.COUNT - 1);
+		while(true) {
+			var _event = irandom_range(1, ENCOUNTER_EVENT.COUNT - 1)
+			if(_event == ENCOUNTER_EVENT.PAIN and array_length(global.trinket_pool)<2) {
+				continue
+			}
+			return _event
+		}
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EASY) {
 		global.combat_reward = ENCOUNTER_REWARD.STANDARD;
 		return array_pop(global.easy_encounter)

@@ -36,5 +36,6 @@ status_effects = {
 	vital: 0
 };
 
+trinkets = []
 // track status gains here
 turn_status_gains = {};
