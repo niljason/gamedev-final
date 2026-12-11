@@ -211,8 +211,13 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			}
 			else {
 				if(discarded_card.object_index == a_burn_card) {
-					obj_player.hp -= 2;
+					var _burn_damage = 2
+					var _blocked = min(obj_player.status_effects.block, _burn_damage)
+					obj_player.status_effects.block -= _blocked
+					obj_player.hp -= _burn_damage - _blocked
+					obj_player.hit_flash = 5
 				}
+				
 				discarded_card.in_hand = false;
 				discarded_card.visible = false;
 				discarded_card.x = draw_pile_hud.x
