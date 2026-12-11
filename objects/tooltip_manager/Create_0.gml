@@ -165,7 +165,7 @@ descriptions = {
 	},
 	solomonic_circle: {
 		title: "Solomonic Circle",
-		icon: noone,
+		icon: spr_solomonic_circle,
 		description: "Gain X Ritual at the start of your turn.",
 		card_description: "Gain X Ritual at the start of your turn.",
 	},
