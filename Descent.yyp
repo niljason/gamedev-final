@@ -166,6 +166,7 @@
     {"id":{"name":"p_ascension","path":"objects/p_ascension/p_ascension.yy",},},
     {"id":{"name":"p_perfect_rite","path":"objects/p_perfect_rite/p_perfect_rite.yy",},},
     {"id":{"name":"p_plague","path":"objects/p_plague/p_plague.yy",},},
+    {"id":{"name":"p_psychopomp","path":"objects/p_psychopomp/p_psychopomp.yy",},},
     {"id":{"name":"p_self_consumption","path":"objects/p_self_consumption/p_self_consumption.yy",},},
     {"id":{"name":"p_solomonic_circle","path":"objects/p_solomonic_circle/p_solomonic_circle.yy",},},
     {"id":{"name":"pile_hud","path":"objects/pile_hud/pile_hud.yy",},},

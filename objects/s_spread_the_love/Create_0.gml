@@ -27,7 +27,7 @@ before_card_effects = function(_target) {
 		}
 	}
 
-	return_siphon_reactive_cards();
+	trigger_siphon_reactive_cards();
 };
 
 text = "Apply 3 Siphon. Apply Siphon on all other enemies equal to the Siphon on the target. Exhaust.";

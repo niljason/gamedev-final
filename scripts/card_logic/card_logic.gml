@@ -499,11 +499,11 @@ function apply_statuses(_statuses, _target) {
 	}
 
 	if (_applied_siphon) {
-		return_siphon_reactive_cards();
+		trigger_siphon_reactive_cards();
 	}
 }
 
-function return_siphon_reactive_cards() {
+function trigger_siphon_reactive_cards() {
 	if (!instance_exists(deck_manager)) {
 		return;
 	}
@@ -524,6 +524,10 @@ function return_siphon_reactive_cards() {
 			array_push(deck_manager.hand, _card);
 			deck_manager.hand_needs_reposition = true;
 		}
+	}
+
+	if (obj_player.status_effects.psychopomp > 0) {
+		draw_from_deck(obj_player.status_effects.psychopomp);
 	}
 }
 

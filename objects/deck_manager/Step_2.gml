@@ -49,10 +49,23 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	exit;
 } else if (global.game_state == GAME_STATE.START_BATTLE) {
-	// copy the base deck into the draw pile and then shuffle it
-	draw = array_create(array_length(global.base_deck));
-	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
-	array_shuffle_ext(draw);
+	// Innate cards are placed on top of the shuffled draw pile for the opening hand.
+	var _innate_cards = [];
+	var _normal_cards = [];
+	for (var i = 0; i < array_length(global.base_deck); i++) {
+		var _card = global.base_deck[i];
+		if (_card.innate) {
+			array_push(_innate_cards, _card);
+		} else {
+			array_push(_normal_cards, _card);
+		}
+	}
+	array_shuffle_ext(_normal_cards);
+	array_shuffle_ext(_innate_cards);
+	draw = _normal_cards;
+	for (var i = 0; i < array_length(_innate_cards); i++) {
+		array_push(draw, _innate_cards[i]);
+	}
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
 	// Conditional cards only care about statuses gained during this player turn.
@@ -118,7 +131,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	obj_player.status_effects.siphon += _self_consumption_siphon;
 	record_player_status_gain("siphon", _self_consumption_siphon);
 	if (_self_consumption_siphon > 0) {
-		return_siphon_reactive_cards();
+		trigger_siphon_reactive_cards();
 	}
 
 	obj_player.status_effects.block = 0;

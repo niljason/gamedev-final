@@ -36,7 +36,7 @@ before_card_effects = function(_target) {
 		}
 	}
 
-	return_siphon_reactive_cards();
+	trigger_siphon_reactive_cards();
 	deck_manager.hand_needs_reposition = true;
 };
 
