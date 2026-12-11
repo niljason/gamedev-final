@@ -100,6 +100,7 @@
     {"name":"map_test_node","order":4,"path":"objects/map_test_node/map_test_node.yy",},
     {"name":"map","order":3,"path":"objects/map/map.yy",},
     {"name":"p_ascension","order":2,"path":"objects/p_ascension/p_ascension.yy",},
+    {"name":"p_defiled","order":8,"path":"objects/p_defiled/p_defiled.yy",},
     {"name":"p_linger","order":7,"path":"objects/p_linger/p_linger.yy",},
     {"name":"p_perfect_rite","order":5,"path":"objects/p_perfect_rite/p_perfect_rite.yy",},
     {"name":"p_plague","order":4,"path":"objects/p_plague/p_plague.yy",},

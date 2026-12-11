@@ -19,6 +19,7 @@ status_effects = {
 	ascension_threshold: 0,
 	die: 0,
 	die_active: 0,
+	defiled: 0,
 	linger: 0,
 	plague: 0,
 	perfect_rite: 0,

@@ -164,6 +164,7 @@
     {"id":{"name":"obj_fade","path":"objects/obj_fade/obj_fade.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
     {"id":{"name":"p_ascension","path":"objects/p_ascension/p_ascension.yy",},},
+    {"id":{"name":"p_defiled","path":"objects/p_defiled/p_defiled.yy",},},
     {"id":{"name":"p_linger","path":"objects/p_linger/p_linger.yy",},},
     {"id":{"name":"p_perfect_rite","path":"objects/p_perfect_rite/p_perfect_rite.yy",},},
     {"id":{"name":"p_plague","path":"objects/p_plague/p_plague.yy",},},

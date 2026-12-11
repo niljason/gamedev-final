@@ -298,7 +298,7 @@ function resolve_player_attack_hit(_action) {
 	var _remaining_damage = max(0, _action.damage - _enemy_block);
 	_action.target.status_effects.block = max(0, _enemy_block - _action.damage);
 	_action.target.hp -= _remaining_damage;
-	resolve_unblocked_attack_reward(_action.attack_data, _remaining_damage);
+	resolve_unblocked_attack_reward(_action.attack_data, _remaining_damage, _action.target);
 	_action.target.hit_flash = 5;
 	if (_action.target.hp <= 0) {
 		_action.target.state = ENEMY_STATE.DEAD;
@@ -388,7 +388,7 @@ function attack(_base_damage, _target) {
 	} else {
 		_target.hp -= _damage;
 	}
-	resolve_unblocked_attack_reward(_base_damage, _remaining_damage);
+	resolve_unblocked_attack_reward(_base_damage, _remaining_damage, _target);
 
 	if (_target.hp <= 0) {
 		_target.state = ENEMY_STATE.DEAD;
@@ -411,7 +411,7 @@ function attack_all(_base_damage) {
 		_target.status_effects.block = max(0, _enemy_block - _damage);
 		_target.hp -= _remaining_damage;
 		_target.hit_flash = 5;
-		resolve_unblocked_attack_reward(_base_damage, _remaining_damage);
+		resolve_unblocked_attack_reward(_base_damage, _remaining_damage, _target);
 
 		if (_target.hp <= 0) {
 			_target.state = ENEMY_STATE.DEAD;
@@ -419,12 +419,24 @@ function attack_all(_base_damage) {
 	}
 }
 
-function resolve_unblocked_attack_reward(_attack_data, _remaining_damage) {
-	if (_remaining_damage <= 0 || !struct_exists(_attack_data, "next_turn_ritual_on_unblocked")) {
+function resolve_unblocked_attack_reward(_attack_data, _remaining_damage, _target) {
+	if (_remaining_damage <= 0) {
 		return;
 	}
 
-	obj_player.status_effects.next_turn_ritual += _attack_data.next_turn_ritual_on_unblocked;
+	if (
+		obj_player.status_effects.defiled > 0
+		&& instance_exists(_target)
+		&& _target.hp > 0
+	) {
+		_target.status_effects.siphon += obj_player.status_effects.defiled;
+		_target.needs_damage_recalculation = true;
+		trigger_siphon_reactive_cards();
+	}
+
+	if (struct_exists(_attack_data, "next_turn_ritual_on_unblocked")) {
+		obj_player.status_effects.next_turn_ritual += _attack_data.next_turn_ritual_on_unblocked;
+	}
 }
 
 function heal(_amount, _target) {
