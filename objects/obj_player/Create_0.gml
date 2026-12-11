@@ -34,7 +34,9 @@ status_effects = {
 	extra_turn: 0,
 	flames_of_hell: 0,
 	vital: 0,
-	hourglass: 0
+	hourglass: 0,
+	cursed_apple: 0,
+	black_scale: 0,
 };
 
 cards_played_this_turn = 0

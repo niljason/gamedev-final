@@ -27,13 +27,11 @@ function apply_trinket_buff(_trinket, _buff_type) {
 			}
 		} 
 		else if (_buff_type == "combat_buff") {
-		
-			if (struct_exists(obj_player.status_effects, _name)) {
-				var _current = struct_get(obj_player.status_effects, _name)
-				struct_set(obj_player.status_effects, _name, _current + _val)
-			} 
-			else {
-				print("error bugged trinket buff (combatbuff)" + _name)
+			for (var i = 0; i < array_length(_buff); i++) {
+				if (struct_exists(_buff[i], "statuses")) {
+					// trinkets can't click a target, so "enemy" means a random living enemy
+					apply_statuses(_buff[i].statuses, random_living_enemy(), true)
+				}
 			}
 		}
 	}
