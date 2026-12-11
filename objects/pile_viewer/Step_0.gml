@@ -3,6 +3,14 @@ if (!is_open) {
 	exit;
 }
 
+if (new_open) {
+	new_open = false;
+	_cards = get_pile_cards()
+	for (var i = 0; i < array_length(_cards); i++) {
+		var _card = _cards[i];
+		_card.visible = true
+	}
+}
 
 if (keyboard_check_pressed(vk_escape) and !selection) {
 	top_deck = false
@@ -16,14 +24,6 @@ if (keyboard_check_pressed(vk_escape) and !selection) {
 		_card.visible = false
 	}
 	exit;
-}
-
-if (new_open) {
-	new_open = false;
-	for (var i = 0; i < array_length(_cards); i++) {
-		var _card = _cards[i];
-		_card.visible = true
-	}
 }
 
 var _header_height = header_line_height * 3;

@@ -2,8 +2,6 @@ if (!is_open) {
 	exit;
 }
 
-var _cards = get_pile_cards();
-
 draw_set_colour(c_black);
 draw_set_alpha(0.75);
 // whole screen

@@ -13,8 +13,8 @@ event_inherited();
 if (
 	hovered
 	&& mouse_check_button_released(mb_left)
-	&& instance_exists(_viewer)
-	&& !_viewer.is_open
+	&& instance_exists(pile_viewer)
+	&& !pile_viewer.is_open
 ) {
 	pile_viewer.open_pile(pile_key, pile_label);
 }

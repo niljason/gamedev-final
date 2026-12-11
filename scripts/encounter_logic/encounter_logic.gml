@@ -21,28 +21,9 @@ function end_combat() {
 	global.power_effects = {};
 	global.game_state = GAME_STATE.END_BATTLE;
 	global.target_enemy = undefined;
-	
-	with (base_junk_card) {
-		instance_destroy()
-	}
-
-	with (deck_manager) {
-		for (var i = 0; i < array_length(hand); i++) {
-			var _card = hand[i];
-			_card.in_hand = false;
-			_card.x = draw_pile_hud.x;
-			_card.visible = false;
-		}
-		draw = [];
-		hand = [];
-		discard = [];
-		exhaust = [];
-		reward_state = REWARD_STATE.CARD1;
-	}
-
+	deck_manager.destroy_cards()
+	deck_manager.reward_state = REWARD_STATE.CARD1;
 	reset_status();
-
-
 	with (map_node) {
 		y = ystart;
 	}

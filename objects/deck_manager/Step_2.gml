@@ -49,9 +49,13 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	exit;
 } else if (global.game_state == GAME_STATE.START_BATTLE) {
-	// copy the base deck into the draw pile and then shuffle it
-	draw = array_create(array_length(global.base_deck));
-	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
+	// copy all instances of the base deck into the draw pile and then shuffle it
+	draw = [];
+	array_foreach(global.base_deck, function(card, index) {
+		with (card.id) {
+			array_push(deck_manager.draw, instance_copy(true))
+		}
+	})
 	array_shuffle_ext(draw);
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
@@ -83,7 +87,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	
 	var _freeze = obj_player.status_effects.freeze == 1
-	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
+	_turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
 	: turn_start_draw + obj_player.status_effects.next_turn_draw;
 	
 	obj_player.status_effects.next_turn_draw = 0;

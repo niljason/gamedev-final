@@ -15,6 +15,7 @@ scroll_smoothing = 0.2;
 top_deck = false
 num_cards = 0
 selection = false
+_cards = []
 
 function open_pile(_pile_key, _pile_label) {
 	is_open = true;
@@ -68,7 +69,9 @@ function get_pile_cards() {
 		sorted = array_reverse(sorted)
 	} else {
 		array_copy(sorted, 0, cards, 0, len);
-		array_sort(sorted, pile_sorter);
+		if (pile_key != "deck") {
+			array_sort(sorted, pile_sorter);
+		}
 	}
 	for (var i = 0; i < array_length(sorted); i++) {
 		if (selection) {

@@ -11,9 +11,11 @@ function add_base_deck_card(_card_obj) {
 }
 
 for (var i = 0; i < 4; i++) {
+	add_base_deck_card(a_strike)
+}
+for (var i = 0; i < 4; i++) {
 	// tetsing
 	// teto???
-	add_base_deck_card(a_strike)
 	add_base_deck_card(a_block)
 	/*
 	var _reaper = instance_create_depth(_deckx, -200, 0, a_reaper);
@@ -37,9 +39,7 @@ for (var i = 0; i < 4; i++) {
 	array_push(global.base_deck, pull);
 	var push = instance_create_depth(_deckx, -200, 0, a_push_test);
 	array_push(global.base_deck, push);
-		/* testing card effects
 	*/
-
 }
 
 var _drain = instance_create_depth(_deckx, -200, 0, a_drain);
@@ -142,6 +142,7 @@ function replace_deck_with_op_cards() {
 			instance_destroy(global.base_deck[i]);
 		}
 	}
+	destroy_cards()
 
 	global.base_deck = [];
 	draw = [];
@@ -154,17 +155,8 @@ function replace_deck_with_op_cards() {
 		a_oneshot_test,
 		a_oneshot_test,
 		a_oneshot_test,
-		a_ghastly_haunt,
-		a_summon,
-		s_hells_friend,
-		a_drain,
-		a_drain,
-		a_draw_test,
-		a_draw_test,
-		a_draw_test,
-		a_draw_test,
 		a_invulnerable_test,
-		a_draw_test,
+		a_invulnerable_test,
 	];
 	for (var i = 0; i < array_length(_op_cards); i++) {
 		var _card = instance_create_depth(draw_pile_hud.x, -200, 0, _op_cards[i]);
@@ -175,9 +167,11 @@ function replace_deck_with_op_cards() {
 
 	// Make the replacement useful when testing during a player turn.
 	if (global.game_state == GAME_STATE.PLAYER_TURN) {
-		draw = array_create(array_length(global.base_deck));
-		array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
-		array_shuffle_ext(draw);
+		array_foreach(global.base_deck, function(card, index) {
+			with (card.id) {
+				array_push(deck_manager.draw, instance_copy(true))
+			}
+		})
 		draw_cards(turn_start_draw);
 	}
 }
@@ -282,4 +276,19 @@ function open_pile_viewer(_pile_key, _pile_label) {
 	if (instance_exists(_viewer) && !_viewer.is_open) {
 		_viewer.open_pile(_pile_key, _pile_label);
 	}
+}
+
+function destroy_pile(card, index) {
+	instance_destroy(card.id)
+}
+
+function destroy_cards() {
+	array_foreach(draw, destroy_pile)
+	array_foreach(hand, destroy_pile)
+	array_foreach(discard, destroy_pile)
+	array_foreach(exhaust, destroy_pile)
+	draw = [];
+	hand = [];
+	discard = [];
+	exhaust = [];
 }

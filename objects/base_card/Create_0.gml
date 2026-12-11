@@ -21,6 +21,7 @@ hovered = false;
 targets_single_enemy = undefined;
 retain = false;
 old_text = "";
+depth = 5
 
 enum CARD_STATE {
 	REWARD,
