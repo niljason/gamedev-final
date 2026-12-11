@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"combat_huds",
-    "path":"folders/Objects/managers/hud/combat_huds.yy",
+    "path":"folders/Objects/hud/combat_huds.yy",
   },
   "parentObjectId":null,
   "persistent":false,

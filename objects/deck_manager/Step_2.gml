@@ -54,15 +54,20 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		apply_trinket_buff(obj_player.trinkets[i], "combat_buff")
 	}
 	
+	draw = [];
 	// Innate cards are placed on top of the shuffled draw pile for the opening hand.
 	var _innate_cards = [];
 	var _normal_cards = [];
 	for (var i = 0; i < array_length(global.base_deck); i++) {
 		var _card = global.base_deck[i];
 		if (_card.innate) {
-			array_push(_innate_cards, _card);
+			with (_card.id) {
+				array_push(_innate_cards, instance_copy(true));
+			}
 		} else {
-			array_push(_normal_cards, _card);
+			with (_card.id) {
+				array_push(_normal_cards, instance_copy(true));
+			}
 		}
 	}
 	array_shuffle_ext(_normal_cards);
@@ -96,15 +101,10 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			status_effects.die--;
 		}
 	}
-	// move all cards to the deck so it looks like drawing
-	base_card.x = draw_pile_hud.x;
-
-	// retain card in hand
-	with(base_player_card) {
-		if(!in_hand) {
-			x = draw_pile_hud.x
-		}
-	}
+	// move all cards in draw to the draw pile's x so it looks like drawing
+	array_foreach(draw, function(_card, _index) {
+		_card.x = draw_pile_hud.x;
+	})
 	
 	// apply trinket first
 	if (obj_player.hourglass_active and obj_player.status_effects.hourglass == 0) {

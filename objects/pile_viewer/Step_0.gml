@@ -3,24 +3,40 @@ if (!is_open) {
 	exit;
 }
 
-var _cards = get_pile_cards();
-
-if (keyboard_check_pressed(vk_escape)) {
-	is_open = false;
-	new_open = true;
-	for (var i = 0; i < array_length(_cards); i++) {
-		var _card = _cards[i];
-		_card.x = draw_pile_hud.x
-		_card.visible = false
-	}
-	exit;
-}
-
+// get the pile ONCE
 if (new_open) {
 	new_open = false;
+	_cards = get_pile_cards()
 	for (var i = 0; i < array_length(_cards); i++) {
 		var _card = _cards[i];
 		_card.visible = true
+	}
+}
+
+// can't exit out if you have to select cards
+if (keyboard_check_pressed(vk_escape) and !selection) {
+	exit_pile()
+	return
+}
+
+if (selection) {
+	// if card is clicked, add selected to that card
+	var _hovered_card = collision_point(mouse_x, mouse_y, _cards, false, false)
+	if (_hovered_card != noone and mouse_check_button_pressed(mb_left)) {
+		_hovered_card.selected = !_hovered_card.selected
+		if (_hovered_card.selected) {
+			selected_cards++
+		} else {
+			selected_cards--
+		}
+	}
+	if (selected_cards == num_selected_cards) {
+		array_foreach(_cards, function(card, index) {
+			if (card.selected) {
+				card_callback(card)
+			}
+		})
+		exit_pile()
 	}
 }
 

@@ -23,6 +23,8 @@ retain = false;
 innate = false;
 old_text = "";
 
+selected = false // for selection in piles
+
 enum CARD_STATE {
 	REWARD,
 	DECK, // in any piles or viewing deck

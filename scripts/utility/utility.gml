@@ -10,9 +10,7 @@ function reset() {
 }
 
 function hover() {
-	var _mouse_x_gui = device_mouse_x_to_gui(0);
-	var _mouse_y_gui = device_mouse_y_to_gui(0);
-	return position_meeting(_mouse_x_gui, _mouse_y_gui, id);
+	return position_meeting(mouse_x, mouse_y, id);
 }
 
 function get_status_icon(_status_name) {

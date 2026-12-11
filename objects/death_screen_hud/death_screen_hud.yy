@@ -12,7 +12,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"general hud",
-    "path":"folders/Objects/managers/hud/general hud.yy",
+    "path":"folders/Objects/hud/general hud.yy",
   },
   "parentObjectId":{
     "name":"base_hud",

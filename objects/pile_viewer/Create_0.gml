@@ -12,15 +12,36 @@ scroll_target_y = 0;
 scroll_step = 64;
 scroll_smoothing = 0.2;
 
-function open_pile(_pile_key, _pile_label) {
+top_deck = false   // if viewing from top of draw pile
+viewed_cards = 0 // cards to be viewed from the top of the deck
+
+selection = false               // are we selecting a card for a card effect/event/something else?
+num_selected_cards = 0 // how many cards should be selected in total
+selected_cards = 0		   // currently selected cards
+
+// A FUNCTION that takes a card and does something with it
+// only used if selection is true
+// could be something like 
+// function(card) { card.apply_upgrade() }
+card_callback = undefined
+
+_cards = []
+
+function open_pile(_pile_key, _pile_label, options = {top_deck: false, viewed_cards: 0, selection: false, num_selected_cards: 0, card_callback: undefined}) {
 	is_open = true;
 	global.input_locked = true; // switch it
 	pile_key = _pile_key;
 	pile_label = _pile_label;
+	top_deck = options.top_deck
+	viewed_cards = options.viewed_cards
+	selection = options.selection
+	num_selected_cards = options.num_selected_cards
+	card_callback = options.card_callback
 	scroll_y = 0;
 	scroll_target_y = 0;
 }
 
+// sorts alphabetically
 function pile_sorter(current, next) {
 	if (current.name > next.name) {
 		return 1;
@@ -53,8 +74,76 @@ function get_pile_cards() {
 			return; // implement later
 	}
 	var len = array_length(cards);
-	var sorted = array_create(len);
-	array_copy(sorted, 0, cards, 0, len);
-	array_sort(sorted, pile_sorter);
+	if (top_deck) {
+		viewed_cards = min(viewed_cards, len)
+		num_selected_cards = min(num_selected_cards, len)
+		if (num_selected_cards == 0) {
+			exit_pile()
+			return
+		}
+	}
+	var sorted_array_length = top_deck ? viewed_cards : len;
+	var sorted = array_create(sorted_array_length);
+	if (top_deck) { // for peek
+		// copies the last 3 cards to the sorted array, which are the top 3 cards in draw
+		array_copy(sorted, 0, cards, len - viewed_cards, viewed_cards)
+		// displays cards in draw order
+		sorted = array_reverse(sorted)
+	} else {
+		array_copy(sorted, 0, cards, 0, len);
+		if (pile_key != "deck") {
+			array_sort(sorted, pile_sorter);
+		}
+	}
+	for (var i = 0; i < array_length(sorted); i++) {
+		var _card_width = global.card_width;
+		var _card_height = global.card_height;
+		var _header_height = header_line_height * 3;
+		var _grid_width = 
+			cards_per_row * _card_width
+			+ (cards_per_row - 1) * global.card_offset * 0.75;
+		var _grid_left = display_get_gui_width() / 2 - _grid_width / 2;
+		var _grid_top = viewer_margin + _header_height;
+		var _grid_bottom = display_get_gui_height() - viewer_margin;
+		var _card = sorted[i];
+		var _row = floor(i / cards_per_row);
+		if (!instance_exists(_card)) {
+			continue;
+		}
+
+		var _column = i % cards_per_row;
+		var _x =
+			_grid_left
+			+ _card_width / 2
+			+ _column * (_card_width + global.card_offset * 0.75);
+		var _y = _grid_top + _card_height / 2 + _row * (_card_height + row_gap) - scroll_y;
+		_card.x = _x
+		_card.y = _y
+	}
+
+	// set the positions of all the cards in sorted
 	return sorted;
+}
+
+// resets all the variables
+function exit_pile() {
+	top_deck = false
+	viewed_cards = 0
+	selection = false
+	num_selected_cards = 0 
+	selected_cards = 0		  
+	is_open = false;
+	new_open = true;
+	card_callback = undefined
+	for (var i = 0; i < array_length(_cards); i++) {
+		var _card = _cards[i];
+		if (instance_exists(_cards[i])) {
+			if (_card.selected) { // if the card was selected, don't do anything more with it other than deselecting
+				_card.selected = false
+			} else { // make the other cards invisible again
+				_card.x = draw_pile_hud.x
+				_card.visible = false
+			}
+		}
+	}
 }
