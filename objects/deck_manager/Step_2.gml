@@ -134,6 +134,24 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		trigger_siphon_reactive_cards();
 	}
 
+	// linger (power)
+	var _linger_amount = obj_player.status_effects.linger;
+	if (_linger_amount > 0) {
+		var _living_enemies = [];
+		for (var i = 0; i < array_length(global.enemy_instances); i++) {
+			var _enemy = global.enemy_instances[i];
+			if (instance_exists(_enemy) && _enemy.hp > 0) {
+				array_push(_living_enemies, _enemy);
+			}
+		}
+		if (array_length(_living_enemies) > 0) {
+			var _target = _living_enemies[irandom(array_length(_living_enemies) - 1)];
+			_target.status_effects.siphon += _linger_amount;
+			_target.needs_damage_recalculation = true;
+			trigger_siphon_reactive_cards();
+		}
+	}
+
 	obj_player.status_effects.block = 0;
 	draw_cards(_turn_draw_count);
 	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10) + obj_player.status_effects.self_consumption;

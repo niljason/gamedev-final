@@ -85,6 +85,7 @@ for(var i = 0; i<array_length(_skills); i++) {
 
 var _powers = [
 	p_ascension,
+	p_linger,
 	p_plague,
 	p_perfect_rite,
 	p_psychopomp,
