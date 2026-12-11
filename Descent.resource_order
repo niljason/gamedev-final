@@ -111,6 +111,7 @@
     {"name":"s_remove_impurities","order":17,"path":"objects/s_remove_impurities/s_remove_impurities.yy",},
     {"name":"s_sacrifice_body","order":15,"path":"objects/s_sacrifice_body/s_sacrifice_body.yy",},
     {"name":"s_soul_snatch","order":16,"path":"objects/s_soul_snatch/s_soul_snatch.yy",},
+    {"name":"s_spread_the_love","order":18,"path":"objects/s_spread_the_love/s_spread_the_love.yy",},
     {"name":"s_transmute","order":13,"path":"objects/s_transmute/s_transmute.yy",},
     {"name":"skip","order":9,"path":"objects/skip/skip.yy",},
     {"name":"start","order":1,"path":"objects/start/start.yy",},

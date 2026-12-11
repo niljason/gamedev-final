@@ -74,6 +74,7 @@ var _skills = [
 	s_remove_impurities,
 	s_sacrifice_body,
 	s_soul_snatch,
+	s_spread_the_love,
 ]
 
 for(var i = 0; i<array_length(_skills); i++) {
