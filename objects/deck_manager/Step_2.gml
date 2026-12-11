@@ -79,7 +79,6 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	// move all cards to the deck so it looks like drawing
 	base_card.x = draw_pile_hud.x;
-	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
 
 	// retain card in hand
 	with(base_player_card) {
@@ -88,6 +87,12 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		}
 	}
 	
+	if (obj_player.hourglass_active and obj_player.status_effects.hourglass == 0) {
+		obj_player.status_effects.next_turn_draw += 1
+	}
+	
+	
+	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
 	var _freeze = obj_player.status_effects.freeze == 1
 	if(_freeze) {
 		_turn_draw_count = turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
@@ -122,7 +127,18 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		if (_ritual > 0) {
 			status_effects.ritual = 10 + floor(_ritual * 0.75);
 		}
+		
+		if (hourglass_active) {
+			if (status_effects.hourglass == 0) {
+				status_effects.hourglass = 2
+			} 
+			else {
+				status_effects.hourglass -= 1
+			}
+		}
+	
 	}
+	
 	
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
 	with (enemy_base) {

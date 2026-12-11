@@ -27,7 +27,7 @@ status_effects = {
 };
 
 flames_of_hell_active = false
-hourglass_turns = 2
+hourglass_active = false
 trinkets = []
 
 // track status gains here

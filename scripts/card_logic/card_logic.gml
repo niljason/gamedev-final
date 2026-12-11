@@ -601,9 +601,13 @@ function reset_status() {
 	for (var i = 0; i < array_length(status_names); i++) {
 		struct_set(obj_player.status_effects, status_names[i], 0);
 	}
-	obj_player.last_turn_vuln = 0
-	obj_player.last_turn_weak = 0
-	obj_player.flames_of_hell_active = false
+	
+	with(obj_player) {
+		last_turn_vuln = 0
+		last_turn_weak = 0
+		flames_of_hell_active = false
+	}
+	
 }
 
 function is_rarity(_list, _rarity) {

@@ -20,6 +20,9 @@ function apply_trinket_buff(_trinket, _buff_type) {
 					obj_player.max_hp += _val
 					obj_player.hp += _val
 					break
+				case "hourglass":
+					obj_player.hourglass_active = true
+					break
 				// add more trinket effects here
 				default:
 					print("error bugged trinket buff (gamebuff)" + _name)
