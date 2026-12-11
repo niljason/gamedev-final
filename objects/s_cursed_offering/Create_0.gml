@@ -42,3 +42,14 @@ before_card_effects = function(_target) {
 
 text = "Exhaust your hand. Apply 1 Siphon to all enemies for each card exhausted.";
 base_text = text;
+
+apply_upgrade = function() {
+	if (upgraded) {
+		return false;
+	}
+
+	upgraded = true;
+	energy = 2;
+
+	return true;
+};
