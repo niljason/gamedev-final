@@ -22,9 +22,13 @@ status_effects = {
 	shackled: 0,
 	extra_turn: 0,
 	flames_of_hell: 0,
-	vital: 0
+	vital: 0,
+	hourglass: 0
 };
 
+flames_of_hell_active = false
+hourglass_active = false
 trinkets = []
+
 // track status gains here
 turn_status_gains = {};
