@@ -235,7 +235,7 @@ function resolve_card_effect(_effect, _target) {
 			draw_from_deck(_value);
 			break;
 		case "statuses":
-			apply_statuses(_value, _target);
+			apply_statuses(_value, _target, true);
 			break;
 		case "push":
 			push(_value, _target);
@@ -457,7 +457,7 @@ function draw_from_deck(num_cards) {
 	}
 }
 
-function apply_statuses(_statuses, _target) {
+function apply_statuses(_statuses, _target, _player_applied) {
 	var _applied_siphon = false;
 	for (var i = 0; i < array_length(_statuses); i++) {
 		var _status_name = _statuses[i].name;
@@ -510,7 +510,7 @@ function apply_statuses(_statuses, _target) {
 		}
 	}
 
-	if (_applied_siphon) {
+	if (_player_applied && _applied_siphon) {
 		trigger_siphon_reactive_cards();
 	}
 }
@@ -528,11 +528,14 @@ function trigger_siphon_reactive_cards() {
 			&& _card.return_to_hand_on_siphon
 		) {
 			array_delete(deck_manager.discard, i, 1);
+			_card.x = draw_pile_hud.x;
 			_card.y = deck_manager.hand_y;
+			_card.card_original_x = draw_pile_hud.x;
 			_card.visible = true;
 			_card.card_original_y = deck_manager.hand_y;
 			_card.target_y = deck_manager.hand_y - global.card_height * 3 / 4;
 			_card.in_hand = true;
+			_card.state = CARD_STATE.HAND;
 			array_push(deck_manager.hand, _card);
 			deck_manager.hand_needs_reposition = true;
 		}
