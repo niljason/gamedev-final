@@ -53,6 +53,7 @@ exhaust = [];
 hand_needs_reposition = false;
 hand_y = room_height;
 turn_start_draw = 5;
+max_hand_size = 10;
 // for now hand just draw 5 from draw and removes those from the draw
 
 base_energy = 3;
@@ -108,7 +109,9 @@ skip_button.image_yscale = 2
 
 
 function draw_cards(num_cards) {
-	for (var i = 0; i < num_cards; i++) {
+	var _available_hand_slots = max(0, max_hand_size - array_length(hand));
+	var _draw_count = min(num_cards, _available_hand_slots);
+	for (var i = 0; i < _draw_count; i++) {
 		if (array_length(draw) <= 0 && array_length(discard) > 0) {
 			// Move all discarded cards into the empty draw pile, then shuffle it.
 			draw = discard;

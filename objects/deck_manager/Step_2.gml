@@ -76,7 +76,6 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	// move all cards to the deck so it looks like drawing
 	base_card.x = draw_pile_hud.x;
-	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
 
 	// retain card in hand
 	with(base_player_card) {
@@ -85,13 +84,21 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		}
 	}
 	
-	var _freeze = obj_player.status_effects.freeze == 1
+	var _freeze = obj_player.status_effects.freeze;
+	
+	// has ascension power and ritual meats threshold than draw = ascension
 	var _ascension_draw = (
 		obj_player.status_effects.ascension > 0
 		&& obj_player.status_effects.ritual >= obj_player.status_effects.ascension_threshold
 	) ? obj_player.status_effects.ascension : 0;
-	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw + _ascension_draw
-	: turn_start_draw + obj_player.status_effects.next_turn_draw + _ascension_draw;
+	
+	var _turn_draw_count = max(
+		0,// if negative than just be 0
+		turn_start_draw
+		- _freeze // decrement by freeze stacks
+		+ obj_player.status_effects.next_turn_draw // add extra draw from other cards
+		+ _ascension_draw // add ascension draw
+	);
 	
 	obj_player.status_effects.next_turn_draw = 0;
 	
