@@ -27,7 +27,6 @@ if (hp <= 0 and phase == 0) {
 	max_hp = buff_3 ? second_phase_hp : floor(second_phase_hp / 2)
 	hp = max_hp
 	needs_damage_recalculation = true
-	print("here")
 	exit
 }
 

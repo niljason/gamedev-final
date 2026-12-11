@@ -49,6 +49,11 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	exit;
 } else if (global.game_state == GAME_STATE.START_BATTLE) {
+	// apply trinkets first
+	for (var i = 0; i < array_length(obj_player.trinkets); i++) {
+		apply_trinket_buff(obj_player.trinkets[i], "combat_buff")
+	}
+	
 	// Innate cards are placed on top of the shuffled draw pile for the opening hand.
 	var _innate_cards = [];
 	var _normal_cards = [];
@@ -66,6 +71,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	for (var i = 0; i < array_length(_innate_cards); i++) {
 		array_push(draw, _innate_cards[i]);
 	}
+	
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
 	// Conditional cards only care about statuses gained during this player turn.
@@ -73,6 +79,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	// decrement statuses
 	with (obj_player) {
+		if (flames_of_hell_active) {
+			status_effects.flames_of_hell = 1
+		}
 		// if last turn, you had 0 weak/vuln, don't decrement because it just got applied
 		// well the conditional is different, but the logic is the same
 		if (last_turn_vuln != 0) {
@@ -97,6 +106,11 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		}
 	}
 	
+	// apply trinket first
+	if (obj_player.hourglass_active and obj_player.status_effects.hourglass == 0) {
+		obj_player.status_effects.next_turn_draw += 1
+	}
+
 	var _freeze = obj_player.status_effects.freeze;
 	
 	// has ascension power and ritual meats threshold than draw = ascension
@@ -174,7 +188,18 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 		if (status_effects.die_active > 0 && status_effects.die == 0) {
 			hp = 0;
 		}
+		
+		if (hourglass_active) {
+			if (status_effects.hourglass == 0) {
+				status_effects.hourglass = 2
+			} 
+			else {
+				status_effects.hourglass -= 1
+			}
+		}
+	
 	}
+	
 	
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
 	with (enemy_base) {
