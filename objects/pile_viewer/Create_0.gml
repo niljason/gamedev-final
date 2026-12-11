@@ -74,9 +74,6 @@ function get_pile_cards() {
 		}
 	}
 	for (var i = 0; i < array_length(sorted); i++) {
-		if (selection) {
-			sorted[i].state = CARD_STATE.SELECTION
-		}
 		var _card_width = global.card_width;
 		var _card_height = global.card_height;
 		var _header_height = header_line_height * 3;
@@ -98,10 +95,9 @@ function get_pile_cards() {
 			+ _card_width / 2
 			+ _column * (_card_width + global.card_offset * 0.75);
 		var _y = _grid_top + _card_height / 2 + _row * (_card_height + row_gap) - scroll_y;
-			_card.x = _x
-			_card.y = _y
+		_card.x = _x
+		_card.y = _y
 	}
-	
 
 	// set the positions of all the cards in sorted
 	return sorted;

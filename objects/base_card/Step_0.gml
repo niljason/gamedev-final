@@ -123,14 +123,14 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 		deck_manager.hand_needs_reposition = true;
 		global.selected_card = undefined
 	}
-} else {
+} else if (state == CARD_STATE.HAND) {
 	y = lerp(y, card_original_y, 0.2);
 }
 
 if (state_moving) {
 	if (state == CARD_STATE.TARGETING) {
 		move_card(endx, 0.2);
-	} else {
+	} else if (state == CARD_STATE.HAND) {
 		move_card(endx);
 	}
 }

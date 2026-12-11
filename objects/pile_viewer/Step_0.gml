@@ -26,6 +26,10 @@ if (keyboard_check_pressed(vk_escape) and !selection) {
 	exit;
 }
 
+if (selection) {
+	
+}
+
 var _header_height = header_line_height * 3;
 var _total_rows = ceil(array_length(_cards) / cards_per_row);
 var _content_height =
