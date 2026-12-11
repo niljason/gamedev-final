@@ -112,6 +112,7 @@
     {"name":"spr_debuff","order":10,"path":"sprites/spr_debuff/spr_debuff.yy",},
     {"name":"spr_deck_icon","order":13,"path":"sprites/spr_deck_icon/spr_deck_icon.yy",},
     {"name":"spr_demon_head","order":5,"path":"sprites/spr_demon_head/spr_demon_head.yy",},
+    {"name":"spr_die","order":15,"path":"sprites/spr_die/spr_die.yy",},
     {"name":"spr_discard_icon","order":11,"path":"sprites/spr_discard_icon/spr_discard_icon.yy",},
     {"name":"spr_draw_icon","order":10,"path":"sprites/spr_draw_icon/spr_draw_icon.yy",},
     {"name":"spr_end_turn","order":2,"path":"sprites/spr_end_turn/spr_end_turn.yy",},

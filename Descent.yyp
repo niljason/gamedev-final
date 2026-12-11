@@ -219,6 +219,7 @@
     {"id":{"name":"spr_debuff","path":"sprites/spr_debuff/spr_debuff.yy",},},
     {"id":{"name":"spr_deck_icon","path":"sprites/spr_deck_icon/spr_deck_icon.yy",},},
     {"id":{"name":"spr_demon_head","path":"sprites/spr_demon_head/spr_demon_head.yy",},},
+    {"id":{"name":"spr_die","path":"sprites/spr_die/spr_die.yy",},},
     {"id":{"name":"spr_discard_icon","path":"sprites/spr_discard_icon/spr_discard_icon.yy",},},
     {"id":{"name":"spr_draw_icon","path":"sprites/spr_draw_icon/spr_draw_icon.yy",},},
     {"id":{"name":"spr_end_turn","path":"sprites/spr_end_turn/spr_end_turn.yy",},},
