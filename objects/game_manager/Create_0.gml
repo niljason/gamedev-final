@@ -31,6 +31,8 @@ font_enable_effects(
 
 draw_set_font(global.game_font);
 
+global.trinket_pool = [trinket_chalice, trinket_hourglass, trinket_stuck_sword]
+
 // add attack, skill, and power tags
 var _attacks = [
 	a_strike,
@@ -70,10 +72,13 @@ var _skills = [
 	a_spook,
 	a_summon,
 	a_swallow_soul,
+	s_cursed_offering,
 	s_hells_friend,
+	s_profane_offering,
 	s_remove_impurities,
 	s_sacrifice_body,
 	s_soul_snatch,
+	s_spread_the_love,
 ]
 
 for(var i = 0; i<array_length(_skills); i++) {
@@ -81,6 +86,13 @@ for(var i = 0; i<array_length(_skills); i++) {
 }
 
 var _powers = [
+	p_ascension,
+	p_defiled,
+	p_linger,
+	p_plague,
+	p_perfect_rite,
+	p_psychopomp,
+	p_self_consumption,
 	p_solomonic_circle,
 ]
 

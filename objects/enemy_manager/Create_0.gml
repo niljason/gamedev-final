@@ -10,11 +10,16 @@ enum ENCOUNTER_DIFFICULTY {
 enum ENCOUNTER_EVENT {
 	NONE,
 	CAMPFIRE,
-	// build upon
+	DEAL,
+	WINE,
+	PAIN,
+	HELPING_HAND,
+	GAMBLE,
 	COUNT,
 }
 
 global.event = ENCOUNTER_EVENT.NONE;
+global.event_ending = false
 global.enemy_types = [];
 global.enemy_instances = [];
 
@@ -24,6 +29,7 @@ global.enemy_instances = [];
 enum ENCOUNTER_REWARD {
 	STANDARD,
 	ELITE,
+	ELITE_EVENT,
 	BOSS,
 }
 global.combat_reward = 0;

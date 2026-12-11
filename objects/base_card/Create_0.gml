@@ -20,6 +20,7 @@ endx = x;
 hovered = false;
 targets_single_enemy = undefined;
 retain = false;
+innate = false;
 old_text = "";
 
 selected = false // for selection in piles
@@ -33,22 +34,11 @@ enum CARD_STATE {
 
 state = CARD_STATE.DECK
 
-// card_effects will be object with key from CARD_EFFECTS:Int
-// affects with no need for number will just be 0
-/*
-attack
-block
-strength
-siphon
-weak
-push
-pull
-exhaust
-innate
-fatal
-ritual
-retain
-*/
+shuffling = false
+shuffle_wait = 0
+temporary = false
+to_where = ""
+
 card_effects = [];
 rarity = CARD_RARITY.STARTER;
 

@@ -10,8 +10,8 @@
   "name":"accept_hud",
   "overriddenProperties":[],
   "parent":{
-    "name":"hud",
-    "path":"folders/Objects/hud.yy",
+    "name":"general hud",
+    "path":"folders/Objects/hud/general hud.yy",
   },
   "parentObjectId":{
     "name":"base_hud",

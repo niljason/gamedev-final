@@ -15,6 +15,17 @@ status_effects = {
 	weak: 0,
 	ritual: 0,
 	solomonic_circle: 0,
+	ascension: 0,
+	ascension_threshold: 0,
+	die: 0,
+	die_active: 0,
+	defiled: 0,
+	linger: 0,
+	plague: 0,
+	perfect_rite: 0,
+	psychopomp: 0,
+	self_consumption: 0,
+	self_consumption_siphon: 0,
 	next_turn_draw: 0,
 	next_turn_ritual: 0,
 	vulnerable: 0,
@@ -22,8 +33,13 @@ status_effects = {
 	shackled: 0,
 	extra_turn: 0,
 	flames_of_hell: 0,
-	vital: 0
+	vital: 0,
+	hourglass: 0
 };
+
+flames_of_hell_active = false
+hourglass_active = false
+trinkets = []
 
 // track status gains here
 turn_status_gains = {};

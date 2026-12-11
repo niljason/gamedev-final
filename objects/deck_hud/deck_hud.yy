@@ -9,8 +9,8 @@
   "name":"deck_hud",
   "overriddenProperties":[],
   "parent":{
-    "name":"combat_huds",
-    "path":"folders/Objects/hud/combat_huds.yy",
+    "name":"general hud",
+    "path":"folders/Objects/hud/general hud.yy",
   },
   "parentObjectId":{
     "name":"pile_hud",

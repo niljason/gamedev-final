@@ -1,3 +1,74 @@
+if (shuffling) {
+	if (shuffle_wait > 0) {
+		shuffle_wait--
+		exit
+	}
+
+	// pick the pile hud this card is assigned to
+	var _pile = noone
+	switch (to_where) {
+		case "draw":
+		case "top_draw":
+			_pile = draw_pile_hud
+			break
+		case "discard":
+			_pile = discard_pile_hud
+			break
+		case "exhaust":
+			_pile = exhaust_pile_hud
+			break
+		case "deck":
+			_pile = deck_hud
+			break
+		default:
+			print("ERROR: card has unknown to_where: " + string(to_where))
+			_pile = discard_pile_hud
+			to_where = "discard"
+			break
+	}
+
+	var _x = _pile.hud_x
+	var _y = _pile.hud_y
+	
+	if (to_where == "deck") {
+		_x = display_get_gui_width() - deck_hud.gui_right_margin
+		_y = deck_hud.gui_top_margin
+	}
+	
+	x = lerp(x, _x, 0.10)
+	y = lerp(y, _y, 0.10)
+
+	if (point_distance(x, y, _x, _y) < 10) {
+		switch (to_where) {
+			case "draw":
+				var _pos = irandom(array_length(deck_manager.draw))
+				array_insert(deck_manager.draw, _pos, id)
+				break
+			case "top_draw":
+				array_push(deck_manager.draw, id)
+				break
+			case "discard":
+				array_push(deck_manager.discard, id)
+				break
+			case "exhaust":
+				array_push(deck_manager.exhaust, id)
+				break
+			case "deck": 
+				add_card(id)
+				break
+		}
+		
+		shuffling = false
+		visible = false
+		hovered = false
+		in_hand = false
+		state = CARD_STATE.DECK
+	}
+	
+	
+	exit
+}
+
 if (!visible) {
 	return;
 }

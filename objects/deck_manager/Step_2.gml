@@ -49,14 +49,34 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	exit;
 } else if (global.game_state == GAME_STATE.START_BATTLE) {
-	// copy all instances of the base deck into the draw pile and then shuffle it
+	// apply trinkets first
+	for (var i = 0; i < array_length(obj_player.trinkets); i++) {
+		apply_trinket_buff(obj_player.trinkets[i], "combat_buff")
+	}
+	
 	draw = [];
-	array_foreach(global.base_deck, function(card, index) {
-		with (card.id) {
-			array_push(deck_manager.draw, instance_copy(true))
+	// Innate cards are placed on top of the shuffled draw pile for the opening hand.
+	var _innate_cards = [];
+	var _normal_cards = [];
+	for (var i = 0; i < array_length(global.base_deck); i++) {
+		var _card = global.base_deck[i];
+		if (_card.innate) {
+			with (_card.id) {
+				array_push(_innate_cards, instance_copy(true));
+			}
+		} else {
+			with (_card.id) {
+				array_push(_normal_cards, instance_copy(true));
+			}
 		}
-	})
-	array_shuffle_ext(draw);
+	}
+	array_shuffle_ext(_normal_cards);
+	array_shuffle_ext(_innate_cards);
+	draw = _normal_cards;
+	for (var i = 0; i < array_length(_innate_cards); i++) {
+		array_push(draw, _innate_cards[i]);
+	}
+	
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
 	// Conditional cards only care about statuses gained during this player turn.
@@ -64,6 +84,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	// decrement statuses
 	with (obj_player) {
+		if (flames_of_hell_active) {
+			status_effects.flames_of_hell = 1
+		}
 		// if last turn, you had 0 weak/vuln, don't decrement because it just got applied
 		// well the conditional is different, but the logic is the same
 		if (last_turn_vuln != 0) {
@@ -74,17 +97,35 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			status_effects.weak = max(0, status_effects.weak - 1);
 		}
 		last_turn_weak = status_effects.weak
+		if (status_effects.die_active > 0 && status_effects.die > 0) {
+			status_effects.die--;
+		}
 	}
 	// move all cards in draw to the draw pile's x so it looks like drawing
 	array_foreach(draw, function(_card, _index) {
 		_card.x = draw_pile_hud.x;
 	})
-	var _turn_draw_count = turn_start_draw + obj_player.status_effects.next_turn_draw;
+	
+	// apply trinket first
+	if (obj_player.hourglass_active and obj_player.status_effects.hourglass == 0) {
+		obj_player.status_effects.next_turn_draw += 1
+	}
 
-	// retain card in hand
-	var _freeze = obj_player.status_effects.freeze == 1
-	_turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
-	: turn_start_draw + obj_player.status_effects.next_turn_draw;
+	var _freeze = obj_player.status_effects.freeze;
+	
+	// has ascension power and ritual meats threshold than draw = ascension
+	var _ascension_draw = (
+		obj_player.status_effects.ascension > 0
+		&& obj_player.status_effects.ritual >= obj_player.status_effects.ascension_threshold
+	) ? obj_player.status_effects.ascension : 0;
+	
+	var _turn_draw_count = max(
+		0,// if negative than just be 0
+		turn_start_draw
+		- _freeze // decrement by freeze stacks
+		+ obj_player.status_effects.next_turn_draw // add extra draw from other cards
+		+ _ascension_draw // add ascension draw
+	);
 	
 	obj_player.status_effects.next_turn_draw = 0;
 	
@@ -99,23 +140,66 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	obj_player.status_effects.ritual += _circle_ritual;
 	record_player_status_gain("ritual", _circle_ritual);
 
+	// self consumption (power)
+	var _self_consumption_siphon = obj_player.status_effects.self_consumption_siphon;
+	obj_player.status_effects.siphon += _self_consumption_siphon;
+	record_player_status_gain("siphon", _self_consumption_siphon);
+	if (_self_consumption_siphon > 0) {
+		trigger_siphon_reactive_cards();
+	}
+
+	// linger (power)
+	var _linger_amount = obj_player.status_effects.linger;
+	if (_linger_amount > 0) {
+		var _living_enemies = [];
+		for (var i = 0; i < array_length(global.enemy_instances); i++) {
+			var _enemy = global.enemy_instances[i];
+			if (instance_exists(_enemy) && _enemy.hp > 0) {
+				array_push(_living_enemies, _enemy);
+			}
+		}
+		if (array_length(_living_enemies) > 0) {
+			var _target = _living_enemies[irandom(array_length(_living_enemies) - 1)];
+			_target.status_effects.siphon += _linger_amount;
+			_target.needs_damage_recalculation = true;
+			trigger_siphon_reactive_cards();
+		}
+	}
+
 	obj_player.status_effects.block = 0;
 	draw_cards(_turn_draw_count);
-	combat_energy = base_energy + floor(obj_player.status_effects.ritual / 10);
-	energy_count = combat_energy;
+	combat_energy = base_energy + obj_player.status_effects.self_consumption;
+	energy_count = combat_energy + floor(obj_player.status_effects.ritual / 10);
 	global.enemy_turn += 1;
 	global.enemy_actions_remaining = instance_number(enemy_base);
 	global.game_state = GAME_STATE.PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.END_TURN) {
 	// reset selected card state since old card can be in discard
 	global.selected_card = undefined;
-	// decrement ritual
+	// decrement ritual unless Perfect Rite is active
 	with (obj_player) {
-		var _ritual = status_effects.ritual - 10;
-		if (_ritual > 0) {
-			status_effects.ritual = 10 + floor(_ritual * 0.75);
+		if (status_effects.perfect_rite <= 0) {
+			var _ritual = status_effects.ritual - 10;
+			if (_ritual > 0) {
+				status_effects.ritual = 10 + floor(_ritual * 0.75);
+			}
 		}
+
+		if (status_effects.die_active > 0 && status_effects.die == 0) {
+			hp = 0;
+		}
+		
+		if (hourglass_active) {
+			if (status_effects.hourglass == 0) {
+				status_effects.hourglass = 2
+			} 
+			else {
+				status_effects.hourglass -= 1
+			}
+		}
+	
 	}
+	
 	
 	// enemy block lasts through the player's turn, then expires before the enemies carry out their next moves
 	with (enemy_base) {
@@ -150,10 +234,27 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	global.game_state = GAME_STATE.ENEMY_TURN;
 } else if (global.game_state == GAME_STATE.END_BATTLE) {
-	if (reward_state == REWARD_STATE.CARD1 || reward_state == REWARD_STATE.CARD2) {
-		reward_state = REWARD_STATE.NONE;
-		reward_count++;
-		handle_card_selection(reward_combat());
+	if (reward_state != REWARD_STATE.NONE) {
+		var _state = reward_state
+		reward_state = REWARD_STATE.NONE
+		reward_count++
+
+		switch (global.combat_reward) {
+			case ENCOUNTER_REWARD.STANDARD:
+				handle_card_selection(reward_combat())
+				break
+			case ENCOUNTER_REWARD.ELITE:
+				if (_state == REWARD_STATE.REWARD_3) {
+					handle_trinket_selection()
+				} else {
+					handle_card_selection(reward_combat())
+				}
+				break
+			case ENCOUNTER_REWARD.ELITE_EVENT:
+				// pain event
+				handle_trinket_selection()
+				break
+		}
 	}
 }
 
