@@ -246,6 +246,8 @@ function resolve_card_effect(_effect, _target) {
 		case "shuffle":
 			shuffle_enemies();
 			break;
+		case "view_piile":
+			open_pile(_value.pile_key, _value.pile_label, _value.options)
 		case "exhaust":
 			return true;
 	}

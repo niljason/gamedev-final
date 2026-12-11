@@ -31,6 +31,9 @@ if (in_hand) {
 if (hovered) {
 	image_xscale = lerp(image_xscale, _target_scale, 0.9);
 	image_yscale = lerp(image_xscale, _target_scale, 0.9);
+} else if (selected) {
+	image_xscale = lerp(image_xscale, _target_scale, 0.15);
+	image_yscale = lerp(image_yscale, _target_scale, 0.15);
 } else {
 	image_xscale = lerp(image_xscale, _current_scale, 0.15);
 	image_yscale = lerp(image_yscale, _current_scale, 0.15);

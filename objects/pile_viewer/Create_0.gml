@@ -12,16 +12,31 @@ scroll_target_y = 0;
 scroll_step = 64;
 scroll_smoothing = 0.2;
 
-top_deck = false
-num_cards = 0
-selection = false
+top_deck = false   // if viewing from top of draw pile
+viewed_cards = 0 // cards to be viewed from the top of the deck
+
+selection = false               // are we selecting a card for a card effect/event/something else?
+num_selected_cards = 0 // how many cards should be selected in total
+selected_cards = 0		   // currently selected cards
+
+// A FUNCTION that takes a card and does something with it
+// only used if selection is true
+// could be something like 
+// function(card) { card.apply_upgrade() }
+card_callback = undefined
+
 _cards = []
 
-function open_pile(_pile_key, _pile_label) {
+function open_pile(_pile_key, _pile_label, options = {top_deck: false, viewed_cards: 0, selection: false, num_selected_cards: 0, card_callback: undefined}) {
 	is_open = true;
 	global.input_locked = true; // switch it
 	pile_key = _pile_key;
 	pile_label = _pile_label;
+	top_deck = options.top_deck
+	viewed_cards = options.viewed_cards
+	selection = options.selection
+	num_selected_cards = options.num_selected_cards
+	card_callback = options.card_callback
 	scroll_y = 0;
 	scroll_target_y = 0;
 }
@@ -60,11 +75,12 @@ function get_pile_cards() {
 	}
 	var len = array_length(cards);
 	if (top_deck) {
-		len = array_length(num_cards)
+		len = array_length(viewed_cards)
 	}
 	var sorted = array_create(len);
 	if (top_deck) { // for peek
-		array_copy(sorted, 0, cards, len - num_cards, len)
+		// copies the last 3 cards to the sorted array, which are the top 3 cards in draw
+		array_copy(sorted, 0, cards, len - viewed_cards, len)
 		// displays cards in draw order
 		sorted = array_reverse(sorted)
 	} else {
@@ -101,4 +117,23 @@ function get_pile_cards() {
 
 	// set the positions of all the cards in sorted
 	return sorted;
+}
+
+// resets all the variables
+function exit_pile() {
+	top_deck = false
+	viewed_cards = 0
+	selection = false
+	num_selected_cards = 0 
+	selected_cards = 0		  
+	is_open = false;
+	new_open = true;
+	card_callback = undefined
+	for (var i = 0; i < array_length(_cards); i++) {
+		var _card = _cards[i];
+		if (instance_exists(_cards[i])) {
+			_card.x = draw_pile_hud.x
+			_card.visible = false
+		}
+	}
 }
