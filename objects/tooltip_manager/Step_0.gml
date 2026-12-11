@@ -28,7 +28,7 @@ var _x_offset = 8;
 var _y_offset = 16;
 
 // probably don't want to show tooltips when the player is trying to play a card
-if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.selected_card)) {
+if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.selected_card) and !pile_viewer.is_open) {
 	// scan the enemy intent? probably make the key intent_attack or something
 
 	// look at the entity's statuses and display the correct values for each
