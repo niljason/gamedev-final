@@ -32,6 +32,7 @@ font_enable_effects(
 draw_set_font(global.game_font);
 
 global.trinket_pool = [trinket_chalice, trinket_hourglass, trinket_stuck_sword]
+array_shuffle_ext(global.trinket_pool)
 
 // add attack, skill, and power tags
 var _attacks = [

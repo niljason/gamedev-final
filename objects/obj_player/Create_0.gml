@@ -37,8 +37,7 @@ status_effects = {
 	hourglass: 0
 };
 
-flames_of_hell_active = false
-hourglass_active = false
+cards_played_this_turn = 0
 trinkets = []
 
 // track status gains here
