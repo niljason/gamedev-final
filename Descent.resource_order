@@ -100,6 +100,8 @@
     {"name":"tooltip_manager","order":1,"path":"objects/tooltip_manager/tooltip_manager.yy",},
     {"name":"trinket_chalice","order":1,"path":"objects/trinket_chalice/trinket_chalice.yy",},
     {"name":"trinket_hourglass","order":2,"path":"objects/trinket_hourglass/trinket_hourglass.yy",},
+    {"name":"trinket_red_thread","order":5,"path":"objects/trinket_red_thread/trinket_red_thread.yy",},
+    {"name":"trinket_ritual_candle","order":4,"path":"objects/trinket_ritual_candle/trinket_ritual_candle.yy",},
     {"name":"trinket_stuck_sword","order":3,"path":"objects/trinket_stuck_sword/trinket_stuck_sword.yy",},
     {"name":"draw_curve","order":4,"path":"scripts/draw_curve/draw_curve.yy",},
     {"name":"encounter_logic","order":1,"path":"scripts/encounter_logic/encounter_logic.yy",},
