@@ -108,6 +108,7 @@
     {"name":"pile_viewer","order":5,"path":"objects/pile_viewer/pile_viewer.yy",},
     {"name":"s_hells_friend","order":12,"path":"objects/s_hells_friend/s_hells_friend.yy",},
     {"name":"s_phase_through","order":14,"path":"objects/s_phase_through/s_phase_through.yy",},
+    {"name":"s_profane_offering","order":19,"path":"objects/s_profane_offering/s_profane_offering.yy",},
     {"name":"s_remove_impurities","order":17,"path":"objects/s_remove_impurities/s_remove_impurities.yy",},
     {"name":"s_sacrifice_body","order":15,"path":"objects/s_sacrifice_body/s_sacrifice_body.yy",},
     {"name":"s_soul_snatch","order":16,"path":"objects/s_soul_snatch/s_soul_snatch.yy",},

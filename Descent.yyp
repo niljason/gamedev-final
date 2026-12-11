@@ -172,6 +172,7 @@
     {"id":{"name":"pile_viewer","path":"objects/pile_viewer/pile_viewer.yy",},},
     {"id":{"name":"s_hells_friend","path":"objects/s_hells_friend/s_hells_friend.yy",},},
     {"id":{"name":"s_phase_through","path":"objects/s_phase_through/s_phase_through.yy",},},
+    {"id":{"name":"s_profane_offering","path":"objects/s_profane_offering/s_profane_offering.yy",},},
     {"id":{"name":"s_remove_impurities","path":"objects/s_remove_impurities/s_remove_impurities.yy",},},
     {"id":{"name":"s_sacrifice_body","path":"objects/s_sacrifice_body/s_sacrifice_body.yy",},},
     {"id":{"name":"s_soul_snatch","path":"objects/s_soul_snatch/s_soul_snatch.yy",},},

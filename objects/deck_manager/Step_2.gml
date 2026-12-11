@@ -70,6 +70,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			status_effects.weak = max(0, status_effects.weak - 1);
 		}
 		last_turn_weak = status_effects.weak
+		if (status_effects.die_active > 0 && status_effects.die > 0) {
+			status_effects.die--;
+		}
 	}
 	// move all cards to the deck so it looks like drawing
 	base_card.x = draw_pile_hud.x;
@@ -128,6 +131,10 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			if (_ritual > 0) {
 				status_effects.ritual = 10 + floor(_ritual * 0.75);
 			}
+		}
+
+		if (status_effects.die_active > 0 && status_effects.die == 0) {
+			hp = 0;
 		}
 	}
 	

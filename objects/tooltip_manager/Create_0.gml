@@ -193,6 +193,12 @@ descriptions = {
 		description: "Whenever you deal unblocked attack damage, apply X Siphon.",
 		card_description: "Whenever you deal unblocked attack damage, apply X Siphon.",
 	},
+	die: {
+		title: "Die",
+		icon: noone,
+		description: "At the end of X turn(s), set your HP to 0.",
+		card_description: "At the end of the countdown, set your HP to 0.",
+	},
 	perfect_rite: {
 		title: "Perfect Rite",
 		icon: noone,
