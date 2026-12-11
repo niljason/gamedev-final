@@ -49,7 +49,10 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	exit;
 } else if (global.game_state == GAME_STATE.START_BATTLE) {
-	// copy the base deck into the draw pile and then shuffle it
+	for (var i = 0; i < array_length(obj_player.trinkets); i++) {
+		apply_trinket_buff(obj_player.trinkets[i], "combat_buff")
+	}
+	
 	draw = array_create(array_length(global.base_deck));
 	array_copy(draw, 0, global.base_deck, 0, array_length(global.base_deck));
 	array_shuffle_ext(draw);
@@ -60,6 +63,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	// decrement statuses
 	with (obj_player) {
+		if (flames_of_hell_active) {
+			status_effects.flames_of_hell = 1
+		}
 		// if last turn, you had 0 weak/vuln, don't decrement because it just got applied
 		// well the conditional is different, but the logic is the same
 		if (last_turn_vuln != 0) {
@@ -83,8 +89,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	
 	var _freeze = obj_player.status_effects.freeze == 1
-	var _turn_draw_count = _freeze ? turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
-	: turn_start_draw + obj_player.status_effects.next_turn_draw;
+	if(_freeze) {
+		_turn_draw_count = turn_start_draw - array_length(deck_manager.hand) + obj_player.status_effects.next_turn_draw
+	}
 	
 	obj_player.status_effects.next_turn_draw = 0;
 	

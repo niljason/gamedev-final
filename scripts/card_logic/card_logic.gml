@@ -477,6 +477,7 @@ function apply_statuses(_statuses, _target) {
 			_target_status = obj_player.status_effects;
 			var _curr_val = struct_get(_target_status, _status_name);
 			if (_status_name == "flames_of_hell") {
+				obj_player.flames_of_hell_active = !_remove_all
 				with (enemy_guardian_2) {
 					array_shift(moveset)
 					move_index = 0
@@ -602,6 +603,7 @@ function reset_status() {
 	}
 	obj_player.last_turn_vuln = 0
 	obj_player.last_turn_weak = 0
+	obj_player.flames_of_hell_active = false
 }
 
 function is_rarity(_list, _rarity) {

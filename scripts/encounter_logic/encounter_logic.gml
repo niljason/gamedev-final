@@ -51,7 +51,6 @@ function end_combat() {
 }
 
 function reward_combat() {
-	print(global.combat_reward)
 	var _standard_odds = [60, 30, 10];
 	var _elite_odds = [40, 40, 20];
 
