@@ -264,7 +264,11 @@ intent_descriptions = {
 		icon: noone,
 		description: "This enemy's intentions are unknown this turn (not attacking).",
 	},
-	// powers from your cards
+	summon: {
+		title: "Summoning",
+		icon: noone,
+		description: "This enemy is going to summon another enemy.",
+	}
 	
 };
 
