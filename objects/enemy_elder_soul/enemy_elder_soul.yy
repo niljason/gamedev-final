@@ -1,11 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_old_soul",
+  "%Name":"enemy_elder_soul",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_old_soul",
+  "name":"enemy_elder_soul",
   "overriddenProperties":[],
   "parent":{
     "name":"boss",
@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_old_soul",
-    "path":"sprites/spr_old_soul/spr_old_soul.yy",
+    "name":"spr_elder_soul",
+    "path":"sprites/spr_elder_soul/spr_elder_soul.yy",
   },
   "spriteMaskId":null,
   "visible":true,

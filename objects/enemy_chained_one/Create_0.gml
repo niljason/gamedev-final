@@ -6,7 +6,13 @@ remove_absorb = true
 
 moveset = [
 	{attack: {damage: 10, hits: 2}},
-	{block: 20},
+	{statuses: [
+		{
+			name: "vulnerable",
+			value: 2,
+			targets: {enemy: false, all_enemies: false, player: true},
+		}
+	]},
 	{attack: {damage: 4, hits: 8}},
 	{absorb: true}
 ];
@@ -48,7 +54,7 @@ function absorb_soul() {
 		var _type = _inst.object_index
 		
 		switch(_type) {
-			case enemy_old_soul:
+			case enemy_elder_soul:
 				buff_1 = true
 				break
 			case enemy_injured_soul:

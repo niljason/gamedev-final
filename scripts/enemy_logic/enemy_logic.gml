@@ -21,7 +21,7 @@ function enemy_death(_id) {
 			spawn_enemy(enemy_slime, 2)
 			_spawning = true
 			break
-		case enemy_old_soul:
+		case enemy_elder_soul:
 			if(_id.killed_by_player) {
 				obj_player.status_effects.strength += 3	
 			}

@@ -112,7 +112,7 @@ function random_encounter(_id) {
 		return array_pop(global.elite_encounter)
 	} else if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.BOSS) {
 		global.combat_reward = ENCOUNTER_REWARD.BOSS;
-		return {boss: [enemy_chained_one]}
+		return array_pop(global.boss_encounter)
 	} else {
 		return {}
 	}

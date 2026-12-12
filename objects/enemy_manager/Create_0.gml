@@ -54,7 +54,11 @@ global.elite_encounter = [
 			{guardians: [enemy_guardian_1, enemy_guardian_2, enemy_guardian_3]},
 			{corrupted_slime: [enemy_corrupted_slime]}
 		];
+global.boss_encounter = [
+			{boss: [enemy_elder_soul,enemy_injured_soul, enemy_ill_soul, enemy_chained_one]},
+]
 		
 array_shuffle_ext(global.easy_encounter)
 array_shuffle_ext(global.hard_encounter)
 array_shuffle_ext(global.elite_encounter)
+array_shuffle_ext(global.boss_encounter)
