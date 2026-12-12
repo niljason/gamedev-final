@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"sfx_card_draw",
+  "%Name":"sfx_card_draw_2",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.68911564,
+  "duration":0.25,
   "exportDir":"",
-  "name":"sfx_card_draw",
+  "name":"sfx_card_draw_2",
   "parent":{
     "name":"sfx",
     "path":"folders/Audio/sfx.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sfx_card_draw.ogg",
-  "volume":1.0,
+  "soundFile":"sfx_card_draw_2.wav",
+  "volume":0.2,
 }

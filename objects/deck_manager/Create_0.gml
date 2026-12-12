@@ -27,7 +27,7 @@ hand_needs_reposition = false;
 hand_y = room_height;
 turn_start_draw = 5;
 max_hand_size = 10;
-// for now hand just draw 5 from draw and removes those from the draw
+// for now hand just draw 5 from draw an		d removes those from the draw
 
 base_energy = 3;
 combat_energy = base_energy;
@@ -83,11 +83,11 @@ skip_button.image_xscale = 2
 skip_button.image_yscale = 2
 
 
-function draw_cards(num_cards) {
+function draw_cards(num_cards, _sound = sfx_card_draw_1) {
 	// move all cards in draw to the draw pile's x so it looks like drawing
 	array_foreach(draw, function(_card, _index) {
 		_card.x = draw_pile_hud.x;
-	})
+	})	
 	var _available_hand_slots = max(0, max_hand_size - array_length(hand));
 	var _draw_count = min(num_cards, _available_hand_slots);
 	for (var i = 0; i < _draw_count; i++) {
@@ -115,6 +115,7 @@ function draw_cards(num_cards) {
 		next_card.state = CARD_STATE.HAND
 		next_card.visible = true
 		array_push(hand, next_card);
+		play_draw_sound(i, _sound)
 		hand_needs_reposition = true;
 	}
 }
