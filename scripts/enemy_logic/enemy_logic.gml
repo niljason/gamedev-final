@@ -251,9 +251,9 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 				break
 			case "mystery":
 				if (_actor.object_index == enemy_chained_one) {
-					absorb_soul()
+					_actor.absorb_soul()
 				} else if (_actor.object_index == enemy_cursed_brazier) {
-					light_enemies();
+					_actor.light_enemies();
 				} else {
 					print("mysterious move has been called by a non chained on or brazier enemy");
 				}
