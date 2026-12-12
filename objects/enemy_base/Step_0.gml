@@ -51,18 +51,7 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.ene
 		move_enemy(pushed_x);
 	}
 	begin_enemy_action(id, _move, _actions);
-
-	if (object_index != enemy_duelist) {
-		if (object_index == enemy_void_portal) {
-			// decide move based on conditional
-			if (enemy_count() >= max_minions - 1 and _move == summon_move) {
-				moveset[0] = buff_move
-			} else {
-				moveset[0] = summon_move
-			}
-		} else {
-			move_index = (move_index + 1) % array_length(moveset);
-		}
-	}
+	
+	choose_move()
 	last_action_turn = global.enemy_turn;
 }

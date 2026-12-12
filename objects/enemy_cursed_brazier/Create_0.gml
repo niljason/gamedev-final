@@ -10,30 +10,20 @@ moveset_state = 0
 idle_move = {}
 light_move = {mystery: true}
 attack_move = {attack: {damage: 3, hits: 3}}
-moveset = [idle_move]
+moveset = [{}, {mystery: true}, {attack: {damage: 3, hits: 3}}, {stun: true}]
 
 function choose_move() {
-	if (phase_turn != -1 && global.enemy_turn > phase_turn) {
-		moveset_state = 2
-		return attack_move
+	if (move_index == 0) {
+		// keep sleeping
+		return
 	}
-
-	var _lighting = false
-	with (enemy_cursed_brazier) {
-		if (id != other.id && moveset_state == 1) {
-			_lighting = true
-		}
+	
+	if (move_index == 3) {
+		move_index = 1
+		return
 	}
-	if (phase_turn != -1 || _lighting) {
-		return idle_move
-	}
-
-	if (hp < max_hp) {
-		moveset_state = 1
-		return light_move
-	}
-
-	return idle_move
+	
+	move_index = 2
 }
 
 
