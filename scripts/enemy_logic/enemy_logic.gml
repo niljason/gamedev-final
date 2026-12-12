@@ -111,6 +111,16 @@ function spawn_enemies() {
 				global.enemy_instances,
 				_tree
 			);
+		} else if (global.enemy_types[0] == enemy_hellhound) {
+			// first one does move 1, second one does move 2
+			var _hound = instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
+			if (i == 0) {
+				_hound.move_index = 1
+			}
+			array_push(
+				global.enemy_instances,
+				_hound
+			);
 		} else {
 			array_push(
 				global.enemy_instances,
