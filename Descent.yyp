@@ -218,6 +218,7 @@
     {"id":{"name":"spr_cursed_brazier","path":"sprites/spr_cursed_brazier/spr_cursed_brazier.yy",},},
     {"id":{"name":"spr_debuff","path":"sprites/spr_debuff/spr_debuff.yy",},},
     {"id":{"name":"spr_deck_icon","path":"sprites/spr_deck_icon/spr_deck_icon.yy",},},
+    {"id":{"name":"spr_defiled","path":"sprites/spr_defiled/spr_defiled.yy",},},
     {"id":{"name":"spr_demon_head","path":"sprites/spr_demon_head/spr_demon_head.yy",},},
     {"id":{"name":"spr_die","path":"sprites/spr_die/spr_die.yy",},},
     {"id":{"name":"spr_discard_icon","path":"sprites/spr_discard_icon/spr_discard_icon.yy",},},
