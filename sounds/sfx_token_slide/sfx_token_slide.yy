@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":2.75,
+  "duration":1.8437642,
   "exportDir":"",
   "name":"sfx_token_slide",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"sfx_token_slide.wav",
-  "volume":1.0,
+  "volume":0.2,
 }

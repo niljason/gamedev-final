@@ -18,16 +18,16 @@ combat_track = make_track(msc_combat, 0.1)
 event_track = make_track(msc_event, 0.1)
 
 function update_track(_track, _wanted, _out_s) {
-	var _dt = delta_time / 1000000
+	var _frames = game_get_speed(gamespeed_fps)
 
 	if (_wanted) {
 		if (audio_is_paused(_track.sound)) {
 			audio_resume_sound(_track.sound)
 		}
-		_track.mix = min(1, _track.mix + _dt / fade_s)
+		_track.mix = min(1, _track.mix + 1 / (fade_s * _frames))
 	}
 	else {
-		_track.mix = max(0, _track.mix - _dt / _out_s)
+		_track.mix = max(0, _track.mix - 1 / (_out_s * _frames))
 	}
 
 	if (_track.mix <= 0) {
@@ -39,5 +39,5 @@ function update_track(_track, _wanted, _out_s) {
 
 	var _pos = audio_sound_get_track_position(_track.sound)
 	var _edge = clamp(min(_pos, _track.length - _pos) / loop_fade_s, 0, 1)
-	audio_sound_gain(_track.sound, _track.volume * _track.mix * _edge, delta_time / 1000)
+	audio_sound_gain(_track.sound, _track.volume * _track.mix * _edge, 1000 / _frames)
 }

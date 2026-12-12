@@ -632,3 +632,19 @@ function visitable() {
 
 	can_visit = true;
 }
+
+function enter_node(_node) {
+	global.current_encounter = _node
+
+	switch (_node.object_index) {
+		case map_campfire_node:
+			start_event(ENCOUNTER_EVENT.CAMPFIRE)
+			break
+		case map_event_node:
+			start_event(random_encounter(_node))
+			break
+		default:
+			start_combat(random_encounter(_node))
+			break
+	}
+}
