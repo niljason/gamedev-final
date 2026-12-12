@@ -13,21 +13,12 @@ function enemy_death(_id) {
 	var _obj = _id.object_index
 	var _spawning = false
 	switch(_obj) {
-		case enemy_bloodroot_tree:
-			if(_id.phase == 1) {
-				with (enemy_bloodroot_tree) {
-					if (id != _id) {
-						hp = 0
-					}
-				}
-			}
-			break
 		case enemy_corrupted_slime: 
 			spawn_enemy(enemy_big_slime, 2)	
 			_spawning = true
 			break
 		case enemy_big_slime: 
-			spawn_enemy(enemy_slime, 2)	
+			spawn_enemy(enemy_slime, 2)
 			_spawning = true
 			break
 		case enemy_old_soul:
