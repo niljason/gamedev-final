@@ -242,12 +242,6 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 				apply_flames_of_hell();
 				break;
 			case "stun":
-				if(spawned == true) {
-					spawned = false
-					move_index = 0
-					needs_damage_recalculation = true
-					moveset = base_moveset
-				}
 				break
 			case "mystery":
 				if (_actor.object_index == enemy_chained_one) {
@@ -469,6 +463,7 @@ function spawn_enemy(_enemy, _count = 1) {
 			_inst.last_action_turn = global.enemy_turn
 		} else {
 			_inst.spawned = true
+			_inst.moveset = _inst.spawn_move
 			global.enemy_actions_remaining += 1
 		}
 

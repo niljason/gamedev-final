@@ -512,6 +512,11 @@ function apply_statuses(_statuses, _target, _player_applied) {
 				record_player_status_gain(_status_name, _add_val);
 			}
 			_applied_siphon = _applied_siphon || (_status_name == "siphon" && _add_val > 0 && !_remove_all);
+			
+			// make all enemies recalculate damage if any debuffs are applied (vuln specifically)
+			array_foreach(global.enemy_instances, function(inst, index) {
+				inst.needs_damage_recalculation = true
+			})
 		}
 	}
 
