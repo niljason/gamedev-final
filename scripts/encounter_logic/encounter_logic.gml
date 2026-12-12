@@ -126,11 +126,20 @@ function build_map() {
 	// 3-5 nodes a level
 	// <=2 merge and <=1 split a level
 
-	// update all node difficult later
+	// node rules
+	// any single path from a root to the boss has at most:
+	//   4 easy (root nodes count as easy), 5 hard, 3 elite, 4 event
+	// last level is all campfires
+	// 4 more campfires, one each in levels 5-8 (none in the first 4 or last 4 levels)
+	// easy nodes only in levels 1-4, and never after a hard node on the same path
+	// elites only from level 7 on (halfway)
+	// one lane has 3 elites
+	// events: at most 2 per level
+	// no elite into elite and no campfire into campfire
 
 	// Level 1 - 4 nodes
 	var _l1 = [];
-	array_push(_l1, create_root_node(_x[1], map_test_node));
+	array_push(_l1, create_root_node(_x[1], map_root_node));
 	array_push(_l1, create_root_node(_x[3], map_root_node));
 	array_push(_l1, create_root_node(_x[4], map_root_node));
 	array_push(_l1, create_root_node(_x[6], map_root_node));
@@ -163,7 +172,7 @@ function build_map() {
 	with (_l1[3]) {
 		_l2 = array_concat(
 			_l2,
-			connect_single_nodes([{node_type: map_easy_node, x_pos: _x[6]}])
+			connect_single_nodes([{node_type: map_event_node, x_pos: _x[6]}])
 		);
 	}
 
@@ -179,7 +188,7 @@ function build_map() {
 		_l3 = array_concat(
 			_l3,
 			connect_merged_nodes(
-				[{node_type: map_easy_node, x_pos: _x[1], other_node: _l2[2]}]
+				[{node_type: map_event_node, x_pos: _x[1], other_node: _l2[2]}]
 			)
 		);
 	}
@@ -194,7 +203,7 @@ function build_map() {
 	with (_l2[4]) {
 		_l3 = array_concat(
 			_l3,
-			connect_single_nodes([{node_type: map_easy_node, x_pos: _x[5]}])
+			connect_single_nodes([{node_type: map_event_node, x_pos: _x[5]}])
 		);
 	}
 
@@ -215,13 +224,13 @@ function build_map() {
 	with (_l3[2]) {
 		_l4 = array_concat(
 			_l4,
-			connect_single_nodes([{node_type: map_hard_node, x_pos: _x[4]}])
+			connect_single_nodes([{node_type: map_event_node, x_pos: _x[4]}])
 		);
 	}
 	with (_l3[3]) {
 		_l4 = array_concat(
 			_l4,
-			connect_single_nodes([{node_type: map_hard_node, x_pos: _x[5]}])
+			connect_single_nodes([{node_type: map_easy_node, x_pos: _x[5]}])
 		);
 	}
 
@@ -230,27 +239,27 @@ function build_map() {
 	with (_l4[0]) {
 		_l5 = array_concat(
 			_l5,
-			connect_single_nodes([{node_type: map_elite_node, x_pos: _x[1]}])
+			connect_single_nodes([{node_type: map_hard_node, x_pos: _x[1]}])
 		);
 	}
 	with (_l4[1]) {
 		_l5 = array_concat(
 			_l5,
 			connect_merged_nodes(
-				[{node_type: map_elite_node, x_pos: _x[2], other_node: _l4[2]}]
+				[{node_type: map_hard_node, x_pos: _x[2], other_node: _l4[2]}]
 			)
 		);
 	}
 	with (_l4[2]) {
 		_l5 = array_concat(
 			_l5,
-			connect_single_nodes([{node_type: map_hard_node, x_pos: _x[4]}])
+			connect_single_nodes([{node_type: map_event_node, x_pos: _x[4]}])
 		);
 	}
 	with (_l4[3]) {
 		_l5 = array_concat(
 			_l5,
-			connect_single_nodes([{node_type: map_hard_node, x_pos: _x[6]}])
+			connect_single_nodes([{node_type: map_campfire_node, x_pos: _x[6]}])
 		);
 	}
 
@@ -259,7 +268,7 @@ function build_map() {
 	with (_l5[0]) {
 		_l6 = array_concat(
 			_l6,
-			connect_single_nodes([{node_type: map_hard_node, x_pos: _x[0]}])
+			connect_single_nodes([{node_type: map_event_node, x_pos: _x[0]}])
 		);
 	}
 	with (_l5[1]) {
@@ -267,8 +276,8 @@ function build_map() {
 			_l6,
 			connect_single_nodes(
 				[
-					{node_type: map_hard_node, x_pos: _x[1]},
-					{node_type: map_elite_node, x_pos: _x[2]}
+					{node_type: map_elite_node, x_pos: _x[1]},
+					{node_type: map_event_node, x_pos: _x[2]}
 				]
 			)
 		);
@@ -277,14 +286,14 @@ function build_map() {
 		_l6 = array_concat(
 			_l6,
 			connect_merged_nodes(
-				[{node_type: map_elite_node, x_pos: _x[4], other_node: _l5[3]}]
+				[{node_type: map_hard_node, x_pos: _x[4], other_node: _l5[3]}]
 			)
 		);
 	}
 	with (_l5[3]) {
 		_l6 = array_concat(
 			_l6,
-			connect_single_nodes([{node_type: map_elite_node, x_pos: _x[7]}])
+			connect_single_nodes([{node_type: map_hard_node, x_pos: _x[7]}])
 		);
 	}
 
@@ -293,21 +302,21 @@ function build_map() {
 	with (_l6[0]) {
 		_l7 = array_concat(
 			_l7,
-			connect_single_nodes([{node_type: map_hard_node, x_pos: _x[1]}])
+			connect_single_nodes([{node_type: map_elite_node, x_pos: _x[1]}])
 		);
 	}
 	with (_l6[1]) {
 		_l7 = array_concat(
 			_l7,
 			connect_merged_nodes(
-				[{node_type: map_hard_node, x_pos: _x[2], other_node: _l6[2]}]
+				[{node_type: map_event_node, x_pos: _x[2], other_node: _l6[2]}]
 			)
 		);
 	}
 	with (_l6[2]) {
 		_l7 = array_concat(
 			_l7,
-			connect_single_nodes([{node_type: map_elite_node, x_pos: _x[3]}])
+			connect_single_nodes([{node_type: map_hard_node, x_pos: _x[3]}])
 		);
 	}
 	with (_l6[3]) {
@@ -338,8 +347,8 @@ function build_map() {
 			_l8,
 			connect_single_nodes(
 				[
-					{node_type: map_campfire_node, x_pos: _x[3]},
-					{node_type: map_campfire_node, x_pos: _x[4]}
+					{node_type: map_elite_node, x_pos: _x[3]},
+					{node_type: map_hard_node, x_pos: _x[4]}
 				]
 			)
 		);
@@ -360,7 +369,7 @@ function build_map() {
 			_l9,
 			connect_single_nodes(
 				[
-					{node_type: map_campfire_node, x_pos: _x[1]}
+					{node_type: map_hard_node, x_pos: _x[1]}
 				]
 			)
 		);
@@ -370,7 +379,7 @@ function build_map() {
 			_l9,
 			connect_single_nodes(
 				[
-					{node_type: map_campfire_node, x_pos: _x[2]}
+					{node_type: map_event_node, x_pos: _x[2]}
 				]
 			)
 		);
@@ -380,7 +389,7 @@ function build_map() {
 			_l9,
 			connect_single_nodes(
 				[
-					{node_type: map_campfire_node, x_pos: _x[3]}
+					{node_type: map_elite_node, x_pos: _x[3]}
 				]
 			)
 		);
@@ -390,8 +399,8 @@ function build_map() {
 			_l9,
 			connect_single_nodes(
 				[
-					{node_type: map_campfire_node, x_pos: _x[4]},
-					{node_type: map_campfire_node, x_pos: _x[6]}
+					{node_type: map_event_node, x_pos: _x[4]},
+					{node_type: map_elite_node, x_pos: _x[6]}
 				]
 			)
 		);
@@ -403,7 +412,7 @@ function build_map() {
 		_l10 = array_concat(
 			_l10,
 			connect_merged_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[1], other_node: _l9[1]}]
+				[{node_type: map_elite_node, x_pos: _x[1], other_node: _l9[1]}]
 			)
 		);
 	}
@@ -411,7 +420,7 @@ function build_map() {
 		_l10 = array_concat(
 			_l10,
 			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[2]}]
+				[{node_type: map_event_node, x_pos: _x[2]}]
 			)
 		);
 	}
@@ -419,7 +428,7 @@ function build_map() {
 		_l10 = array_concat(
 			_l10,
 			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[3]}]
+				[{node_type: map_elite_node, x_pos: _x[5]}]
 			)
 		);
 	}
@@ -427,7 +436,7 @@ function build_map() {
 		_l10 = array_concat(
 			_l10,
 			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[7]}]
+				[{node_type: map_hard_node, x_pos: _x[7]}]
 			)
 		);
 	}
@@ -438,7 +447,7 @@ function build_map() {
 		_l11 = array_concat(
 			_l11,
 			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[2]}]
+				[{node_type: map_elite_node, x_pos: _x[2]}]
 			)
 		);
 	}
@@ -446,7 +455,7 @@ function build_map() {
 		_l11 = array_concat(
 			_l11,
 			connect_merged_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[3], other_node: _l10[2]}]
+				[{node_type: map_elite_node, x_pos: _x[3], other_node: _l10[2]}]
 			)
 		);
 	}
@@ -454,7 +463,7 @@ function build_map() {
 		_l11 = array_concat(
 			_l11,
 			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[5]}]
+				[{node_type: map_elite_node, x_pos: _x[5]}]
 			)
 		);
 	}
@@ -462,7 +471,7 @@ function build_map() {
 		_l11 = array_concat(
 			_l11,
 			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[6]}]
+				[{node_type: map_elite_node, x_pos: _x[6]}]
 			)
 		);
 	}
@@ -502,75 +511,7 @@ function build_map() {
 		);
 	}
 	
-	// level 13 - 5 nodes
-	var _l13 = [];
-	with (_l12[0]) {
-		_l13 = array_concat(
-			_l13,
-			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[1]}]
-			)
-		);
-	}
-	with (_l12[1]) {
-		_l13 = array_concat(
-			_l13,
-			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[2]}]
-			)
-		);
-		_l13 = array_concat(
-			_l13,
-			connect_merged_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[4], other_node: _l12[2]}]
-			)
-		);
-	}
-	with (_l12[3]) {
-		_l13 = array_concat(
-			_l13,
-			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[7]}]
-			)
-		);
-	}
-	
-	// level 14 - 4 nodes
-	var _l14 = [];
-	with (_l13[0]) {
-		_l14 = array_concat(
-			_l14,
-			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[1]}]
-			)
-		);
-	}
-	with (_l13[1]) {
-		_l14 = array_concat(
-			_l14,
-			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[3]}]
-			)
-		);
-	}
-	with (_l13[2]) {
-		_l14 = array_concat(
-			_l14,
-			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[5]}]
-			)
-		);
-	}
-	with (_l13[3]) {
-		_l14 = array_concat(
-			_l14,
-			connect_single_nodes(
-				[{node_type: map_campfire_node, x_pos: _x[6]}]
-			)
-		);
-	}
-	
-	merga_all(_x[4], _l14);
+	merga_all(_x[4], _l12);
 }
 
 function connect_single_nodes(_node) {
