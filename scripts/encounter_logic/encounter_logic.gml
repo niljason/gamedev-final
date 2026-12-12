@@ -131,11 +131,8 @@ function build_map() {
 	//   4 easy (root nodes count as easy), 5 hard, 3 elite, 4 event
 	// last level is all campfires
 	// 4 more campfires, one each in levels 5-8 (none in the first 4 or last 4 levels)
-	// easy nodes only in levels 1-4, and never after a hard node on the same path
+	// easy nodes only in levels 1-4, and never after a hard node 
 	// elites only from level 7 on (halfway)
-	// one lane has 3 elites
-	// events: at most 2 per level
-	// no elite into elite and no campfire into campfire
 
 	// Level 1 - 4 nodes
 	var _l1 = [];

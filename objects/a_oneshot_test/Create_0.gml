@@ -1,6 +1,6 @@
 // Inherit the parent event
 event_inherited();
-energy = 1;
+energy = 0;
 atk_val = 500;
 name = "Oneshot...";
 targets_single_enemy = true

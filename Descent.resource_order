@@ -39,6 +39,7 @@
     {"name":"a_swallow_soul","order":11,"path":"objects/a_swallow_soul/a_swallow_soul.yy",},
     {"name":"a_weak_test","order":6,"path":"objects/a_weak_test/a_weak_test.yy",},
     {"name":"accept_hud","order":2,"path":"objects/accept_hud/accept_hud.yy",},
+    {"name":"audio_manager","order":2,"path":"objects/audio_manager/audio_manager.yy",},
     {"name":"base_card","order":5,"path":"objects/base_card/base_card.yy",},
     {"name":"base_junk_card","order":6,"path":"objects/base_junk_card/base_junk_card.yy",},
     {"name":"base_player_card","order":7,"path":"objects/base_player_card/base_player_card.yy",},

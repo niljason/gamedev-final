@@ -12,35 +12,7 @@ function add_base_deck_card(_card_obj) {
 
 for (var i = 0; i < 4; i++) {
 	add_base_deck_card(a_strike)
-}
-for (var i = 0; i < 4; i++) {
-	// tetsing
-	// teto???
-	add_base_deck_card(s_peek)
 	add_base_deck_card(a_block)
-	/*
-	var _reaper = instance_create_depth(_deckx, -200, 0, a_reaper);
-	array_push(global.base_deck, _reaper);
-	
-	var _oneshot = instance_create_depth(_deckx, -200, 0, a_oneshot_test);
-	array_push(global.base_deck, _oneshot);	
-	var _draw = instance_create_depth(_deckx, -200, 0, a_draw_test);
-	array_push(global.base_deck, _draw);
-	var _weak = instance_create_depth(_deckx, -200, 0, a_weak_test)
-	array_push(global.base_deck, _weak);
-	var _siphon = instance_create_depth(_deckx, -200, 0, a_siphon_test)
-	array_push(global.base_deck, _siphon);
-	var _multi_status = instance_create_depth(_deckx, -200, 0, a_multi_status_test)
-	array_push(global.base_deck, _multi_status);
-	var ritual = instance_create_depth(_deckx, -200, 0, a_ritual_test)
-	array_push(global.base_deck, ritual);
-	var strength = instance_create_depth(_deckx, -200, 0, a_strength_test)
-	array_push(global.base_deck, strength);
-	var pull = instance_create_depth(_deckx, -200, 0, a_pull_test);
-	array_push(global.base_deck, pull);
-	var push = instance_create_depth(_deckx, -200, 0, a_push_test);
-	array_push(global.base_deck, push);
-	*/
 }
 
 var _drain = instance_create_depth(_deckx, -200, 0, a_drain);
@@ -165,10 +137,10 @@ function replace_deck_with_op_cards() {
 	hand_needs_reposition = true;
 
 	var _op_cards = [
-		a_strike,
+		a_draw_test,
 		a_oneshot_test,
-		a_invulnerable_test,
-		a_invulnerable_test,
+		a_oneshot_test,
+		a_oneshot_test,
 		a_invulnerable_test,
 	];
 	for (var i = 0; i < array_length(_op_cards); i++) {
