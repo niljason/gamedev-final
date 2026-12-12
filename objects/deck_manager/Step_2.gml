@@ -103,10 +103,6 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			status_effects.die--;
 		}
 	}
-	// move all cards in draw to the draw pile's x so it looks like drawing
-	array_foreach(draw, function(_card, _index) {
-		_card.x = draw_pile_hud.x;
-	})
 	
 	// apply trinket first
 	if (obj_player.status_effects.hourglass > 0 and (global.combat_turn - 1) % 3 == 0) {
@@ -115,7 +111,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	var _freeze = obj_player.status_effects.freeze;
 	
-	// has ascension power and ritual meats threshold than draw = ascension
+	// has ascension power and ritual meets threshold than draw = ascension
 	var _ascension_draw = (
 		obj_player.status_effects.ascension > 0
 		&& obj_player.status_effects.ritual >= obj_player.status_effects.ascension_threshold
@@ -200,8 +196,8 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	// dont discard if freeze -- corrupted slime
 	var _freeze = obj_player.status_effects.freeze == 1
-	var _retained_hand = [];
 	if(!_freeze) {
+		var _retained_hand = [];
 		// discard hand
 		while (array_length(hand) > 0) {
 			var discarded_card = array_pop(hand);
@@ -225,8 +221,8 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 				array_push(discard, discarded_card);
 			}
 		}
+		hand = _retained_hand;
 	}
-	hand = _retained_hand;
 	hand_needs_reposition = true;
 
 	global.game_state = GAME_STATE.ENEMY_TURN;
