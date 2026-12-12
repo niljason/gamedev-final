@@ -31,7 +31,14 @@ font_enable_effects(
 
 draw_set_font(global.game_font);
 
-global.trinket_pool = [trinket_chalice, trinket_hourglass, trinket_stuck_sword]
+/*
+global.trinket_pool = [trinket_chalice, trinket_hourglass, trinket_stuck_sword, 
+						trinket_ritual_candle, trinket_red_thread, trinket_cursed_apple,
+						trinket_black_scale, trinket_dark_eye
+					]
+*/
+global.trinket_pool = [trinket_cursed_apple, trinket_dark_eye]
+array_shuffle_ext(global.trinket_pool)
 
 // add attack, skill, and power tags
 var _attacks = [
@@ -115,5 +122,5 @@ scroll_vel = 0
 scroll_accel = 16
 scroll_max = 64
 scroll_fric = 0.25
-scroll_min_y = -1000  
+scroll_min_y = -2150
 scroll_max_y = 100

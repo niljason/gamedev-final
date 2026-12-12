@@ -255,17 +255,20 @@ function resolve_card_effect(_effect, _target) {
 }
 
 function finish_card_play(id, _exhaust) {
-	var _flames = obj_player.status_effects.flames_of_hell == 1
+	var _flames = obj_player.status_effects.flames_of_hell > 0 and obj_player.cards_played_this_turn == 0
+	obj_player.cards_played_this_turn += 1
+
 	with(obj_player) {
 		var _s = status_effects
-		// flames of hell
-		if (_flames) {
-			_s.flames_of_hell = 0;
-		}
 	
 		// vital
 		if( _s.vital > 0) {
 			_s.block += _s.vital
+		}
+		
+		// black scale
+		if( _s.black_scale > 0 and asset_has_tags(id.object_index, "attack", asset_object)) {
+			_s.block += 1
 		}
 	}
 
@@ -494,7 +497,6 @@ function apply_statuses(_statuses, _target, _player_applied) {
 			_target_status = obj_player.status_effects;
 			var _curr_val = struct_get(_target_status, _status_name);
 			if (_status_name == "flames_of_hell") {
-				obj_player.flames_of_hell_active = !_remove_all
 				with (enemy_guardian_2) {
 					array_shift(moveset)
 					move_index = 0
@@ -629,7 +631,7 @@ function reset_status() {
 	with(obj_player) {
 		last_turn_vuln = 0
 		last_turn_weak = 0
-		flames_of_hell_active = false
+		cards_played_this_turn = 0
 	}
 	
 }

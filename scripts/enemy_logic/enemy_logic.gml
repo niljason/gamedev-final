@@ -62,6 +62,11 @@ function enemy_death(_id) {
 			phase_turn = global.enemy_turn;
 		}
 	}
+	
+	// cursed apple
+	if (obj_player.status_effects.cursed_apple) {
+		heal(2, obj_player)
+	}
 }
 
 function update_enemy_pos(idx) {

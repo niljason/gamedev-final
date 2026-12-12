@@ -77,6 +77,7 @@ enum GAME_STATE {
 }
 
 global.game_state = GAME_STATE.MAP;
+global.combat_turn = 0
 global.enemy_turn = 0;
 global.enemy_actions_remaining = 0;
 global.selected_card = undefined;
