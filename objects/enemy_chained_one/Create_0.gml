@@ -14,7 +14,7 @@ moveset = [
 		}
 	]},
 	{attack: {damage: 4, hits: 8}},
-	{absorb: true}
+	{mystery: true}
 ];
 
 second_phase_hp = 666
@@ -41,12 +41,6 @@ second_phase_moveset = [
 ]
 
 injured_soul_move = {attack: {damage: 15, hits: 1}}
-
-function give_souls_block(_value) {
-	with(enemy_soul_base) {
-		status_effects.block += _value
-	}
-}
 
 function absorb_soul() {
 	for(var i = 0; i<array_length(global.enemy_instances); i++) {
