@@ -1,4 +1,4 @@
-max_hp = 66;
+max_hp = 999999;
 hp = max_hp;
 hit_flash = 0
 

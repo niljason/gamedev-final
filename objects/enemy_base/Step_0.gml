@@ -51,9 +51,4 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.ene
 		move_enemy(pushed_x);
 	}
 	begin_enemy_action(id, _move, _actions);
-
-	if (object_index != enemy_duelist) {
-		move_index = (move_index + 1) % array_length(moveset);
-	}
-	last_action_turn = global.enemy_turn;
 }

@@ -3,7 +3,6 @@
   "%Name":"enemy_big_slime",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"enemy_big_slime",
@@ -34,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_enemy_base",
-    "path":"sprites/spr_enemy_base/spr_enemy_base.yy",
+    "name":"spr_big_slime",
+    "path":"sprites/spr_big_slime/spr_big_slime.yy",
   },
   "spriteMaskId":null,
   "visible":true,

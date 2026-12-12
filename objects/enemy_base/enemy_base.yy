@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_enemy_base",
-    "path":"sprites/spr_enemy_base/spr_enemy_base.yy",
+    "name":"spr_base_enemy",
+    "path":"sprites/spr_base_enemy/spr_base_enemy.yy",
   },
   "spriteMaskId":null,
   "visible":true,

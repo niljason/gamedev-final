@@ -454,6 +454,10 @@ function heal(_amount, _target) {
 
 function gain_block(_val) {
 	obj_player.status_effects.block += _val;
+	if (instance_exists(enemy_soul_eater) and _val > 0 and enemy_soul_eater.status_effects.sunderer == 4) {
+		enemy_soul_eater.status_effects.temp_strength += 2
+		enemy_soul_eater.needs_damage_recalculation = true
+	}
 }
 
 function draw_from_deck(num_cards) {
@@ -512,6 +516,11 @@ function apply_statuses(_statuses, _target, _player_applied) {
 				record_player_status_gain(_status_name, _add_val);
 			}
 			_applied_siphon = _applied_siphon || (_status_name == "siphon" && _add_val > 0 && !_remove_all);
+			
+			// make all enemies recalculate damage if any debuffs are applied (vuln specifically)
+			array_foreach(global.enemy_instances, function(inst, index) {
+				inst.needs_damage_recalculation = true
+			})
 		}
 	}
 
