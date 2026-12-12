@@ -5,7 +5,7 @@ hp = max_hp;
 
 spawn_move = [{stun: true}]
 base_moveset = [
-	{attack: {damage: 4, hits: 1}, pull: 1},
+	{attack: {damage: 4, hits: 1}},
 	{
 		statuses: [
 			{
@@ -15,7 +15,7 @@ base_moveset = [
 			}
 		],
 	},
-	{attack: {damage: 4, hits: 1}, push: 1}
+	{attack: {damage: 9, hits: 1}}
 ];
 
 moveset = base_moveset

@@ -94,6 +94,9 @@ function spawn_enemies() {
 	var _x = room_width / 2 + 400;
 	var _y = room_height / 2 + 100;
 	var _offset = 128;
+	
+	// for trees
+	var _random_val = irandom(3)
 
 	for (var i = 0; i < array_length(global.enemy_types); i++) {
 		// for specific enemies
@@ -108,6 +111,15 @@ function spawn_enemies() {
 			repeat (_set[i]) {
 				array_push(_moveset, array_shift(_moveset));
 			}
+		} else if (global.enemy_types[0] == enemy_bloodroot_tree) {
+			var _tree = instance_create_depth(_x + i * _offset, _y, 0, global.enemy_types[i])
+			if (i == _random_val) {
+				_tree.real_one = true
+			}
+			array_push(
+				global.enemy_instances,
+				_tree
+			);
 		} else {
 			array_push(
 				global.enemy_instances,
@@ -273,6 +285,11 @@ function update_enemy_action() {
 
 	if (_action.phase == "NEXT") {
 		if (_action.action_index >= array_length(_action.actions)) {
+			with (_action.actor) {
+				needs_damage_recalculation = true
+				choose_move()
+				last_action_turn = global.enemy_turn;
+			}
 			deck_manager.combat_action = undefined;
 			global.enemy_actions_remaining -= 1;
 			global.game_state = GAME_STATE.ENEMY_TURN;

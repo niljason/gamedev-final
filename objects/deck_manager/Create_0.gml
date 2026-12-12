@@ -158,10 +158,10 @@ function replace_deck_with_op_cards() {
 	hand_needs_reposition = true;
 
 	var _op_cards = [
+		a_strike,
 		a_oneshot_test,
 		a_oneshot_test,
 		a_oneshot_test,
-		a_invulnerable_test,
 		a_invulnerable_test,
 	];
 	for (var i = 0; i < array_length(_op_cards); i++) {

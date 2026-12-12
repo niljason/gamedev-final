@@ -51,7 +51,4 @@ if (global.game_state == GAME_STATE.ENEMY_TURN && last_action_turn != global.ene
 		move_enemy(pushed_x);
 	}
 	begin_enemy_action(id, _move, _actions);
-	
-	choose_move()
-	last_action_turn = global.enemy_turn;
 }

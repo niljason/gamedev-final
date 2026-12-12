@@ -43,11 +43,11 @@ global.easy_encounter = [
 		];
 global.hard_encounter = [
 			{wizard_and_fire: [enemy_cursed_brazier, enemy_cursed_brazier, enemy_cursed_brazier, enemy_wizard_puff]},
-			{giant_skull: [enemy_giant_skull]},
+			//{giant_skull: [enemy_giant_skull]},
 			{void_portal: [enemy_void_portal]},
 			{grove_of_trees: [enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree, enemy_bloodroot_tree]},
 			{hellhound_duo: [enemy_hellhound, enemy_hellhound]},
-			{puff_court: [enemy_warrior_puff, enemy_warrior_puff, enemy_king_puff]}
+			//{puff_court: [enemy_warrior_puff, enemy_warrior_puff, enemy_king_puff]}
 		];
 global.elite_encounter = [
 			{duelist: [enemy_duelist, enemy_cover, enemy_cover, enemy_cover]},
