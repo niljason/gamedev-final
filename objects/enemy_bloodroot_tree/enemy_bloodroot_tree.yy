@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_enemy_base",
-    "path":"sprites/spr_enemy_base/spr_enemy_base.yy",
+    "name":"spr_bloodroot_tree",
+    "path":"sprites/spr_bloodroot_tree/spr_bloodroot_tree.yy",
   },
   "spriteMaskId":null,
   "visible":true,

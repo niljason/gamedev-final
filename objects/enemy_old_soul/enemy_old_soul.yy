@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_enemy_base",
-    "path":"sprites/spr_enemy_base/spr_enemy_base.yy",
+    "name":"spr_old_soul",
+    "path":"sprites/spr_old_soul/spr_old_soul.yy",
   },
   "spriteMaskId":null,
   "visible":true,

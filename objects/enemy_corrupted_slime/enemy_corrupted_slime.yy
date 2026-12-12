@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_enemy_base",
-    "path":"sprites/spr_enemy_base/spr_enemy_base.yy",
+    "name":"spr_corrupted_slime",
+    "path":"sprites/spr_corrupted_slime/spr_corrupted_slime.yy",
   },
   "spriteMaskId":null,
   "visible":true,
