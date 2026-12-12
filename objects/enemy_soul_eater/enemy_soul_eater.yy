@@ -1,12 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_chained_one",
+  "%Name":"enemy_soul_eater",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_chained_one",
+  "name":"enemy_soul_eater",
   "overriddenProperties":[],
   "parent":{
     "name":"boss",
@@ -34,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_chained_one",
-    "path":"sprites/spr_chained_one/spr_chained_one.yy",
+    "name":"spr_soul_eater",
+    "path":"sprites/spr_soul_eater/spr_soul_eater.yy",
   },
   "spriteMaskId":null,
   "visible":true,

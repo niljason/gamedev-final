@@ -129,7 +129,7 @@ function spawn_enemies() {
 		}
 	}
 
-	// bloodrot tree
+	// bloodroot tree
 	if (
 		array_length(global.enemy_instances) > 0
 		&& global.enemy_instances[0].object_index == enemy_bloodroot_tree
@@ -203,7 +203,7 @@ function begin_enemy_action(_actor, _move, _actions) {
 function enemy_action_damage(_actor, _value) {
 	var _weakness_mult = 0.75;
 	var _vulnerable_mult = 1.5;
-	var _damage = _value.damage + _actor.status_effects.strength - _actor.status_effects.siphon;
+	var _damage = _value.damage + _actor.status_effects.strength + _actor.status_effects.temp_strength - _actor.status_effects.siphon;
 	_damage = max(0, _damage);
 	if (_actor.status_effects.weak > 0) {
 		_damage *= _weakness_mult;
@@ -245,7 +245,7 @@ function resolve_enemy_non_attack(_actor, _name, _value) {
 			case "stun":
 				break
 			case "mystery":
-				if (_actor.object_index == enemy_chained_one) {
+				if (_actor.object_index == enemy_soul_eater) {
 					_actor.absorb_soul()
 				} else if (_actor.object_index == enemy_cursed_brazier) {
 					_actor.light_enemies();
@@ -349,44 +349,6 @@ function update_enemy_action() {
 	}
 
 	deck_manager.combat_action = _action;
-}
-
-function enemy_turn(_move, _actions) {
-	for (var i = 0; i < array_length(_actions); i++) {
-		var _action = _actions[i];
-		var _value = variable_struct_get(_move, _action);
-
-		switch (_action) {
-			case "attack":
-				var _damage = calculate_enemy_damage(_value);
-				if (status_effects.siphon > 0) {
-					// need to decrement siphon here because calculation is read only
-					status_effects.siphon -= 1;
-				}
-				// naive multiplication of damage
-				_damage *= _value.hits;
-
-				var _blocked = min(obj_player.status_effects.block, _damage);
-				_damage -= _blocked;
-
-				obj_player.status_effects.block -= _blocked;
-				obj_player.hp -= _damage;
-				break;
-			case "block":
-				status_effects.block += _value;
-				break;
-			case "statuses":
-				// this function lives in card_logic but it can also be used here
-				apply_statuses(_value, id, false);
-				break;
-			case "push":
-				enemy_move_back(_value);
-				break;
-			case "pull":
-				enemy_move_up(_value);
-				break;
-		}
-	}
 }
 
 function enemy_move_back(_val) {

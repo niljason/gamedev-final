@@ -2,7 +2,7 @@ event_inherited();
 
 max_hp = 333;
 hp = max_hp
-remove_absorb = true
+sundering = false
 
 moveset = [
 	{attack: {damage: 10, hits: 2}},
@@ -16,11 +16,6 @@ moveset = [
 	{attack: {damage: 4, hits: 8}},
 	{mystery: true}
 ];
-
-second_phase_hp = 666
-buff_1 = false
-buff_2 = false
-buff_3 = false
 
 second_phase_moveset = [
 	{
@@ -49,13 +44,15 @@ function absorb_soul() {
 		
 		switch(_type) {
 			case enemy_elder_soul:
-				buff_1 = true
+				status_effects.strength += 5
 				break
 			case enemy_injured_soul:
-				buff_2 = true
+				sundering = true
+				array_push(second_phase_moveset, injured_soul_move)
 				break
 			case enemy_ill_soul:
-				buff_3 = true
+				max_hp += 333
+				hp += 333
 				break
 		}
 		
@@ -65,4 +62,16 @@ function absorb_soul() {
 			return
 		}
 	}
+}
+
+function choose_move() {
+	// if no souls are alive, phase 2
+	// otherwise, phase 1
+	if (sundering) {
+		status_effects.sunderer = (status_effects.sunderer % 4) + 1;
+	}
+	if (!instance_exists(enemy_soul_base)) {
+		moveset = second_phase_moveset
+	}
+	move_index = (move_index + 1) % array_length(moveset);
 }

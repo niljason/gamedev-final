@@ -14,7 +14,8 @@ status_effects = {
 	sharpen: 0,
 	stunned: 0,
 	vulnerable: 0,
-	sunder: 0
+	sunderer: 0,
+	temp_strength: 0
 };
 
 phase = 0;

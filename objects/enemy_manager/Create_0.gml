@@ -36,10 +36,11 @@ global.combat_reward = 0;
 combat_state = false;
 
 global.easy_encounter = [
-			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
-			{puff_party: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
-			{demon_below: [enemy_demon_head]},
-			{poltergeist: [enemy_polter, enemy_geist]}
+			{boss: [enemy_elder_soul,enemy_injured_soul, enemy_ill_soul, enemy_soul_eater]},
+			//{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
+			//{puff_party: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
+			//{demon_below: [enemy_demon_head]},
+			//{poltergeist: [enemy_polter, enemy_geist]}
 		];
 global.hard_encounter = [
 			{wizard_and_fire: [enemy_cursed_brazier, enemy_cursed_brazier, enemy_cursed_brazier, enemy_wizard_puff]},
@@ -55,7 +56,7 @@ global.elite_encounter = [
 			{corrupted_slime: [enemy_corrupted_slime]}
 		];
 global.boss_encounter = [
-			{boss: [enemy_elder_soul,enemy_injured_soul, enemy_ill_soul, enemy_chained_one]},
+			{boss: [enemy_elder_soul,enemy_injured_soul, enemy_ill_soul, enemy_soul_eater]},
 ]
 		
 array_shuffle_ext(global.easy_encounter)
