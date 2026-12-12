@@ -195,7 +195,7 @@ descriptions = {
 	},
 	die: {
 		title: "Die",
-		icon: noone,
+		icon: spr_die,
 		description: "At the end of X turn(s), set your HP to 0.",
 		card_description: "At the end of the countdown, set your HP to 0.",
 	},
