@@ -12,7 +12,7 @@ base_move = {
 	attack: {damage: 1, hits: 1}
 }
 	
-moveset = [{idle: true}]
+moveset = [{sleeping: true}]
 
 function random_enemy_move() {
 	if(!first_move_done) {

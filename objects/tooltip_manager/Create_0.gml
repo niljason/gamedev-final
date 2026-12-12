@@ -264,12 +264,16 @@ intent_descriptions = {
 		icon: noone,
 		description: "This enemy's intentions are unknown this turn (not attacking).",
 	},
+	sleeping: {
+		title: "Sleeping",
+		icon: noone,
+		description: "This enemy is doing nothing this turn.",
+	},
 	summon: {
 		title: "Summoning",
 		icon: noone,
 		description: "This enemy is going to summon another enemy.",
 	}
-	
 };
 
 description_instances = {};

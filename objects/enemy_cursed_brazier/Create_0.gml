@@ -10,7 +10,7 @@ moveset_state = 0
 idle_move = {}
 light_move = {mystery: true}
 attack_move = {attack: {damage: 3, hits: 3}}
-moveset = [{}, {mystery: true}, {attack: {damage: 3, hits: 3}}, {stun: true}]
+moveset = [{sleeping: true}, {mystery: true}, {attack: {damage: 3, hits: 3}}, {stun: true}]
 
 function choose_move() {
 	if (move_index == 0) {
