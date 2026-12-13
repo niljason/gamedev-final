@@ -49,6 +49,9 @@ function get_status_icon(_status_name) {
 		case "die": return spr_die;
 		case "sunderer": return spr_sunderer;
 		case "camouflage": return spr_camouflaged;
+		case "sleeping": return spr_sleep;
+		case "summon": return spr_summon;
+		case "mystery": return spr_mystery;
 	}
 
 	return -1;

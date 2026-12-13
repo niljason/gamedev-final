@@ -2,6 +2,13 @@ if (state == ENEMY_STATE.DEAD) {
 	exit;
 }
 
+// draw hitbox
+//draw_set_colour(c_red);
+//draw_set_alpha(0.5);
+//draw_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, false);
+//draw_set_alpha(1);
+//draw_set_colour(c_white);
+
 if (state == ENEMY_STATE.IDLE) {
 	draw_enemy_info();
 } else if (state == ENEMY_STATE.PULLED) {
