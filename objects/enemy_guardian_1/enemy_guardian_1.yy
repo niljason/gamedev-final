@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_guardian",
-    "path":"sprites/spr_guardian/spr_guardian.yy",
+    "name":"spr_guardian_1",
+    "path":"sprites/spr_guardian_1/spr_guardian_1.yy",
   },
   "spriteMaskId":null,
   "visible":true,
