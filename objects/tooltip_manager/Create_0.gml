@@ -267,12 +267,12 @@ intent_descriptions = {
 	},
 	mystery: { // use this for absorbing conduits/brazier lighting other braziers
 		title: "Unknown",
-		icon: noone,
+		icon: spr_mystery,
 		description: "This enemy's intentions are unknown this turn (not attacking).",
 	},
 	sleeping: {
 		title: "Sleeping",
-		icon: noone,
+		icon: spr_sleep,
 		description: "This enemy is doing nothing this turn.",
 	},
 	summon: {
