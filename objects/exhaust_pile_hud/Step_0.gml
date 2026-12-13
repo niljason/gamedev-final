@@ -1,7 +1,9 @@
 if (global.game_state == GAME_STATE.END_BATTLE || global.game_state == GAME_STATE.MAP) {
 	exhaust_pile_tooltip.visible = false;
+	is_displayed = false
 	exit;
 }
+is_displayed = true
 
 event_inherited();
 hud_x = display_get_gui_width() - gui_right_margin;

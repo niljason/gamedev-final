@@ -14,3 +14,5 @@ energy_tooltip.reset_text(
 	noone,
 	-1
 );
+
+ui_sfx = false

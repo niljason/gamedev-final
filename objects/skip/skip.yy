@@ -13,7 +13,10 @@
     "name":"cards",
     "path":"folders/Objects/cards.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"base_hud",
+    "path":"objects/base_hud/base_hud.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

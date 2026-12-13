@@ -266,6 +266,7 @@ function resolve_enemy_attack_hit(_action) {
 	obj_player.status_effects.block -= _blocked;
 	obj_player.hp -= _damage;
 	if (_damage > 0) {
+		play_hurt_sound(_damage)
 		obj_player.hit_flash = 5;
 	}
 

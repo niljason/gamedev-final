@@ -1,5 +1,5 @@
 event_inherited();
-
+is_displayed = (global.game_state != GAME_STATE.MAP and global.game_state != GAME_STATE.END_BATTLE)
 hud_x = display_get_gui_width() - gui_right_margin;
 hud_y = display_get_gui_height() / 2 + gui_y_offset;
 

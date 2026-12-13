@@ -165,7 +165,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 
 	obj_player.status_effects.block = 0;
-	draw_cards(_turn_draw_count);
+	draw_cards(_turn_draw_count, sfx_card_draw_2)
 	combat_energy = base_energy + obj_player.status_effects.self_consumption;
 	energy_count = combat_energy + floor(obj_player.status_effects.ritual / 10);
 	global.enemy_turn += 1;
