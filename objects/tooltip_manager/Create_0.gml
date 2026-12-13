@@ -277,7 +277,7 @@ intent_descriptions = {
 	},
 	summon: {
 		title: "Summoning",
-		icon: noone,
+		icon: spr_summon,
 		description: "This enemy is going to summon another enemy.",
 	},
 };
