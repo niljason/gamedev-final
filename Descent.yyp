@@ -286,6 +286,7 @@
     {"id":{"name":"spr_slime","path":"sprites/spr_slime/spr_slime.yy",},},
     {"id":{"name":"spr_solomonic_circle","path":"sprites/spr_solomonic_circle/spr_solomonic_circle.yy",},},
     {"id":{"name":"spr_soul_eater","path":"sprites/spr_soul_eater/spr_soul_eater.yy",},},
+    {"id":{"name":"spr_soul","path":"sprites/spr_soul/spr_soul.yy",},},
     {"id":{"name":"spr_status","path":"sprites/spr_status/spr_status.yy",},},
     {"id":{"name":"spr_stun","path":"sprites/spr_stun/spr_stun.yy",},},
     {"id":{"name":"spr_summon","path":"sprites/spr_summon/spr_summon.yy",},},
