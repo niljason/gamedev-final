@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_trinket_placeholder",
-    "path":"sprites/spr_trinket_placeholder/spr_trinket_placeholder.yy",
+    "name":"spr_trinket_red_thread",
+    "path":"sprites/spr_trinket_red_thread/spr_trinket_red_thread.yy",
   },
   "spriteMaskId":null,
   "visible":true,

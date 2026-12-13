@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_trinket_placeholder",
-    "path":"sprites/spr_trinket_placeholder/spr_trinket_placeholder.yy",
+    "name":"spr_trinket_black_scale",
+    "path":"sprites/spr_trinket_black_scale/spr_trinket_black_scale.yy",
   },
   "spriteMaskId":null,
   "visible":true,
