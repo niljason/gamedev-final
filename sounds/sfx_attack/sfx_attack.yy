@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.2187529,
+  "duration":0.97,
   "exportDir":"",
   "name":"sfx_attack",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"sfx_attack.wav",
-  "volume":0.2,
+  "volume":0.1,
 }

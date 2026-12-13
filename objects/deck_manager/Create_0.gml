@@ -17,6 +17,8 @@ for (var i = 0; i < 4; i++) {
 
 var _drain = instance_create_depth(_deckx, -200, 0, a_drain);
 array_push(global.base_deck, _drain);
+var p = instance_create_depth(_deckx, -200, 0, p_linger);
+array_push(global.base_deck, p);
 
 draw = [];
 hand = [];

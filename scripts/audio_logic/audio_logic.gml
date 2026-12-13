@@ -44,9 +44,12 @@ function play_sfx_variant(_sounds) {
 
 function play_card_type_sound(_card) {
 	if (asset_has_tags(_card.object_index, "attack", asset_object)) {
-		play_sfx(sfx_attack)
+		play_sfx(sfx_attack, 0.25)
 	}
 	else if (asset_has_tags(_card.object_index, "skill", asset_object)) {
-		play_sfx(sfx_skill)
+		play_sfx(sfx_skill, 0.25)
+	}
+	else if (asset_has_tags(_card.object_index, "power", asset_object)) {
+		play_sfx(sfx_power, 0.25)
 	}
 }
