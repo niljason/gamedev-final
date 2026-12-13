@@ -1,6 +1,6 @@
 // Inherit the parent event
 event_inherited();
-energy = 1;
+energy = 0;
 atk_val = 100;
 name = "INVINCIVNLE";
 card_effects = [{block: 100}];

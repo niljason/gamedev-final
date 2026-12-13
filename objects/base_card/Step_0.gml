@@ -82,6 +82,11 @@ var _prev_hover_state = hovered;
 
 // to hover over another card there must be no selected card or the selected card is this card
 hovered = hover() and (is_undefined(global.selected_card) or global.selected_card == id);
+
+if (visible && hovered && !_prev_hover_state) {
+	play_sfx_variant([sfx_card_play_1, sfx_card_play_2])
+}
+
 if (in_hand && _prev_hover_state != hovered && state != CARD_STATE.TARGETING) {
 	deck_manager.hand_needs_reposition = true;
 }

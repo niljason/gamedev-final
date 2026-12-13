@@ -1,6 +1,8 @@
 if (global.game_state != GAME_STATE.END_BATTLE || global.event == ENCOUNTER_EVENT.NONE || global.event_ending) {
-	exit;
+	is_displayed = false
+	exit
 }
+is_displayed = true
 
 event_inherited();
 
