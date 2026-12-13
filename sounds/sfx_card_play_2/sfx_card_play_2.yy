@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"sfx_card_play_2.ogg",
-  "volume":1.0,
+  "volume":0.05,
 }

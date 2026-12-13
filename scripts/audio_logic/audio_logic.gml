@@ -31,3 +31,22 @@ function ui_sfx_update(_hovered) {
 	}
 	ui_was_hovered = _hovered
 }
+
+function play_sfx(_sound, _pitch_range = 0.08, _gain_min = 0.85) {
+	var _pitch = 1 + random_range(-_pitch_range, _pitch_range)
+	var _gain = random_range(_gain_min, 1)
+	return audio_play_sound(_sound, 5, false, _gain, 0, _pitch)
+}
+
+function play_sfx_variant(_sounds) {
+	return play_sfx(_sounds[irandom(array_length(_sounds) - 1)])
+}
+
+function play_card_type_sound(_card) {
+	if (asset_has_tags(_card.object_index, "attack", asset_object)) {
+		play_sfx(sfx_attack)
+	}
+	else if (asset_has_tags(_card.object_index, "skill", asset_object)) {
+		play_sfx(sfx_skill)
+	}
+}

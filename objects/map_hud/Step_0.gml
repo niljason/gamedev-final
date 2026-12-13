@@ -3,8 +3,11 @@ if (travelling) {
 	y = lerp(y, travel_to.y, travel_speed)
 
 	if (point_distance(x, y, travel_to.x, travel_to.y) < 1) {
-		travelling = false
-		enter_node(travel_to)
+		arrive_wait -= 1
+		if (arrive_wait <= 0) {
+			travelling = false
+			enter_node(travel_to)
+		}
 	}
 	exit
 }

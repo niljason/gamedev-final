@@ -129,6 +129,8 @@ function begin_player_card_action(_card, _effects, _target) {
 		phase: _needs_dash ? "DASH_OUT" : "NEXT_EFFECT",
 	};
 	global.game_state = GAME_STATE.PLAYER_ACTION;
+	play_card_type_sound(_card)
+	
 }
 
 function update_player_card_action() {
