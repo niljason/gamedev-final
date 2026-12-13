@@ -7,6 +7,7 @@
     {"name":"spr_summon","order":3,"path":"sprites/spr_summon/spr_summon.yy",},
     {"name":"spr_trinket_chalice","order":1,"path":"sprites/spr_trinket_chalice/spr_trinket_chalice.yy",},
     {"name":"spr_trinket_hourglass","order":2,"path":"sprites/spr_trinket_hourglass/spr_trinket_hourglass.yy",},
+    {"name":"spr_trinket_ritual_candle","order":4,"path":"sprites/spr_trinket_ritual_candle/spr_trinket_ritual_candle.yy",},
     {"name":"spr_trinket_stuck_sword","order":3,"path":"sprites/spr_trinket_stuck_sword/spr_trinket_stuck_sword.yy",},
   ],
 }
