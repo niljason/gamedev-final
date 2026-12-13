@@ -19,6 +19,10 @@ card_effects = [
 				name: "self_consumption_siphon",
 				value: siphon_amount,
 				targets: {player: true, enemy: false, all_enemies: false},
+			}, 		{
+				name: "siphon",
+				value: 0,
+				targets: {player: true, enemy: false, all_enemies: false},
 			},
 		],
 	},

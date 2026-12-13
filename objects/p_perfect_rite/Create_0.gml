@@ -12,6 +12,10 @@ card_effects = [
 				name: "perfect_rite",
 				value: 1,
 				targets: {player: true, enemy: false, all_enemies: false},
+			},			{
+				name: "ritual",
+				value: 0,
+				targets: {player: true, enemy: false, all_enemies: false},
 			},
 		],
 	},
