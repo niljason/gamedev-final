@@ -23,7 +23,7 @@ status_effects = {
 	linger: 0,
 	plague: 0,
 	perfect_rite: 0,
-	psychopomp: 0,
+	leech: 0,
 	self_consumption: 0,
 	self_consumption_siphon: 0,
 	next_turn_draw: 0,
