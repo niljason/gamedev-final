@@ -39,6 +39,8 @@ function enemy_death(_id) {
 					hp += _heal;
 				}
 			}
+		case enemy_soul_eater:
+			enemy_soul_base.hp = 0
 			break
 	}
 

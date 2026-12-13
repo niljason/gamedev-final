@@ -557,8 +557,8 @@ function trigger_siphon_reactive_cards() {
 		}
 	}
 
-	if (obj_player.status_effects.psychopomp > 0) {
-		draw_from_deck(obj_player.status_effects.psychopomp);
+	if (obj_player.status_effects.leech > 0) {
+		draw_from_deck(obj_player.status_effects.leech);
 	}
 }
 

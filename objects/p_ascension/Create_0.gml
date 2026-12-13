@@ -15,6 +15,11 @@ card_effects = [
 				value: draw_amount,
 				targets: {player: true, enemy: false, all_enemies: false},
 			},
+			{
+				name: "ritual",
+				value: 0,
+				targets: {player: true, enemy: false, all_enemies: false},
+			},
 		],
 	},
 	{exhaust: true},
