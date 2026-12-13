@@ -45,7 +45,7 @@ descriptions = {
 	},
 	vital: {
 		title: "Vital",
-		icon: noone,
+		icon: spr_vital,
 		description: "Whenever you play a card, gain 1 block.",
 		card_description: "Whenever you play a card, gain 1 block.",
 	},
@@ -57,7 +57,7 @@ descriptions = {
 	},
 	exhaust: {
 		title: "Exhaust",
-		icon: spr_block,
+		icon: noone,
 		description: "Goes into the Exhaust pile when played.",
 		card_description: "Goes into the Exhaust pile when played.",
 	},
@@ -69,7 +69,7 @@ descriptions = {
 	},
 	next_turn_draw: {
 		title: "Next-turn Draw",
-		icon: spr_draw_icon,
+		icon: spr_extra_draw,
 		description: "Draw X additional card(s) at the start of your next turn.",
 		card_description: "Draws additional cards at the start of your next turn.",
 	},
@@ -153,13 +153,13 @@ descriptions = {
 	},
 	sunderer: {
 		title: "Sunderer",
-		icon: noone,
+		icon: spr_sunderer,
 		description: "Every 4 turns, gains 2 strength whenever you block.",
 		card_description: "Every 4 turns, gains 2 strength whenever you block.",
 	},
 	linger: {
 		title: "Linger",
-		icon: noone,
+		icon: spr_linger,
 		description: "At the start of your turn, apply X Siphon to a random enemy.",
 		card_description: "At the start of your turn, apply X Siphon to a random enemy.",
 	},
@@ -171,25 +171,25 @@ descriptions = {
 	},
 	plague: {
 		title: "Plague",
-		icon: noone,
+		icon: spr_plague,
 		description: "Enemies with Siphon take X% additional damage.",
 		card_description: "Enemies with Siphon take X% additional damage.",
 	},
 	ascension: {
 		title: "Ascension",
-		icon: noone,
+		icon: spr_ascension,
 		description: "At the start of your turn, draw X extra cards if you have over 13 Ritual.",
 		card_description: "At the start of your turn, draw X extra cards if you have over 13 Ritual.",
 	},
 	self_consumption: {
 		title: "Self Consumption",
-		icon: noone,
+		icon: spr_self_consumption,
 		description: "Gain X more Energy per turn. At the start of your turn, apply Y Siphon to yourself.",
 		card_description: "Gain X more Energy per turn. At the start of your turn, apply Y Siphon to yourself.",
 	},
 	defiled: {
 		title: "Defiled",
-		icon: noone,
+		icon: spr_defiled,
 		description: "Whenever you deal unblocked attack damage, apply X Siphon.",
 		card_description: "Whenever you deal unblocked attack damage, apply X Siphon.",
 	},
@@ -201,13 +201,13 @@ descriptions = {
 	},
 	perfect_rite: {
 		title: "Perfect Rite",
-		icon: noone,
+		icon: spr_perfect_rite,
 		description: "Ritual no longer decays.",
 		card_description: "Ritual no longer decays.",
 	},
 	leech: {
 		title: "Leech",
-		icon: noone,
+		icon: spr_leech,
 		description: "Whenever you Siphon, draw X card(s).",
 		card_description: "Whenever you Siphon, draw X card(s).",
 	},

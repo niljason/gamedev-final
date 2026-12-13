@@ -1,11 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"p_psychopomp",
+  "%Name":"p_leech",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"p_psychopomp",
+  "name":"p_leech",
   "overriddenProperties":[],
   "parent":{
     "name":"power_cards",

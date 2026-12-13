@@ -2,7 +2,7 @@
 event_inherited();
 
 energy = 2;
-name = "Psychopomp";
+name = "Leech";
 targets_single_enemy = false;
 innate = true;
 
@@ -10,7 +10,7 @@ card_effects = [
 	{
 		statuses: [
 			{
-				name: "psychopomp",
+				name: "leech",
 				value: 1,
 				targets: {player: true, enemy: false, all_enemies: false},
 			},

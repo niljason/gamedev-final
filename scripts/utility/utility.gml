@@ -24,19 +24,30 @@ function get_status_icon(_status_name) {
 		case "stun": return spr_stun;
 		case "cards": return spr_status;
 		case "strength": return spr_attack;
+		case "temp_strength": return spr_attack;
 		case "weak": return spr_weak;
 		case "vulnerable": return spr_vuln;
 		case "stunned": return spr_stun;
 		case "siphon": return spr_siphon;
 		case "ritual": return spr_ritual;
-		case "solomonic_circle": return spr_ritual; // change
+		case "solomonic_circle": return spr_solomonic_circle;
 		case "freeze": return spr_freeze;
 		case "shackled": return spr_shackle;
 		case "sharpen": return spr_sharpen;
 		case "flames_of_hell": return spr_flames_of_hell;
 		case "extra_turn": return spr_extra_turn;
-		case "next_turn_draw": return spr_draw_icon; // change
-		case "next_turn_ritual": return spr_ritual; // change
+		case "next_turn_draw": return spr_extra_draw;
+		case "next_turn_ritual": return spr_ritual;
+		case "ascension": return spr_ascension;
+		case "defiled": return spr_defiled;
+		case "linger": return spr_linger;
+		case "plague": return spr_plague;
+		case "perfect_rite": return spr_perfect_rite;
+		case "self_consumption": return spr_self_consumption;
+		case "vital": return spr_vital;
+		case "leech": return spr_leech;
+		case "die": return spr_die;
+		case "sunderer": return spr_sunderer;
 		case "camouflage": return spr_camouflaged;
 	}
 
@@ -71,7 +82,7 @@ function draw_status_icon_list(_statuses, _center_x, _top_y) {
 }
 
 function draw_status_icons(_status_effects, _center_x, _top_y) {
-	var _status_names = ["block", "strength", "weak", "vulnerable", "stunned", "siphon", "ritual", "solomonic_circle", "next_turn_draw", "next_turn_ritual", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn", "camouflage"];
+	var _status_names = ["block", "strength", "temp_strength", "weak", "vulnerable", "stunned", "siphon", "ritual", "solomonic_circle", "next_turn_draw", "next_turn_ritual", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn", "camouflage", "ascension", "defiled", "linger", "plague", "perfect_rite", "self_consumption", "vital", "leech", "die", "sunderer"];
 	var _statuses = [];
 
 	for (var i = 0; i < array_length(_status_names); i++) {

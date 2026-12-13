@@ -98,7 +98,7 @@ var _powers = [
 	p_linger,
 	p_plague,
 	p_perfect_rite,
-	p_psychopomp,
+	p_leech,
 	p_self_consumption,
 	p_solomonic_circle,
 ]
