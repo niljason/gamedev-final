@@ -185,11 +185,14 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 				if (struct_exists(description_instances, _statuses[j].name)) {
 					// now set the x y positions of the instance
 					// also change the description to the enemy version
+					var _description = struct_get(descriptions, _statuses[j].name);
+					if (string_length(_description.card_description) == 0) {
+						continue
+					}
 					var _instance = struct_get(description_instances, _statuses[j].name);
 					_instance.x = _box_x;
 					_instance.y = _box_y;
 
-					var _description = struct_get(descriptions, _statuses[j].name);
 					_instance.reset_text(
 						_description.title,
 						_description.card_description,
@@ -239,11 +242,15 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 					print("!!!!!!!!!!!!!!!!!");
 					print("!!!!!!!!!!!!!!!!!");
 				}
-
+				var _description = struct_get(descriptions, _effect_names[j]);
+				if (string_length(_description.card_description) == 0) {
+					continue
+				}
+				
 				_instance.x = _box_x;
 				_instance.y = _box_y;
 
-				var _description = struct_get(descriptions, _effect_names[j]);
+
 				_instance.reset_text(
 					_description.title,
 					_description.card_description,
