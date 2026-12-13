@@ -216,8 +216,8 @@ function handle_trinket_selection() {
 	
 	var _trinket = instance_create_depth(_startx, _starty, 0, array_pop(global.trinket_pool));
 	_trinket.in_reward = true
-	_trinket.image_xscale = 8
-	_trinket.image_yscale = 8
+	_trinket.image_xscale = 2.5
+	_trinket.image_yscale = 2.5
 
 	skip.visible = true
 }
