@@ -267,6 +267,7 @@
     {"id":{"name":"spr_solomonic_circle","path":"sprites/spr_solomonic_circle/spr_solomonic_circle.yy",},},
     {"id":{"name":"spr_status","path":"sprites/spr_status/spr_status.yy",},},
     {"id":{"name":"spr_stun","path":"sprites/spr_stun/spr_stun.yy",},},
+    {"id":{"name":"spr_sunderer","path":"sprites/spr_sunderer/spr_sunderer.yy",},},
     {"id":{"name":"spr_title_bg","path":"sprites/spr_title_bg/spr_title_bg.yy",},},
     {"id":{"name":"spr_trinket_placeholder","path":"sprites/spr_trinket_placeholder/spr_trinket_placeholder.yy",},},
     {"id":{"name":"spr_vital","path":"sprites/spr_vital/spr_vital.yy",},},

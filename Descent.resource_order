@@ -147,6 +147,7 @@
     {"name":"spr_solomonic_circle","order":14,"path":"sprites/spr_solomonic_circle/spr_solomonic_circle.yy",},
     {"name":"spr_status","order":13,"path":"sprites/spr_status/spr_status.yy",},
     {"name":"spr_stun","order":4,"path":"sprites/spr_stun/spr_stun.yy",},
+    {"name":"spr_sunderer","order":25,"path":"sprites/spr_sunderer/spr_sunderer.yy",},
     {"name":"spr_title_bg","order":1,"path":"sprites/spr_title_bg/spr_title_bg.yy",},
     {"name":"spr_vital","order":22,"path":"sprites/spr_vital/spr_vital.yy",},
     {"name":"spr_void_portal","order":1,"path":"sprites/spr_void_portal/spr_void_portal.yy",},
