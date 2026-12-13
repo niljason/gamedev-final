@@ -154,8 +154,8 @@ descriptions = {
 	sunderer: {
 		title: "Sunderer",
 		icon: noone,
-		description: "Every 4 turns, deals extra damage equal to half your block.",
-		card_description: "Every 4 turns, deals extra damage equal to half your block.",
+		description: "Every 4 turns, gains 2 strength whenever you block.",
+		card_description: "Every 4 turns, gains 2 strength whenever you block.",
 	},
 	linger: {
 		title: "Linger",
@@ -205,11 +205,17 @@ descriptions = {
 		description: "Ritual no longer decays.",
 		card_description: "Ritual no longer decays.",
 	},
-	psychopomp: {
-		title: "Psychopomp",
+	leech: {
+		title: "Leech",
 		icon: noone,
 		description: "Whenever you Siphon, draw X card(s).",
 		card_description: "Whenever you Siphon, draw X card(s).",
+	},
+	temp_strength: {
+		title: "Temporary Strength",
+		icon: spr_attack,
+		description: "Increases attack damage by X this turn.",
+		card_description: "Increases attack damage by X this turn.",
 	},
 };
 
@@ -264,8 +270,16 @@ intent_descriptions = {
 		icon: noone,
 		description: "This enemy's intentions are unknown this turn (not attacking).",
 	},
-	// powers from your cards
-	
+	sleeping: {
+		title: "Sleeping",
+		icon: noone,
+		description: "This enemy is doing nothing this turn.",
+	},
+	summon: {
+		title: "Summoning",
+		icon: noone,
+		description: "This enemy is going to summon another enemy.",
+	},
 };
 
 description_instances = {};

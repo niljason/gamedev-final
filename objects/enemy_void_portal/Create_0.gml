@@ -15,7 +15,19 @@ buff_move = {
 		}
 	]
 }
-moveset = [summon_move]
+moveset = [summon_move, buff_move]
+
+function choose_move() {
+	if (move_index == 0) {
+		if (enemy_count() >= max_minions) {
+			move_index = 1
+		}
+	} else {
+		if (enemy_count() < max_minions) {
+			move_index = 0
+		}
+	}
+}
 
 function enemy_count() {
 	return array_length(global.enemy_instances)

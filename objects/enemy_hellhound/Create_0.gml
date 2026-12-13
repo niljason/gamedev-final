@@ -25,3 +25,11 @@ enraged_moveset = [
 	},
 	{attack: {damage: 10, hits: 2}}
 ];
+
+function choose_move() {
+	if (instance_number(enemy_hellhound) == 1) {
+		needs_damage_recalculation = true
+		moveset = enraged_moveset
+	}
+	move_index = (move_index + 1) % array_length(moveset);
+}

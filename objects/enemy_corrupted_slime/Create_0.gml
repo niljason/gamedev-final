@@ -14,7 +14,7 @@ moveset = [
 		]
 	},
 	{
-		shuffle_top: {amount: 1, card: a_blob_card},
+		cards: {amount: 1, card: a_blob_card, where: "top_draw"},
 	},
 	{attack: {damage: 4, hits: 8}}
 ];

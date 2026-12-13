@@ -49,12 +49,14 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 	exit;
 } else if (global.game_state == GAME_STATE.START_BATTLE) {
+	global.combat_turn = 0
+	draw = [];
+	
 	// apply trinkets first
 	for (var i = 0; i < array_length(obj_player.trinkets); i++) {
 		apply_trinket_buff(obj_player.trinkets[i], "combat_buff")
 	}
 	
-	draw = [];
 	// Innate cards are placed on top of the shuffled draw pile for the opening hand.
 	var _innate_cards = [];
 	var _normal_cards = [];
@@ -79,14 +81,14 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 } else if (global.game_state == GAME_STATE.START_PLAYER_TURN) {
+	global.combat_turn += 1
+	obj_player.cards_played_this_turn = 0
+		
 	// Conditional cards only care about statuses gained during this player turn.
 	obj_player.turn_status_gains = {};
 
 	// decrement statuses
 	with (obj_player) {
-		if (flames_of_hell_active) {
-			status_effects.flames_of_hell = 1
-		}
 		// if last turn, you had 0 weak/vuln, don't decrement because it just got applied
 		// well the conditional is different, but the logic is the same
 		if (last_turn_vuln != 0) {
@@ -101,19 +103,15 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			status_effects.die--;
 		}
 	}
-	// move all cards in draw to the draw pile's x so it looks like drawing
-	array_foreach(draw, function(_card, _index) {
-		_card.x = draw_pile_hud.x;
-	})
 	
 	// apply trinket first
-	if (obj_player.hourglass_active and obj_player.status_effects.hourglass == 0) {
+	if (obj_player.status_effects.hourglass > 0 and (global.combat_turn - 1) % 3 == 0) {
 		obj_player.status_effects.next_turn_draw += 1
 	}
 
 	var _freeze = obj_player.status_effects.freeze;
 	
-	// has ascension power and ritual meats threshold than draw = ascension
+	// has ascension power and ritual meets threshold than draw = ascension
 	var _ascension_draw = (
 		obj_player.status_effects.ascension > 0
 		&& obj_player.status_effects.ritual >= obj_player.status_effects.ascension_threshold
@@ -187,17 +185,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 		if (status_effects.die_active > 0 && status_effects.die == 0) {
 			hp = 0;
-		}
-		
-		if (hourglass_active) {
-			if (status_effects.hourglass == 0) {
-				status_effects.hourglass = 2
-			} 
-			else {
-				status_effects.hourglass -= 1
-			}
-		}
-	
+		}	
 	}
 	
 	
@@ -208,8 +196,8 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 
 	// dont discard if freeze -- corrupted slime
 	var _freeze = obj_player.status_effects.freeze == 1
-	var _retained_hand = [];
 	if(!_freeze) {
+		var _retained_hand = [];
 		// discard hand
 		while (array_length(hand) > 0) {
 			var discarded_card = array_pop(hand);
@@ -219,8 +207,13 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			}
 			else {
 				if(discarded_card.object_index == a_burn_card) {
-					obj_player.hp -= 2;
+					var _burn_damage = 2
+					var _blocked = min(obj_player.status_effects.block, _burn_damage)
+					obj_player.status_effects.block -= _blocked
+					obj_player.hp -= _burn_damage - _blocked
+					obj_player.hit_flash = 5
 				}
+				
 				discarded_card.in_hand = false;
 				discarded_card.visible = false;
 				discarded_card.x = draw_pile_hud.x
@@ -228,8 +221,8 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 				array_push(discard, discarded_card);
 			}
 		}
+		hand = _retained_hand;
 	}
-	hand = _retained_hand;
 	hand_needs_reposition = true;
 
 	global.game_state = GAME_STATE.ENEMY_TURN;

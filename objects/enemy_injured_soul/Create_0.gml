@@ -1,11 +1,5 @@
 event_inherited();
 
-moveset = [{
-	statuses: [
-		{
-			name: "vulnerable",
-			value: 1,
-			targets: {enemy: false, all_enemies: false, player: true},
-		}
-	],
-}, {block: 20}]
+moveset = [
+{cards: {amount: 2, card: a_burn_card, where: "discard"}},
+{block: 10}]

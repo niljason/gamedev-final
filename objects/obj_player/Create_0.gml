@@ -1,4 +1,4 @@
-max_hp = 66;
+max_hp = 999999;
 hp = max_hp;
 hit_flash = 0
 
@@ -34,11 +34,12 @@ status_effects = {
 	extra_turn: 0,
 	flames_of_hell: 0,
 	vital: 0,
-	hourglass: 0
+	hourglass: 0,
+	cursed_apple: 0,
+	black_scale: 0,
 };
 
-flames_of_hell_active = false
-hourglass_active = false
+cards_played_this_turn = 0
 trinkets = []
 
 // track status gains here

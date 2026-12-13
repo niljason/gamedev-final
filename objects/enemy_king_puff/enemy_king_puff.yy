@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_enemy_base",
-    "path":"sprites/spr_enemy_base/spr_enemy_base.yy",
+    "name":"spr_king_puff",
+    "path":"sprites/spr_king_puff/spr_king_puff.yy",
   },
   "spriteMaskId":null,
   "visible":true,

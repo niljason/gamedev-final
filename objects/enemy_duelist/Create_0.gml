@@ -35,3 +35,7 @@ moveset = [
         ]
     }
 ];
+
+function choose_move() {
+
+}

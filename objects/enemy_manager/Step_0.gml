@@ -10,6 +10,7 @@ if (global.game_state == GAME_STATE.ENEMY_TURN and global.enemy_actions_remainin
 	with (enemy_base) {
 		status_effects.weak = max(0, status_effects.weak - 1)
 		status_effects.vulnerable = max(0, status_effects.vulnerable - 1)
+		status_effects.temp_strength = 0
 	}
 	global.game_state = GAME_STATE.START_PLAYER_TURN;
 }
