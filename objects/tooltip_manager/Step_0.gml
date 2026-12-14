@@ -8,7 +8,13 @@ var _hovered_entity = collision_point(
 	false,
 	false
 );
+
 var _hovered_card = collision_point(mouse_x, mouse_y, base_card, false, false);
+if (_hovered_card != noone) {
+	if (!_hovered_card.visible) {
+		_hovered_card = noone
+	}
+}
 
 // reset the visibility so frame perfect hovering on multiple instances in a row doesn't cause weirdness
 // or if nothing is getting hovered, so make everything invisible again
@@ -33,7 +39,6 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 
 	// look at the entity's statuses and display the correct values for each
 	_status_names = struct_get_names(_hovered_entity.status_effects);
-
 	// display statuses based on x position
 	var _x_direction = 1;
 	if (_hovered_entity.x > room_width / 2) {
@@ -159,7 +164,7 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 			}
 		}
 	}
-} else if (_hovered_card != noone and _hovered_card.state != CARD_STATE.TARGETING and _hovered_card.visible) {
+} else if (_hovered_card != noone and _hovered_card.state != CARD_STATE.TARGETING) {
 	// look at the card effects
 	var _effects = get_card_tooltip_effects(_hovered_card.card_effects);
 
