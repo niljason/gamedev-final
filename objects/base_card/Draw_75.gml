@@ -3,5 +3,5 @@ if (hovered || state == CARD_STATE.TARGETING || in_card_reward || state == CARD_
 		draw_curve(x, y - sprite_width / 2, mouse_x, mouse_y, 90, 80, 10)
 	}
 	draw_card_at(id, x, y);
-	draw_upgrade_preview(id);
+	// draw_upgrade_preview(id);
 }
