@@ -243,6 +243,8 @@ function display_event() {
 }
 
 function player_death() {
+	// unclear lock if happens in upgrade
+	global.input_locked = false;
     if (instance_exists(death_screen_hud)){
 		return
 	}
