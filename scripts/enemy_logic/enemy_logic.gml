@@ -181,7 +181,6 @@ function draw_enemy_info() {
 	
 	draw_set_halign(_prev_halign)
 	draw_set_valign(_prev_valign)
-	draw_status_icons(status_effects, x, y + sprite_height / 2 + 8);
 }
 
 function begin_enemy_action(_actor, _move, _actions) {
