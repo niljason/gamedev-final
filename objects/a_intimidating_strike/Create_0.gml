@@ -5,7 +5,7 @@ energy = 1;
 name = "Intimidating Strike";
 targets_single_enemy = true;
 
-damage = 7;
+damage = 8;
 card_effects = [{attack: {damage: damage, hits: 1}}, {push: 1}];
 
 text = $"Deal {damage} damage. Push 1.";

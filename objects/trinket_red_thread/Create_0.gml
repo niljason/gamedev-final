@@ -19,3 +19,5 @@ red_thread_lose = [
 ]
 
 red_thread_active = false
+trinket_title = "Red Thread"
+trinket_description = "While below 50% HP in combat, gain 2 Strength."

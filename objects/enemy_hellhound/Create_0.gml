@@ -1,6 +1,6 @@
 event_inherited();
 
-max_hp = 45;
+max_hp = 30;
 hp = max_hp;
 
 // phase = 0 in parent

@@ -27,7 +27,7 @@ apply_upgrade = function() {
 
 	upgraded = true;
 	card_effects = [
-		{attack: {damage: 14, hits: 1}},
+		{attack: {damage: 16, hits: 1}},
 		{
 			statuses: [
 				{
@@ -38,7 +38,7 @@ apply_upgrade = function() {
 			],
 		}
 	];
-	text = "Deal 14 damage. Apply 3 Siphon.";
+	text = "Deal 16 damage. Apply 3 Siphon.";
 	base_text = "Deal X damage. Apply 3 Siphon.";
 
 	return true;

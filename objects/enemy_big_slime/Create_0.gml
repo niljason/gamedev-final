@@ -1,6 +1,6 @@
 event_inherited();
 
-max_hp = 62;
+max_hp = 44;
 hp = max_hp;
 
 spawn_move = [{stun: true}]

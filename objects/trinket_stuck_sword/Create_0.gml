@@ -11,3 +11,5 @@ trinket_effect = {combat_buff:[
 			],
 		}
 	]}
+trinket_title = "Embedded Sword"
+trinket_description = "Gain 2 Strength at the start of combat."

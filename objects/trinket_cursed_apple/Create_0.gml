@@ -11,3 +11,5 @@ trinket_effect = {combat_buff:[
 			],
 		}
 	]}
+trinket_title = "Cursed Apple"
+trinket_description = "Whenever an enemy dies, heal 2 HP."

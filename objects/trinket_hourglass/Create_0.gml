@@ -11,3 +11,5 @@ trinket_effect = {combat_buff:[
 			],
 		}
 	]}
+trinket_title = "Suspicious Hourglass"
+trinket_description = "Draw 1 extra card on your first turn of combat and every 3rd turn after."
