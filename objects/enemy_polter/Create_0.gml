@@ -1,6 +1,6 @@
 event_inherited();
 
-max_hp = 60;
+max_hp = 40;
 hp = max_hp;
 
 moveset = [

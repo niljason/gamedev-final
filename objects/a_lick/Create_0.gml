@@ -5,7 +5,7 @@ energy = 1;
 name = "Lick";
 targets_single_enemy = true;
 
-siphon_amount = 1;
+siphon_amount = 2;
 card_effects = [
 	{attack: {damage: 1, hits: 1}},
 	{pull: 1},

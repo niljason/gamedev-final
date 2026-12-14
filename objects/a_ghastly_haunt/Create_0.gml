@@ -27,7 +27,7 @@ apply_upgrade = function() {
 
 	upgraded = true;
 	card_effects = [
-		{attack: {damage: 14, hits: 1}},
+		{attack: {damage: 16, hits: 1}},
 		{
 			statuses: [
 				{

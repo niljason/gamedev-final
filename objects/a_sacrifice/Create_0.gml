@@ -5,7 +5,7 @@ energy = 2;
 name = "Sacrifice";
 targets_single_enemy = true;
 
-attack_damage = 15;
+attack_damage = 16;
 ritual_amount = 3;
 card_effects = [
 	{attack: {damage: attack_damage, hits: 1}},
