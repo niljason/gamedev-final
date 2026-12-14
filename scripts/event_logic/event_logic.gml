@@ -139,7 +139,9 @@ function event_info(_event) {
 }	
 
 function can_upgrade(_card) {
-	return !_card.upgraded && variable_instance_exists(_card, "apply_upgrade")
+	return !object_is_ancestor(_card.object_index, base_junk_card)
+		&& !_card.upgraded
+		&& variable_instance_exists(_card, "apply_upgrade")
 }
 
 function campfire_upgrade() {
