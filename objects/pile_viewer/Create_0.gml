@@ -144,7 +144,6 @@ function exit_pile() {
 	for (var i = 0; i < array_length(_cards); i++) {
 		var _card = _cards[i];
 		if (instance_exists(_cards[i])) {
-			_card.disabled = false
 			if (_card.selected) { // if the card was selected, don't do anything more with it other than deselecting
 				_card.selected = false
 			} else { // make the other cards invisible again

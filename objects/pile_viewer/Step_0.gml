@@ -31,15 +31,7 @@ if (selection) {
 	var _hovered_card = collision_point(mouse_x, mouse_y, _cards, false, false)
 	if (_hovered_card != noone and mouse_check_button_pressed(mb_left) and (is_undefined(can_select) or can_select(_hovered_card))) {
 		_hovered_card.selected = !_hovered_card.selected
-		if (_hovered_card != noone and mouse_check_button_pressed(mb_left) and (is_undefined(can_select) or can_select(_hovered_card))) {
-			_hovered_card.selected = !_hovered_card.selected
-			play_sfx_variant([sfx_card_play_1, sfx_card_play_2])
-			if (_hovered_card.selected) {
-				selected_cards++
-			} else {
-				selected_cards--
-			}
-		}
+		play_sfx_variant([sfx_card_play_1, sfx_card_play_2])
 		if (_hovered_card.selected) {
 			selected_cards++
 		} else {

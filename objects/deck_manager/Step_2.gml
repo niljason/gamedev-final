@@ -213,7 +213,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 					obj_player.status_effects.block -= _blocked
 					obj_player.hp -= _burn_damage - _blocked
 					obj_player.hit_flash = 5
-					_burn_total = _burn_damage - _blocked
+					_burn_total += _burn_damage - _blocked
 				}
 				
 				discarded_card.in_hand = false;
