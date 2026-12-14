@@ -1,11 +1,11 @@
 // Inherit the parent event
 event_inherited();
 
-energy = 3;
+energy = 2;
 name = "Miasma";
 targets_single_enemy = true;
 
-siphon_amount = 1;
+siphon_amount = 3;
 card_effects = [
 	{attack: {damage: 12, hits: 1}},
 	{
@@ -19,8 +19,8 @@ card_effects = [
 	},
 ];
 
-text = "Deal 12 damage. Apply 1 Siphon to all enemies.";
-base_text = "Deal X damage. Apply 1 Siphon to all enemies.";
+text = "Deal 12 damage. Apply 3 Siphon to all enemies.";
+base_text = "Deal X damage. Apply 3 Siphon to all enemies.";
 
 apply_upgrade = function() {
 	if (upgraded) {
@@ -28,7 +28,7 @@ apply_upgrade = function() {
 	}
 
 	upgraded = true;
-	siphon_amount = 2;
+	siphon_amount = 4;
 	card_effects = [
 		{attack: {damage: 12, hits: 1}},
 		{
@@ -41,8 +41,8 @@ apply_upgrade = function() {
 			],
 		},
 	];
-	text = "Deal 12 damage. Apply 2 Siphon to all enemies.";
-	base_text = "Deal X damage. Apply 2 Siphon to all enemies.";
+	text = "Deal 12 damage. Apply 4 Siphon to all enemies.";
+	base_text = "Deal X damage. Apply 4 Siphon to all enemies.";
 
 	return true;
 };

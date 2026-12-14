@@ -40,7 +40,9 @@ function enemy_death(_id) {
 				}
 			}
 		case enemy_soul_eater:
-			enemy_soul_base.hp = 0
+			with (enemy_soul_base) {
+				hp = 0
+			}
 			break
 	}
 

@@ -12,11 +12,11 @@ function add_base_deck_card(_card_obj) {
 
 for (var i = 0; i < 4; i++) {
 	add_base_deck_card(a_strike)
+}
+for (var i = 0; i < 4; i++) {
 	add_base_deck_card(a_block)
 }
-
-var _drain = instance_create_depth(_deckx, -200, 0, a_drain);
-array_push(global.base_deck, _drain);
+add_base_deck_card(a_drain)
 
 draw = [];
 hand = [];

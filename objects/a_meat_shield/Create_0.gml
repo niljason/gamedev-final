@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-energy = 3;
+energy = 2;
 name = "Meat Shield";
 targets_single_enemy = true;
 
@@ -12,6 +12,6 @@ base_text = text;
 apply_upgrade = function() {
 	if (upgraded) return false;
 	upgraded = true;
-	energy = 2;
+	energy = 1;
 	return true;
 };

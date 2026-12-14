@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-energy = 1;
+energy = 0;
 name = "Lick";
 targets_single_enemy = true;
 
@@ -21,7 +21,7 @@ card_effects = [
 ];
 
 text = "Deal 1 damage. Pull 1. Apply 2 Siphon.";
-base_text = "Deal X damage. Pull 1. Apply 1 Siphon.";
+base_text = "Deal X damage. Pull 1. Apply 2 Siphon.";
 
 apply_upgrade = function() {
 	if (upgraded) {
@@ -29,9 +29,9 @@ apply_upgrade = function() {
 	}
 
 	upgraded = true;
-	siphon_amount = 2;
+	siphon_amount = 3;
 	card_effects = [
-		{attack: {damage: 1, hits: 1}},
+		{attack: {damage: 3, hits: 1}},
 		{pull: 1},
 		{
 			statuses: [
@@ -43,8 +43,8 @@ apply_upgrade = function() {
 			],
 		},
 	];
-	text = "Deal 1 damage. Pull 1. Apply 2 Siphon.";
-	base_text = "Deal X damage. Pull 1. Apply 2 Siphon.";
+	text = "Deal 3 damage. Pull 1. Apply 3 Siphon.";
+	base_text = "Deal X damage. Pull 1. Apply 3 Siphon.";
 
 	return true;
 };

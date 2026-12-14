@@ -24,7 +24,7 @@ before_card_effects = function(_target) {
 	}
 };
 
-text = "Gain Strength equal to Siphon on the enemy. Exhaust.";
+text = "Gain Strength equal to Siphon on the enemy.";
 base_text = text;
 
 apply_upgrade = function() {
