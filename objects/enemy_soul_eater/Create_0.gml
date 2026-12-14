@@ -42,6 +42,9 @@ injured_soul_move = {attack: {damage: 15, hits: 1}}
 function absorb_soul() {
 	for(var i = 0; i<array_length(global.enemy_instances); i++) {
 		var _inst = global.enemy_instances[i]
+		if (_inst.object_index == enemy_soul_eater) {
+			return
+		}
 		var _type = _inst.object_index
 		
 		switch(_type) {
