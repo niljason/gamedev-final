@@ -63,7 +63,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"Descent",
   "resources":[
@@ -319,7 +319,6 @@
     {"id":{"name":"spr_miasma","path":"sprites/spr_miasma/spr_miasma.yy",},},
     {"id":{"name":"spr_mystery","path":"sprites/spr_mystery/spr_mystery.yy",},},
     {"id":{"name":"spr_overwhelming_power","path":"sprites/spr_overwhelming_power/spr_overwhelming_power.yy",},},
-    {"id":{"name":"spr_peasant_puff","path":"sprites/spr_peasant_puff/spr_peasant_puff.yy",},},
     {"id":{"name":"spr_peek","path":"sprites/spr_peek/spr_peek.yy",},},
     {"id":{"name":"spr_perfect_rite_card","path":"sprites/spr_perfect_rite_card/spr_perfect_rite_card.yy",},},
     {"id":{"name":"spr_perfect_rite","path":"sprites/spr_perfect_rite/spr_perfect_rite.yy",},},
