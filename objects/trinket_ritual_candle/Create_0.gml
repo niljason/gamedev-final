@@ -11,3 +11,5 @@ trinket_effect = {combat_buff:[
 			],
 		}
 	]}
+trinket_title = "Ritual Candle"
+trinket_description = "Gain 4 Ritual at the start of combat."

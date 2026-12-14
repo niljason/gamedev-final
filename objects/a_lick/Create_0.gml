@@ -20,7 +20,7 @@ card_effects = [
 	},
 ];
 
-text = "Deal 1 damage. Pull 1. Apply 1 Siphon.";
+text = "Deal 1 damage. Pull 1. Apply 2 Siphon.";
 base_text = "Deal X damage. Pull 1. Apply 1 Siphon.";
 
 apply_upgrade = function() {

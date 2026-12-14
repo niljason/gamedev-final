@@ -11,3 +11,5 @@ trinket_effect = {combat_buff:[
 			],
 		}
 	]}
+trinket_title = "Dark Eye"
+trinket_description = "Apply 1 Siphon to all enemies at the start of combat."

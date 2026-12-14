@@ -23,3 +23,27 @@ if(collecting_trinket) {
 		}
 	}
 }
+
+var _show_tooltip = hovered
+	and !collecting_trinket
+	and !(instance_exists(pile_viewer) and pile_viewer.is_open)
+
+if (_show_tooltip) {
+	if (!tooltip.visible) {
+		tooltip.reset_text(trinket_title, trinket_description, noone, "")
+	}
+
+	if (in_reward) {
+		tooltip.x = bbox_right + 16
+		tooltip.y = bbox_top
+	}
+	else {
+		tooltip.x = bbox_left
+		tooltip.y = bbox_bottom + 8
+	}
+
+	var _box_w = tooltip.width + 2 * tooltip.padding
+	tooltip.x = clamp(tooltip.x, 0, room_width - _box_w)
+}
+
+tooltip.visible = _show_tooltip

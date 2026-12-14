@@ -11,3 +11,5 @@ trinket_effect = {combat_buff:[
 			],
 		}
 	]}
+trinket_title = "Black Scale"
+trinket_description = "Gain 1 Block whenever you play an Attack card."

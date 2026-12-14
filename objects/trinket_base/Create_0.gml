@@ -10,6 +10,13 @@ start_y = y
 
 trinket_y = 64
 
+// tooltip text (each trinket sets these after event_inherited())
+trinket_title = "Trinket"
+trinket_description = ""
+
+// one tooltip box per trinket, drawn just above it
+tooltip = instance_create_depth(x, y, depth - 1, tooltip_hud)
+
 function add_trinket() {
 	in_reward = false
 	collecting_trinket = true

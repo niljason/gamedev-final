@@ -15,7 +15,7 @@ apply_upgrade = function() {
 
 	upgraded = true;
 	card_effects = [{attack: {damage: 10, hits: 1}}, {push: 2}];
-	text = "Deal 8 damage. Push 2";
+	text = "Deal 10 damage. Push 2";
 
 	return true;
 };

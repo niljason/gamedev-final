@@ -38,7 +38,7 @@ apply_upgrade = function() {
 			],
 		}
 	];
-	text = "Deal 14 damage. Apply 3 Siphon.";
+	text = "Deal 16 damage. Apply 3 Siphon.";
 	base_text = "Deal X damage. Apply 3 Siphon.";
 
 	return true;

@@ -2,7 +2,7 @@
 event_inherited();
 energy = 0;
 name = "Rites of Passage";
-text = "Gain 3 Ritual. Draw 3 cards";
+text = "Gain 3 Ritual. Draw 2 cards";
 targets_single_enemy = false
 card_effects = [
 	{draw: 2},
