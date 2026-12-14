@@ -32,7 +32,7 @@ function accept_handling() {
 				play_hurt_sound(8)
 				_card.visible = false
 				_card.x = draw_pile_hud.x
-			}, can_upgrade)
+			}, can_upgrade, true)
 			break
 		case ENCOUNTER_EVENT.PAIN:
 			var _count = array_length(global.elite_encounter)
@@ -77,10 +77,6 @@ function end_event() {
 	global.event_ending = false
 	global.event = ENCOUNTER_EVENT.NONE;
 	global.game_state = GAME_STATE.MAP;
-
-	with (map_node) {
-		y = ystart;
-	}
 }
 
 function shuffle_cards_into_deck(_card_types) {
@@ -108,7 +104,7 @@ function is_shuffling() {
 	return _shuffling
 }
 
-function pick_deck_card(_label, _callback, _can_select = undefined) {
+function pick_deck_card(_label, _callback, _can_select = undefined, _preview_upgrade = false) {
 	pile_viewer.open_pile("deck", _label, {
 		top_deck: false,
 		viewed_cards: 0,
@@ -116,6 +112,7 @@ function pick_deck_card(_label, _callback, _can_select = undefined) {
 		num_selected_cards: 1,
 		card_callback: _callback,
 		can_select: _can_select,
+		preview_upgrade: _preview_upgrade,
 		cancelable: true
 	})
 }
@@ -139,7 +136,9 @@ function event_info(_event) {
 }	
 
 function can_upgrade(_card) {
-	return !_card.upgraded && variable_instance_exists(_card, "apply_upgrade")
+	return !object_is_ancestor(_card.object_index, base_junk_card)
+		&& !_card.upgraded
+		&& variable_instance_exists(_card, "apply_upgrade")
 }
 
 function campfire_upgrade() {
@@ -148,5 +147,5 @@ function campfire_upgrade() {
 		_card.visible = false
 		_card.x = draw_pile_hud.x
 		end_event()
-	}, can_upgrade)
+	}, can_upgrade, true)
 }

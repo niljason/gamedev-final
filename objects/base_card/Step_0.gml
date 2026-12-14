@@ -153,10 +153,12 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 	}
 	// play card
 	var can_play_card =
+		!global.input_locked
+		&&
 		instance_exists(deck_manager)
 		&& global.game_state == GAME_STATE.PLAYER_TURN
 		&& deck_manager.energy_count >= energy;
-	var _mouse_pressed = mouse_check_button_pressed(mb_left)
+	var _mouse_pressed = !global.input_locked && mouse_check_button_pressed(mb_left)
 	var _selected_enemy = collision_point(mouse_x, mouse_y, enemy_base, false, false)
 	// check enemy statuses and calculate damage if this is an attack card
 
@@ -198,7 +200,7 @@ if (hovered && !global.input_locked and state == CARD_STATE.HAND) {
 		global.selected_card = undefined
 	}
 	
-	if (keyboard_check_pressed(vk_escape) or mouse_check_button_pressed(mb_right)) {
+	if (!global.input_locked && (keyboard_check_pressed(vk_escape) or mouse_check_button_pressed(mb_right))) {
 		state = CARD_STATE.HAND
 		deck_manager.hand_needs_reposition = true;
 		global.selected_card = undefined

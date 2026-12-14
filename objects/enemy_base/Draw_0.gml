@@ -81,4 +81,4 @@ for (var i = 0; i < array_length(_keys); i++) {
 // Intent icons stay above the enemy; active buffs and debuffs are drawn below it.
 draw_enemy_info();
 draw_status_intent_icons(_intent_icons, x, y - sprite_height / 2 - 80);
-draw_status_icons(status_effects, x, y + sprite_height / 2 + 8);
+draw_status_icons(status_effects, x, y + sprite_height / 2 + 8, id);

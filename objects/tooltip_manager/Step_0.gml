@@ -164,6 +164,17 @@ if (_hovered_entity != noone and _hovered_card == noone and is_undefined(global.
 			}
 		}
 	}
+
+	// coverage
+	if (object_is_ancestor(_hovered_entity.object_index, enemy_base)) {
+		var _covered_name = get_enemy_covered_status(_hovered_entity);
+		if (_covered_name != "") {
+			var _instance = struct_get(description_instances, _covered_name);
+			_instance.x = _box_x;
+			_instance.y = _box_y;
+			_instance.visible = true;
+		}
+	}
 } else if (_hovered_card != noone and _hovered_card.state != CARD_STATE.TARGETING) {
 	// look at the card effects
 	var _effects = get_card_tooltip_effects(_hovered_card.card_effects);

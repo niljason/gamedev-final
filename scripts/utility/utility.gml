@@ -48,6 +48,9 @@ function get_status_icon(_status_name) {
 		case "leech": return spr_leech;
 		case "die": return spr_die;
 		case "sunderer": return spr_sunderer;
+		case "covered_one": return spr_covered_i;
+		case "covered_two": return spr_covered_ii;
+		case "covered_three": return spr_covered_iii;
 		case "camouflage": return spr_camouflaged;
 		case "sleeping": return spr_sleep;
 		case "summon": return spr_summon;
@@ -104,7 +107,7 @@ function draw_status_icon_list(_statuses, _center_x, _top_y, intents = false) {
 	}
 }
 
-function draw_status_icons(_status_effects, _center_x, _top_y) {
+function draw_status_icons(_status_effects, _center_x, _top_y, _enemy = noone) {
 	var _status_names = ["strength", "temp_strength", "weak", "vulnerable", "stunned", "siphon", "ritual", "solomonic_circle", "next_turn_draw", "next_turn_ritual", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn", "camouflage", "ascension", "defiled", "linger", "plague", "perfect_rite", "self_consumption", "vital", "leech", "die", "sunderer"];
 	var _statuses = [];
 
@@ -114,8 +117,18 @@ function draw_status_icons(_status_effects, _center_x, _top_y) {
 			array_push(_statuses, {name: _status_name, value: _status_effects[$ _status_name]});
 		}
 	}
+	if (instance_exists(_enemy)) {
+		var _covered = get_enemy_covered_status(_enemy);
+		if (_covered != "") array_push(_statuses, {name: _covered, value: 1, display_value: ""});
+	}
 
 	draw_status_icon_list(_statuses, _center_x, _top_y);
+}
+
+function get_enemy_covered_status(_enemy) {
+	var _position = array_get_index(global.enemy_instances, _enemy);
+	if (_position <= 0) return "";
+	return "covered_" + ( _position == 1 ? "one" : (_position == 2 ? "two" : "three") );
 }
 
 function draw_status_intent_icons(_statuses, _center_x, _top_y) {
