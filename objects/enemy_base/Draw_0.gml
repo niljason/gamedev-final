@@ -9,14 +9,6 @@ if (state == ENEMY_STATE.DEAD) {
 //draw_set_alpha(1);
 //draw_set_colour(c_white);
 
-if (state == ENEMY_STATE.IDLE) {
-	draw_enemy_info();
-} else if (state == ENEMY_STATE.PULLED) {
-	draw_enemy_info();
-} else if (state == ENEMY_STATE.PUSHED) {
-	draw_enemy_info();
-}
-
 var _next_move = moveset[move_index];
 var _keys = struct_get_names(_next_move);
 array_sort(_keys, true);
@@ -87,4 +79,6 @@ for (var i = 0; i < array_length(_keys); i++) {
 }
 
 // Intent icons stay above the enemy; active buffs and debuffs are drawn below it.
+draw_enemy_info();
 draw_status_intent_icons(_intent_icons, x, y - sprite_height / 2 - 80);
+draw_status_icons(status_effects, x, y + sprite_height / 2 + 8);
