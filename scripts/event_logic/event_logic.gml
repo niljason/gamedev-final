@@ -10,19 +10,29 @@ function accept_handling() {
 			end_event();
 			break;
 		case ENCOUNTER_EVENT.DEAL:
-			// open deck
-			// add a var to all cards if event is deal click card to remove
-			// shuffle a card to deck
-			
+			pick_deck_card("Pick a card to remove", function(_card) {
+				var _index = array_get_index(global.base_deck, _card)
+				if (_index != -1) {
+					array_delete(global.base_deck, _index, 1)
+				}
+				instance_destroy(_card)
+
+				var _rarities = [CARD_RARITY.COMMON, CARD_RARITY.UNCOMMON, CARD_RARITY.RARE]
+				var _new_card = generate_card(_rarities[weighted_choose([60, 30, 10])])
+				if (!is_undefined(_new_card)) {
+					shuffle_cards_into_deck([_new_card])
+				}
+				global.event_ending = true
+			})
 			break
 		case ENCOUNTER_EVENT.WINE:
-			// open deck
-			// add a var to all cards if event is wine click card to upgrade
-			
-			with (obj_player) {
-				hp -= 8
-			}
-			
+			pick_deck_card("Pick a card to upgrade", function(_card) {
+				_card.apply_upgrade()
+				obj_player.hp -= 8
+				play_hurt_sound(8)
+				_card.visible = false
+				_card.x = draw_pile_hud.x
+			}, can_upgrade)
 			break
 		case ENCOUNTER_EVENT.PAIN:
 			var _count = array_length(global.elite_encounter)
@@ -98,6 +108,18 @@ function is_shuffling() {
 	return _shuffling
 }
 
+function pick_deck_card(_label, _callback, _can_select = undefined) {
+	pile_viewer.open_pile("deck", _label, {
+		top_deck: false,
+		viewed_cards: 0,
+		selection: true,
+		num_selected_cards: 1,
+		card_callback: _callback,
+		can_select: _can_select,
+		cancelable: true
+	})
+}
+
 function event_info(_event) {
 	switch (_event) {
 		case ENCOUNTER_EVENT.CAMPFIRE:
@@ -115,3 +137,16 @@ function event_info(_event) {
 	}
 	return ["", ""]
 }	
+
+function can_upgrade(_card) {
+	return !_card.upgraded && variable_instance_exists(_card, "apply_upgrade")
+}
+
+function campfire_upgrade() {
+	pick_deck_card("Pick a card to upgrade", function(_card) {
+		_card.apply_upgrade()
+		_card.visible = false
+		_card.x = draw_pile_hud.x
+		end_event()
+	}, can_upgrade)
+}

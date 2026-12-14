@@ -1,6 +1,7 @@
 var _shown = global.game_state == GAME_STATE.END_BATTLE
 	&& global.event != ENCOUNTER_EVENT.NONE
 	&& !global.event_ending
+	&& !global.input_locked
 
 visible = _shown
 if (!_shown) {

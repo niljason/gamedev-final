@@ -5,16 +5,23 @@ if (!is_open) {
 
 // get the pile ONCE
 if (new_open) {
-	new_open = false;
+	new_open = false
 	_cards = get_pile_cards()
+	var _selectable = 0
 	for (var i = 0; i < array_length(_cards); i++) {
-		var _card = _cards[i];
-		_card.visible = true
+		_cards[i].visible = true
+		if (is_undefined(can_select) || can_select(_cards[i])) {
+			_selectable++
+		}
 	}
+	if (selection && _selectable == 0) {
+		exit_pile()
+	}
+	exit
 }
 
 // can't exit out if you have to select cards
-if (keyboard_check_pressed(vk_escape) and !selection) {
+if (keyboard_check_pressed(vk_escape) and (!selection or cancelable)) {
 	exit_pile()
 	return
 }
@@ -22,8 +29,17 @@ if (keyboard_check_pressed(vk_escape) and !selection) {
 if (selection) {
 	// if card is clicked, add selected to that card
 	var _hovered_card = collision_point(mouse_x, mouse_y, _cards, false, false)
-	if (_hovered_card != noone and mouse_check_button_pressed(mb_left)) {
+	if (_hovered_card != noone and mouse_check_button_pressed(mb_left) and (is_undefined(can_select) or can_select(_hovered_card))) {
 		_hovered_card.selected = !_hovered_card.selected
+		if (_hovered_card != noone and mouse_check_button_pressed(mb_left) and (is_undefined(can_select) or can_select(_hovered_card))) {
+			_hovered_card.selected = !_hovered_card.selected
+			play_sfx_variant([sfx_card_play_1, sfx_card_play_2])
+			if (_hovered_card.selected) {
+				selected_cards++
+			} else {
+				selected_cards--
+			}
+		}
 		if (_hovered_card.selected) {
 			selected_cards++
 		} else {
