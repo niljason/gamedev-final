@@ -159,7 +159,7 @@ function draw_enemy_info() {
 		image_blend = c_white;
 	}
 	draw_self();
-	draw_hp_bar(hp, max_hp, x, y - sprite_height / 2 - 24, sprite_width)
+		draw_hp_bar(hp, max_hp, x, y - sprite_height / 2 - 24, sprite_width, status_effects.block)
 }
 
 function begin_enemy_action(_actor, _move, _actions) {
@@ -433,7 +433,7 @@ function reset_enemy_status() {
 	}
 }
 
-function draw_hp_bar(_hp, _max_hp, _center_x, _center_y, _width) {
+function draw_hp_bar(_hp, _max_hp, _center_x, _center_y, _width, _block = 0) {
 	var _prev_halign = draw_get_halign()
 	var _prev_valign = draw_get_valign()
 	var _prev_color = draw_get_colour()
@@ -456,6 +456,15 @@ function draw_hp_bar(_hp, _max_hp, _center_x, _center_y, _width) {
 	draw_set_valign(fa_middle)
 	draw_text(_center_x, _center_y, _text)
 
+	if (_block > 0) {
+		var _shield_scale = 1.5
+		var _shield_x = _left - 8 - sprite_get_width(spr_block) * _shield_scale / 2
+		draw_sprite_ext(spr_block, 0, _shield_x, _center_y, _shield_scale, _shield_scale, 0, c_white, 1)
+		draw_set_colour(c_white)
+		draw_text(_shield_x, _center_y, string(_block))
+	}
+
+	draw_set_colour(_prev_color)
 	draw_set_halign(_prev_halign)
 	draw_set_valign(_prev_valign)
 }
