@@ -98,3 +98,20 @@ function is_shuffling() {
 	return _shuffling
 }
 
+function event_info(_event) {
+	switch (_event) {
+		case ENCOUNTER_EVENT.CAMPFIRE:
+			return ["Campfire", "Rest by the fire and heal a third of your max HP or Upgrade a card."]
+		case ENCOUNTER_EVENT.DEAL:
+			return ["Shady Deal", "Remove a card from your deck in exchange for a random one."]
+		case ENCOUNTER_EVENT.WINE:
+			return ["An Endless Fountain of Wine", "Lose 8 HP to upgrade a card. (Repeatable)"]
+		case ENCOUNTER_EVENT.PAIN:
+			return ["Pain for Power", "Fight an Elite. Win to reap the rewards."]
+		case ENCOUNTER_EVENT.HELPING_HAND:
+			return ["Evil's Helping Hand", "Heal 11 HP, but add a Junk card to your deck. (Repeatable)"]
+		case ENCOUNTER_EVENT.GAMBLE:
+			return ["Desperate Gamble", "Shuffle 3 random cards into your deck."]
+	}
+	return ["", ""]
+}	
