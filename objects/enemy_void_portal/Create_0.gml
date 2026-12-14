@@ -35,6 +35,6 @@ function enemy_count() {
 
 function summon(_value) {
 	// can't summon demon head for now --> unsure if unbalanced or not
-	var _enemy_pool = [enemy_slime, enemy_warrior_puff, enemy_peasant_puff, enemy_polter, enemy_geist]
+	var _enemy_pool = [enemy_slime, enemy_warrior_puff, enemy_wizard_puff, enemy_polter]
 	spawn_enemy(_enemy_pool[irandom(array_length(_enemy_pool) - 1)])
 }
