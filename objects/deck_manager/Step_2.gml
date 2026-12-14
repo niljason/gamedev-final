@@ -165,7 +165,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	}
 
 	obj_player.status_effects.block = 0;
-	draw_cards(_turn_draw_count);
+	draw_cards(_turn_draw_count, sfx_card_draw_2)
 	combat_energy = base_energy + obj_player.status_effects.self_consumption;
 	energy_count = combat_energy + floor(obj_player.status_effects.ritual / 10);
 	global.enemy_turn += 1;
@@ -198,6 +198,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	var _freeze = obj_player.status_effects.freeze == 1
 	if(!_freeze) {
 		var _retained_hand = [];
+		var _burn_total = 0
 		// discard hand
 		while (array_length(hand) > 0) {
 			var discarded_card = array_pop(hand);
@@ -212,6 +213,7 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 					obj_player.status_effects.block -= _blocked
 					obj_player.hp -= _burn_damage - _blocked
 					obj_player.hit_flash = 5
+					_burn_total += _burn_damage - _blocked
 				}
 				
 				discarded_card.in_hand = false;
@@ -222,6 +224,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 			}
 		}
 		hand = _retained_hand;
+		if (_burn_total>0) {
+			play_hurt_sound(_burn_total)
+		}
 	}
 	hand_needs_reposition = true;
 

@@ -1,7 +1,9 @@
 if (global.game_state == GAME_STATE.END_BATTLE || global.game_state == GAME_STATE.MAP) {
 	deck_tooltip.visible = false;
+	is_displayed = false
 	exit;
 }
+is_displayed = true
 
 hud_x = display_get_gui_width() - gui_right_margin;
 hud_y = gui_top_margin;

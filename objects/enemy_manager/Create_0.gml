@@ -36,11 +36,10 @@ global.combat_reward = 0;
 combat_state = false;
 
 global.easy_encounter = [
-			{boss: [enemy_elder_soul,enemy_injured_soul, enemy_ill_soul, enemy_soul_eater]},
-			//{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
-			//{puff_party: [enemy_warrior_puff, enemy_peasant_puff, enemy_wizard_puff]},
-			//{demon_below: [enemy_demon_head]},
-			//{poltergeist: [enemy_polter, enemy_geist]}
+			{slime_triplets: [enemy_slime, enemy_slime, enemy_slime]},
+			{puff_party: [enemy_warrior_puff, enemy_wizard_puff]},
+			{demon_below: [enemy_demon_head]},
+			{poltergeist: [enemy_polter]}
 		];
 global.hard_encounter = [
 			{wizard_and_fire: [enemy_cursed_brazier, enemy_cursed_brazier, enemy_cursed_brazier, enemy_wizard_puff]},
@@ -51,7 +50,7 @@ global.hard_encounter = [
 			{puff_court: [enemy_warrior_puff, enemy_warrior_puff, enemy_king_puff]}
 		];
 global.elite_encounter = [
-			{duelist: [enemy_duelist, enemy_cover, enemy_cover, enemy_cover]},
+			{duelist: [enemy_cover, enemy_cover, enemy_cover, enemy_duelist]},
 			{guardians: [enemy_guardian_1, enemy_guardian_2, enemy_guardian_3]},
 			{corrupted_slime: [enemy_corrupted_slime]}
 		];

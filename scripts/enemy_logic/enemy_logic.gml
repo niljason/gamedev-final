@@ -39,6 +39,8 @@ function enemy_death(_id) {
 					hp += _heal;
 				}
 			}
+		case enemy_soul_eater:
+			enemy_soul_base.hp = 0
 			break
 	}
 
@@ -179,7 +181,6 @@ function draw_enemy_info() {
 	
 	draw_set_halign(_prev_halign)
 	draw_set_valign(_prev_valign)
-	draw_status_icons(status_effects, x, y + sprite_height / 2 + 8);
 }
 
 function begin_enemy_action(_actor, _move, _actions) {
@@ -264,6 +265,7 @@ function resolve_enemy_attack_hit(_action) {
 	obj_player.status_effects.block -= _blocked;
 	obj_player.hp -= _damage;
 	if (_damage > 0) {
+		play_hurt_sound(_damage)
 		obj_player.hit_flash = 5;
 	}
 

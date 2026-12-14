@@ -5,13 +5,16 @@ if (global.game_state != GAME_STATE.MAP) {
 var _hover = hover();
 visitable();
 
-if (_hover && mouse_check_button_pressed(mb_left)) {
-	global.combat_reward = ENCOUNTER_REWARD.ELITE_EVENT
-	global.current_encounter = id;
-	start_combat({test: [enemy_hellhound]});
+if (_hover && mouse_check_button_pressed(mb_left) && !map_hud.travelling) {
+	map_hud.travel_to_node(id)
 }
 
-time += 0.1;
-var wave = sin(time) * 0.1;
-image_xscale = base_scale + wave;
-image_yscale = base_scale + wave;
+if (can_visit) {
+	time += 0.1;
+	var wave = sin(time) * 0.1;
+	image_xscale = base_scale + wave;
+	image_yscale = base_scale + wave;
+} else {
+	image_xscale = base_scale;
+	image_yscale = base_scale;
+}

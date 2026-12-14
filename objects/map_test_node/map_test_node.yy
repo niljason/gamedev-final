@@ -2,15 +2,15 @@
   "$GMObject":"",
   "%Name":"map_test_node",
   "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"map_test_node",
   "overriddenProperties":[],
   "parent":{
-    "name":"map",
-    "path":"folders/Objects/map.yy",
+    "name":"event",
+    "path":"folders/Objects/map/event.yy",
   },
   "parentObjectId":{
     "name":"map_node",
@@ -38,8 +38,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_map_boss",
-    "path":"sprites/spr_map_boss/spr_map_boss.yy",
+    "name":"spr_map_event",
+    "path":"sprites/spr_map_event/spr_map_event.yy",
   },
   "spriteMaskId":null,
   "visible":true,

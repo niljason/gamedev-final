@@ -1,13 +1,15 @@
 if (not visible) {
+	is_displayed = false
 	return
 }
+is_displayed = true
 
 hovered = hover()
+
 if (hovered) {
 	if (mouse_check_button_pressed(mb_left)) {
-		// tell deck manager we're skipping
 		with (deck_manager) {
-			move_reward_states(-1);
+			move_reward_states(-1)
 		}
-	 }
+	}
 }

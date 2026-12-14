@@ -13,6 +13,10 @@ card_effects = [
 				name: "plague",
 				value: damage_bonus_percent,
 				targets: {player: true, enemy: false, all_enemies: false},
+			},	{
+				name: "siphon",
+				value: 0,
+				targets: {player: true, enemy: false, all_enemies: false},
 			},
 		],
 	},

@@ -18,12 +18,14 @@ viewed_cards = 0 // cards to be viewed from the top of the deck
 selection = false               // are we selecting a card for a card effect/event/something else?
 num_selected_cards = 0 // how many cards should be selected in total
 selected_cards = 0		   // currently selected cards
+cancelable = false
 
 // A FUNCTION that takes a card and does something with it
 // only used if selection is true
 // could be something like 
 // function(card) { card.apply_upgrade() }
 card_callback = undefined
+can_select = undefined
 
 _cards = []
 
@@ -37,6 +39,8 @@ function open_pile(_pile_key, _pile_label, options = {top_deck: false, viewed_ca
 	selection = options.selection
 	num_selected_cards = options.num_selected_cards
 	card_callback = options.card_callback
+	can_select = struct_exists(options, "can_select") ? options.can_select : undefined
+	cancelable = struct_exists(options, "cancelable") ? options.cancelable : false
 	scroll_y = 0;
 	scroll_target_y = 0;
 }
@@ -135,6 +139,8 @@ function exit_pile() {
 	is_open = false;
 	new_open = true;
 	card_callback = undefined
+	can_select = undefined
+	cancelable = false
 	for (var i = 0; i < array_length(_cards); i++) {
 		var _card = _cards[i];
 		if (instance_exists(_cards[i])) {

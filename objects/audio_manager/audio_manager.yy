@@ -1,21 +1,20 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_geist",
+  "%Name":"audio_manager",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":12,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_geist",
+  "name":"audio_manager",
   "overriddenProperties":[],
   "parent":{
-    "name":"poltergiest",
-    "path":"folders/Objects/enemies/poltergiest.yy",
+    "name":"managers",
+    "path":"folders/Objects/managers.yy",
   },
-  "parentObjectId":{
-    "name":"enemy_base",
-    "path":"objects/enemy_base/enemy_base.yy",
-  },
-  "persistent":false,
+  "parentObjectId":null,
+  "persistent":true,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
   "physicsFriction":0.2,
@@ -32,10 +31,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_poltergeist",
-    "path":"sprites/spr_poltergeist/spr_poltergeist.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }

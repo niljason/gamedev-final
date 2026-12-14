@@ -5,11 +5,9 @@ if (global.game_state != GAME_STATE.MAP) {
 var _hover = hover();
 visitable();
 
-if (_hover && mouse_check_button_pressed(mb_left)) {
+if (_hover && mouse_check_button_pressed(mb_left) && !map_hud.travelling) {
 	if (can_visit) {
-		global.current_encounter = id;
-		var _encounter = random_encounter(id);
-		start_combat(_encounter);
+		map_hud.travel_to_node(id)
 	}
 }
 

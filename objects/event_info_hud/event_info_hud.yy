@@ -1,19 +1,21 @@
 {
   "$GMObject":"",
-  "%Name":"enemy_peasant_puff",
+  "%Name":"event_info_hud",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":2,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":75,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"enemy_peasant_puff",
+  "name":"event_info_hud",
   "overriddenProperties":[],
   "parent":{
-    "name":"puffs",
-    "path":"folders/Objects/enemies/puffs.yy",
+    "name":"general hud",
+    "path":"folders/Objects/hud/general hud.yy",
   },
   "parentObjectId":{
-    "name":"enemy_base",
-    "path":"objects/enemy_base/enemy_base.yy",
+    "name":"tooltip_hud",
+    "path":"objects/tooltip_hud/tooltip_hud.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
@@ -32,10 +34,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_peasant_puff",
-    "path":"sprites/spr_peasant_puff/spr_peasant_puff.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }
