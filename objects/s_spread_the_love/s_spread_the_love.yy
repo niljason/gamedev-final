@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_spread_the_love",
+    "path":"sprites/spr_spread_the_love/spr_spread_the_love.yy",
   },
   "spriteMaskId":{
     "name":"spr_card",

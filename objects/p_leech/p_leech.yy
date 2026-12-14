@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_leech_card",
+    "path":"sprites/spr_leech_card/spr_leech_card.yy",
   },
   "spriteMaskId":null,
   "visible":true,

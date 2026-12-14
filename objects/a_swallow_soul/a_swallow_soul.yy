@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_swallow_soul",
+    "path":"sprites/spr_swallow_soul/spr_swallow_soul.yy",
   },
   "spriteMaskId":null,
   "visible":true,

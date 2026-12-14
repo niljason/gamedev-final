@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_soul_explosion",
+    "path":"sprites/spr_soul_explosion/spr_soul_explosion.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_solomonic_circle_card",
+    "path":"sprites/spr_solomonic_circle_card/spr_solomonic_circle_card.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_sacrifice_body",
+    "path":"sprites/spr_sacrifice_body/spr_sacrifice_body.yy",
   },
   "spriteMaskId":{
     "name":"spr_card",

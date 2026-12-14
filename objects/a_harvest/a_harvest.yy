@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_harvest",
+    "path":"sprites/spr_harvest/spr_harvest.yy",
   },
   "spriteMaskId":null,
   "visible":true,
