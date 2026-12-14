@@ -10,7 +10,7 @@ if(collecting_trinket) {
 	collect_t = min(collect_t + collect_speed, 1)
 	var _t = 1 - power(1 - collect_t, 3)
 
-	var _trinketx = 64 + 64 * (array_length(obj_player.trinkets) - 1)
+	var _trinketx = 96 + 72 * (array_length(obj_player.trinkets) - 1)
 	x = lerp(start_x, _trinketx, _t)
 	y = lerp(start_y, trinket_y, _t)
 

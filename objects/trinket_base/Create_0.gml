@@ -8,7 +8,7 @@ collect_speed = 0.01
 start_x = x
 start_y = y
 
-trinket_y = 32
+trinket_y = 64
 
 function add_trinket() {
 	in_reward = false
