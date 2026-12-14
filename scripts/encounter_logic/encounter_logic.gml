@@ -582,6 +582,11 @@ function next_level_y(_y) {
 }
 
 function scroll_map() {
+	if (instance_exists(map_hud) and map_hud.travelling) {
+		scroll_vel = 0;
+		return;
+	}
+	
 	if (mouse_wheel_down()) {
 		scroll_vel -= scroll_accel * 3;
 	}
