@@ -173,6 +173,7 @@
     {"name":"spr_hells_friend","order":18,"path":"sprites/spr_hells_friend/spr_hells_friend.yy",},
     {"name":"spr_hud_button","order":2,"path":"sprites/spr_hud_button/spr_hud_button.yy",},
     {"name":"spr_ill_soul","order":17,"path":"sprites/spr_ill_soul/spr_ill_soul.yy",},
+    {"name":"spr_info","order":14,"path":"sprites/spr_info/spr_info.yy",},
     {"name":"spr_injured_soul","order":18,"path":"sprites/spr_injured_soul/spr_injured_soul.yy",},
     {"name":"spr_intimidating_strike","order":11,"path":"sprites/spr_intimidating_strike/spr_intimidating_strike.yy",},
     {"name":"spr_junk","order":50,"path":"sprites/spr_junk/spr_junk.yy",},

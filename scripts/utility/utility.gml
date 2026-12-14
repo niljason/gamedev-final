@@ -55,6 +55,10 @@ function get_status_icon(_status_name) {
 		case "sleeping": return spr_sleep;
 		case "summon": return spr_summon;
 		case "mystery": return spr_mystery;
+		 case "soul_eater": return spr_info
+		 case "injured_soul": return spr_soul
+		 case "ill_soul": return spr_soul
+		 case "elder_soul": return spr_soul
 	}
 
 	return -1;
@@ -108,7 +112,7 @@ function draw_status_icon_list(_statuses, _center_x, _top_y, intents = false) {
 }
 
 function draw_status_icons(_status_effects, _center_x, _top_y, _enemy = noone) {
-	var _status_names = ["strength", "temp_strength", "weak", "vulnerable", "stunned", "siphon", "ritual", "solomonic_circle", "next_turn_draw", "next_turn_ritual", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn", "camouflage", "ascension", "defiled", "linger", "plague", "perfect_rite", "self_consumption", "vital", "leech", "die", "sunderer"];
+	var _status_names = ["strength", "temp_strength", "weak", "vulnerable", "stunned", "siphon", "ritual", "solomonic_circle", "next_turn_draw", "next_turn_ritual", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn", "camouflage", "ascension", "defiled", "linger", "plague", "perfect_rite", "self_consumption", "vital", "leech", "die", "sunderer", "soul_eater", "injured_soul", "ill_soul", "elder_soul"];
 	var _statuses = [];
 
 	for (var i = 0; i < array_length(_status_names); i++) {

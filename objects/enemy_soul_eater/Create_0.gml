@@ -4,6 +4,8 @@ max_hp = 333;
 hp = max_hp
 sundering = false
 
+status_effects.soul_eater = 1
+
 moveset = [
 	{attack: {damage: 10, hits: 2}},
 	{statuses: [
@@ -71,6 +73,7 @@ function choose_move() {
 		status_effects.sunderer = (status_effects.sunderer % 4) + 1;
 	}
 	if (!instance_exists(enemy_soul_base)) {
+		status_effects.soul_eater = 0
 		moveset = second_phase_moveset
 	}
 	move_index = (move_index + 1) % array_length(moveset);

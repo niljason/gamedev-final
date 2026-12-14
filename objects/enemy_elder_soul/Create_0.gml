@@ -1,5 +1,7 @@
 event_inherited();
 
+status_effects.elder_soul = 1
+
 moveset = [{
 	statuses: [
 		{
