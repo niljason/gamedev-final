@@ -66,13 +66,9 @@ if (global.game_state == GAME_STATE.PLAYER_ACTION) {
 	for (var i = 0; i < array_length(global.base_deck); i++) {
 		var _card = global.base_deck[i];
 		if (_card.innate) {
-			with (_card.id) {
-				array_push(_innate_cards, instance_copy(true));
-			}
+			array_push(_innate_cards, copy_deck_card(_card));
 		} else {
-			with (_card.id) {
-				array_push(_normal_cards, instance_copy(true));
-			}
+			array_push(_normal_cards, copy_deck_card(_card));
 		}
 	}
 	array_shuffle_ext(_normal_cards);

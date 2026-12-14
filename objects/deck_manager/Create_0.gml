@@ -302,3 +302,14 @@ function destroy_cards() {
 	discard = [];
 	exhaust = [];
 }
+
+function copy_deck_card(_card) {
+	var _copy = noone;
+	with (_card) {
+		_copy = instance_copy(true);
+	}
+	if (_card.upgraded) {
+		_copy.apply_upgrade();
+	}
+	return _copy;
+}
