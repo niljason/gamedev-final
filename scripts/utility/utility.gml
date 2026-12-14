@@ -57,22 +57,25 @@ function get_status_icon(_status_name) {
 	return -1;
 }
 
-function draw_status_icon_list(_statuses, _center_x, _top_y) {
+function draw_status_icon_list(_statuses, _center_x, _top_y, intents = false) {
 	var _active_statuses = [];
 	for (var i = 0; i < array_length(_statuses); i++) {
 		var _status = _statuses[i];
-		if (_status.value > 0 && get_status_icon(_status.name) != -1) {
+		if ((_status.value > 0 ||(!is_undefined(_statuses[i].name) and _statuses[i].name == "attack")) && get_status_icon(_status.name) != -1) {
 			array_push(_active_statuses, _status);
 		}
 	}
 
-	// 32px icon + gap + room for a three-digit stack count.
-	var _status_item_width = 64;
-	var _status_start_x = _center_x - array_length(_active_statuses) * _status_item_width / 2;
+	// 32px icon + gap
+	var _status_item_width = 32 + 2;
+	if (intents) {
+		_status_item_width = 64
+	}
+	var _curr_x = _center_x - array_length(_active_statuses) * _status_item_width / 2;
 	for (var i = 0; i < array_length(_active_statuses); i++) {
 		var _status = _active_statuses[i];
 		var _icon = get_status_icon(_status.name);
-		var _icon_x = _status_start_x + i * _status_item_width;
+		var _icon_x = _curr_x;
 		var _display_value = string(_status.value);
 		if (struct_exists(_status, "display_value")) {
 			_display_value = _status.display_value;
@@ -80,12 +83,29 @@ function draw_status_icon_list(_statuses, _center_x, _top_y) {
 
 		// Each icon has its own origin; use it to align every icon to the same top-left point.
 		draw_sprite(_icon, 0, _icon_x + sprite_get_xoffset(_icon), _top_y + sprite_get_yoffset(_icon));
-		draw_text(_icon_x + 36, _top_y + 8, _display_value);
+		if (!intents) {
+			var _font = draw_get_font()
+			draw_set_font(global.tiny_font)
+			var num_width = string_width(_display_value);
+			var num_height = string_height(_display_value)
+			// display number
+			draw_text(_icon_x + 32 - num_width, _top_y + 32 - num_height, _display_value);
+			draw_set_font(_font)
+		} else {
+			var num_width = string_width(_display_value);
+			var num_height = string_height(_display_value)
+			var _valign = draw_get_valign()
+			draw_set_valign(fa_middle)
+			draw_text(_icon_x + 32 + 2, _top_y + 16, _display_value);
+			draw_set_valign(_valign)
+			_status_item_width = 32 + 2 + num_width
+		}
+		_curr_x += _status_item_width
 	}
 }
 
 function draw_status_icons(_status_effects, _center_x, _top_y) {
-	var _status_names = ["block", "strength", "temp_strength", "weak", "vulnerable", "stunned", "siphon", "ritual", "solomonic_circle", "next_turn_draw", "next_turn_ritual", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn", "camouflage", "ascension", "defiled", "linger", "plague", "perfect_rite", "self_consumption", "vital", "leech", "die", "sunderer"];
+	var _status_names = ["strength", "temp_strength", "weak", "vulnerable", "stunned", "siphon", "ritual", "solomonic_circle", "next_turn_draw", "next_turn_ritual", "freeze", "shackled", "sharpen", "flames_of_hell", "extra_turn", "camouflage", "ascension", "defiled", "linger", "plague", "perfect_rite", "self_consumption", "vital", "leech", "die", "sunderer"];
 	var _statuses = [];
 
 	for (var i = 0; i < array_length(_status_names); i++) {
@@ -99,7 +119,7 @@ function draw_status_icons(_status_effects, _center_x, _top_y) {
 }
 
 function draw_status_intent_icons(_statuses, _center_x, _top_y) {
-	draw_status_icon_list(_statuses, _center_x, _top_y);
+	draw_status_icon_list(_statuses, _center_x, _top_y, true);
 }
 
 function weighted_choose(_odds) {
