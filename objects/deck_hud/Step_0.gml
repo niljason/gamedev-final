@@ -1,4 +1,4 @@
-if (global.game_state == GAME_STATE.END_BATTLE || global.game_state == GAME_STATE.MAP) {
+if (global.game_state == GAME_STATE.END_BATTLE) {
 	deck_tooltip.visible = false;
 	is_displayed = false
 	exit;
