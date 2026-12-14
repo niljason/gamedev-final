@@ -17,13 +17,13 @@ descriptions = {
 		title: "Covered II",
 		icon: spr_covered_ii,
 		description: "The enemy is covered by those in front of them! Takes 40% less damage from attacks.",
-		card_description: "The enemy is covered by those in front of them! Takes 20% less damage from attacks.",
+		card_description: "The enemy is covered by those in front of them! Takes 40% less damage from attacks.",
 	},
 	covered_three: {
 		title: "Covered III",
 		icon: spr_covered_iii,
 		description: "The enemy is covered by those in front of them! Takes 60% less damage from attacks.",
-		card_description: "The enemy is covered by those in front of them! Takes 20% less damage from attacks.",
+		card_description: "The enemy is covered by those in front of them! Takes 60% less damage from attacks.",
 	},
 	soul_eater: {
 		title: "Soul Eater",
