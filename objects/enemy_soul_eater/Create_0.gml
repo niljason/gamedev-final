@@ -43,7 +43,7 @@ function absorb_soul() {
 	for(var i = 0; i<array_length(global.enemy_instances); i++) {
 		var _inst = global.enemy_instances[i]
 		if (_inst.object_index == enemy_soul_eater) {
-			return
+			continue
 		}
 		var _type = _inst.object_index
 		
