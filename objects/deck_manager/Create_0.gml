@@ -12,11 +12,11 @@ function add_base_deck_card(_card_obj) {
 
 for (var i = 0; i < 4; i++) {
 	add_base_deck_card(a_strike)
+}
+for (var i = 0; i < 4; i++) {
 	add_base_deck_card(a_block)
 }
-
-var _drain = instance_create_depth(_deckx, -200, 0, a_drain);
-array_push(global.base_deck, _drain);
+add_base_deck_card(a_drain)
 
 draw = [];
 hand = [];
@@ -242,15 +242,20 @@ function display_event() {
 	}
 }
 
-function player_death() {
+function player_death(win = false) {
 	// unclear lock if happens in upgrade
 	global.input_locked = false;
-    if (instance_exists(death_screen_hud)){
+    if (instance_exists(death_screen_hud)) {
 		return
 	}
 	global.game_state = GAME_STATE.NOTHING
 	instance_deactivate_all(true)
     instance_create_depth(0, 0, -1000, death_screen_hud)
+	if (win) {
+		with (death_screen_hud) {
+			text = "YOU WON!"
+		}
+	}
 }
 
 function select_hand_card(_card) {

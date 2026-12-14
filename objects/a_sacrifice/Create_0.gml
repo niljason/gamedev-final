@@ -1,11 +1,11 @@
 // Inherit the parent event
 event_inherited();
 
-energy = 2;
+energy = 1;
 name = "Sacrifice";
 targets_single_enemy = true;
 
-attack_damage = 16;
+attack_damage = 8;
 ritual_amount = 3;
 card_effects = [
 	{attack: {damage: attack_damage, hits: 1}},
@@ -30,6 +30,7 @@ apply_upgrade = function() {
 
 	upgraded = true;
 	ritual_amount = 4;
+	attack_damage = 12;
 	card_effects = [
 		{attack: {damage: attack_damage, hits: 1}},
 		{

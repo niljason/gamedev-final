@@ -5,7 +5,7 @@ energy = 1;
 name = "Intimidating Strike";
 targets_single_enemy = true;
 
-damage = 8;
+damage = 9;
 card_effects = [{attack: {damage: damage, hits: 1}}, {push: 1}];
 
 text = $"Deal {damage} damage. Push 1.";
@@ -17,7 +17,7 @@ apply_upgrade = function() {
 	}
 
 	upgraded = true;
-	damage = 10;
+	damage = 13;
 	card_effects = [{attack: {damage: damage, hits: 1}}, {push: 1}];
 	text = $"Deal {damage} damage. Push 1.";
 

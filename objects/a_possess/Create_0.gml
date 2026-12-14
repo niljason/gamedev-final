@@ -6,7 +6,7 @@ targets_single_enemy = true
 
 damage = 9;
 block_amount = 9;
-ritual_amount = 2;
+ritual_amount = 4;
 card_effects = [
 	{attack: {damage: damage, hits: 1}},
 	{block: block_amount},
@@ -32,7 +32,7 @@ apply_upgrade = function() {
 	upgraded = true;
 	damage = 11;
 	block_amount = 11;
-	ritual_amount = 3;
+	ritual_amount = 5;
 	card_effects = [
 		{attack: {damage: damage, hits: 1}},
 		{block: block_amount},

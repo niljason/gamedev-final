@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 
-energy = 3;
+energy = 1;
 name = "Summon";
 targets_single_enemy = false;
 

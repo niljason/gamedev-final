@@ -1,6 +1,6 @@
 // Inherit the parent event
 event_inherited();
-energy = 1;
+energy = 0;
 name = "Drain";
 text = "Apply 1 Siphon.";
 targets_single_enemy = true
@@ -22,7 +22,18 @@ apply_upgrade = function() {
 	}
 
 	upgraded = true;
-	energy = 0;
+	card_effects = [
+	{
+		statuses: [
+			{
+				name: "siphon",
+				value: 2,
+				targets: {player: false, enemy: true, all_enemies: false},
+			}
+		],
+	},
+];
+text = "Apply 2 Siphon.";
 
 	return true;
 };

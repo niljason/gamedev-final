@@ -6,7 +6,7 @@ last_turn_vuln = 0
 last_turn_weak = 0
 
 x = room_width / 2 - 400;
-y = room_height / 2 + 100;
+y = room_height / 2 + 50;
 
 status_effects = {
 	block: 0,

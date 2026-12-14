@@ -27,19 +27,19 @@ descriptions = {
 	},
 	soul_eater: {
 		title: "Soul Eater",
-		icon: noone,
+		icon: spr_info,
 		description: "Every 3 turns, absorbs the soul in the front.",
 		card_description: "Every 3 turns, absorbs the soul in the front.",
 	},
 	elder_soul: {
 		title: "Elder Soul",
-		icon: noone,
+		icon: spr_soul,
 		description: "Gives The Chained One 5 Strength when absorbed. If destroyed, grants you 3 Strength.",
 		card_description: "Gives The Chained One 5 Strength when absorbed. If destroyed, grants you 3 Strength.",
 	},
 	injured_soul: {
 		title: "Injured Soul",
-		icon: noone,
+		icon: spr_soul,
 		description: "Gives The Chained One 5 an extra move when absorbed. If destroyed, grants you Vital.",
 		card_description: "Gives The Chained One 5 an extra move when absorbed. If destroyed, grants you Vital.",
 	},
@@ -51,7 +51,7 @@ descriptions = {
 	},
 	ill_soul: {
 		title: "Ill Soul",
-		icon: noone,
+		icon: spr_soul,
 		description: "Gives The Chained One more total health when absorbed. If destroyed, heals a third of your health.",
 		card_description: "Gives The Chained One more total health when absorbed. If destroyed, heals a third of your health.",
 	},

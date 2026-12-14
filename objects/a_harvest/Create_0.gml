@@ -5,18 +5,7 @@ energy = 1;
 name = "Harvest";
 targets_single_enemy = true;
 
-card_effects = [
-	{
-		statuses: [
-			{
-				name: "siphon",
-				value: 0,
-				remove_all: true,
-				targets: {player: false, enemy: true, all_enemies: false},
-			}
-		],
-	},
-];
+card_effects = [];
 
 before_card_effects = function(_target) {
 	if (instance_exists(_target) && _target.hp > 0) {
@@ -26,7 +15,7 @@ before_card_effects = function(_target) {
 	}
 };
 
-text = "Gain Ritual equal to Siphon and remove all Siphon.";
+text = "Gain Ritual equal to Siphon.";
 base_text = text;
 
 apply_upgrade = function() {
