@@ -1,5 +1,6 @@
 event_inherited()
 
+text = "FAILED"
 sprite_index = spr_hud_button
 pile_width = 192
 pile_height = 64

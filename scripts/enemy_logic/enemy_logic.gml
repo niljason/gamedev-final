@@ -43,6 +43,7 @@ function enemy_death(_id) {
 			with (enemy_soul_base) {
 				hp = 0
 			}
+			deck_manager.player_death(true)
 			break
 	}
 

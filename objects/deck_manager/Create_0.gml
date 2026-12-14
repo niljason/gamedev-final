@@ -242,15 +242,20 @@ function display_event() {
 	}
 }
 
-function player_death() {
+function player_death(win = false) {
 	// unclear lock if happens in upgrade
 	global.input_locked = false;
-    if (instance_exists(death_screen_hud)){
+    if (instance_exists(death_screen_hud)) {
 		return
 	}
 	global.game_state = GAME_STATE.NOTHING
 	instance_deactivate_all(true)
     instance_create_depth(0, 0, -1000, death_screen_hud)
+	if (win) {
+		with (death_screen_hud) {
+			text = "YOU WON!"
+		}
+	}
 }
 
 function select_hand_card(_card) {
