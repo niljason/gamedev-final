@@ -24,9 +24,6 @@ function end_combat() {
 	deck_manager.destroy_cards()
 	deck_manager.reward_state = REWARD_STATE.REWARD_1;
 	reset_status();
-	with (map_node) {
-		y = ystart;
-	}
 }
 
 function reward_combat() {

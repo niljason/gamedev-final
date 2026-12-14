@@ -77,10 +77,6 @@ function end_event() {
 	global.event_ending = false
 	global.event = ENCOUNTER_EVENT.NONE;
 	global.game_state = GAME_STATE.MAP;
-
-	with (map_node) {
-		y = ystart;
-	}
 }
 
 function shuffle_cards_into_deck(_card_types) {
