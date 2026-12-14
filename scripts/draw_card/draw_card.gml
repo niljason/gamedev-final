@@ -74,3 +74,26 @@ function draw_card_at(_card, _x, _y) {
 	draw_set_colour(_previous_colour);
 	draw_set_alpha(_previous_alpha);
 }
+
+function draw_upgrade_preview(_card) {
+	if (!pile_viewer.preview_upgrade || !_card.hovered || !can_upgrade(_card)) {
+		return;
+	}
+
+	var _preview = noone;
+	with (_card) {
+		_preview = instance_copy(false);
+	}
+	if (!instance_exists(_preview)) {
+		return;
+	}
+	_preview.visible = false;
+	var _apply_preview_upgrade = method(_preview, _preview.apply_upgrade);
+	_apply_preview_upgrade();
+	if (!instance_exists(_preview)) {
+		return;
+	}
+
+	draw_card_at(_preview, _card.x, _card.y);
+	instance_destroy(_preview);
+}

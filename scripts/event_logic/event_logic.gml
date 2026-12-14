@@ -32,7 +32,7 @@ function accept_handling() {
 				play_hurt_sound(8)
 				_card.visible = false
 				_card.x = draw_pile_hud.x
-			}, can_upgrade)
+			}, can_upgrade, true)
 			break
 		case ENCOUNTER_EVENT.PAIN:
 			var _count = array_length(global.elite_encounter)
@@ -108,7 +108,7 @@ function is_shuffling() {
 	return _shuffling
 }
 
-function pick_deck_card(_label, _callback, _can_select = undefined) {
+function pick_deck_card(_label, _callback, _can_select = undefined, _preview_upgrade = false) {
 	pile_viewer.open_pile("deck", _label, {
 		top_deck: false,
 		viewed_cards: 0,
@@ -116,6 +116,7 @@ function pick_deck_card(_label, _callback, _can_select = undefined) {
 		num_selected_cards: 1,
 		card_callback: _callback,
 		can_select: _can_select,
+		preview_upgrade: _preview_upgrade,
 		cancelable: true
 	})
 }
@@ -150,5 +151,5 @@ function campfire_upgrade() {
 		_card.visible = false
 		_card.x = draw_pile_hud.x
 		end_event()
-	}, can_upgrade)
+	}, can_upgrade, true)
 }

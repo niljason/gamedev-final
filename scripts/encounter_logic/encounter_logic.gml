@@ -94,6 +94,9 @@ function get_rarity_pool(_rarity) {
 
 function random_encounter(_id) {
 	if (_id.encounter_difficulty == ENCOUNTER_DIFFICULTY.EVENT) {
+		// TEMP: route event nodes to the upgrade event to test upgrade previews.
+		return ENCOUNTER_EVENT.WINE;
+
 		while(true) {
 			var _event = irandom_range(1, ENCOUNTER_EVENT.COUNT - 1)
 			if(_event == ENCOUNTER_EVENT.PAIN and array_length(global.trinket_pool)<2) {

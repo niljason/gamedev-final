@@ -26,6 +26,7 @@ cancelable = false
 // function(card) { card.apply_upgrade() }
 card_callback = undefined
 can_select = undefined
+preview_upgrade = false
 
 _cards = []
 
@@ -40,6 +41,7 @@ function open_pile(_pile_key, _pile_label, options = {top_deck: false, viewed_ca
 	num_selected_cards = options.num_selected_cards
 	card_callback = options.card_callback
 	can_select = struct_exists(options, "can_select") ? options.can_select : undefined
+	preview_upgrade = struct_exists(options, "preview_upgrade") && options.preview_upgrade
 	cancelable = struct_exists(options, "cancelable") ? options.cancelable : false
 	scroll_y = 0;
 	scroll_target_y = 0;
@@ -98,6 +100,15 @@ function get_pile_cards() {
 		if (pile_key != "deck") {
 			array_sort(sorted, pile_sorter);
 		}
+	}
+	if (preview_upgrade) {
+		var _upgradeable_cards = [];
+		for (var i = 0; i < array_length(sorted); i++) {
+			if (instance_exists(sorted[i]) && can_select(sorted[i])) {
+				array_push(_upgradeable_cards, sorted[i]);
+			}
+		}
+		sorted = _upgradeable_cards;
 	}
 	for (var i = 0; i < array_length(sorted); i++) {
 		var _card_width = global.card_width;
