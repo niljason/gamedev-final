@@ -159,28 +159,7 @@ function draw_enemy_info() {
 		image_blend = c_white;
 	}
 	draw_self();
-	var _prev_halign = draw_get_halign()
-	var _prev_valign = draw_get_valign()
-	var _prev_color = draw_get_colour()
-	var _hp = string(hp) + "/" + string(max_hp)
-	var _hp_height = string_height(_hp)
-	var _hp_width = string_width(_hp)
-
-	draw_set_halign(fa_center)
-	draw_set_valign(fa_middle)
-
-	draw_set_colour(c_red)
-	draw_rectangle(x - sprite_width / 2, y - sprite_height / 2 - 24 - _hp_height / 2, x - sprite_width / 2 + (hp / max_hp) * sprite_width, y - sprite_height /  2 - 24 + _hp_height / 2, false)
-	draw_set_colour(_prev_color)
-	draw_rectangle(x - sprite_width / 2, y - sprite_height / 2 - 24 - _hp_height / 2, x + sprite_width / 2, y - sprite_height /  2 - 24 + _hp_height / 2, true)
-	draw_text(
-		x,
-		y - sprite_height / 2 - 24,
-		_hp
-	);
-	
-	draw_set_halign(_prev_halign)
-	draw_set_valign(_prev_valign)
+		draw_hp_bar(hp, max_hp, x, y - sprite_height / 2 - 24, sprite_width, status_effects.block)
 }
 
 function begin_enemy_action(_actor, _move, _actions) {
@@ -452,4 +431,40 @@ function reset_enemy_status() {
 			struct_set(_enemy.status_effects, status_names[j], 0);
 		}
 	}
+}
+
+function draw_hp_bar(_hp, _max_hp, _center_x, _center_y, _width, _block = 0) {
+	var _prev_halign = draw_get_halign()
+	var _prev_valign = draw_get_valign()
+	var _prev_color = draw_get_colour()
+
+	var _text = string(_hp) + "/" + string(_max_hp)
+	var _height = string_height(_text)
+	var _left = _center_x - _width / 2
+	var _top = _center_y - _height / 2
+	var _bottom = _center_y + _height / 2
+	var _fill = clamp(_hp / _max_hp, 0, 1)
+
+	draw_set_colour(c_red)
+	if (_fill > 0) {
+		draw_rectangle(_left, _top, _left + _fill * _width, _bottom, false)
+	}
+	draw_set_colour(_prev_color)
+	draw_rectangle(_left, _top, _left + _width, _bottom, true)
+
+	draw_set_halign(fa_center)
+	draw_set_valign(fa_middle)
+	draw_text(_center_x, _center_y, _text)
+
+	if (_block > 0) {
+		var _shield_scale = 1.5
+		var _shield_x = _left - 8 - sprite_get_width(spr_block) * _shield_scale / 2
+		draw_sprite_ext(spr_block, 0, _shield_x, _center_y, _shield_scale, _shield_scale, 0, c_white, 1)
+		draw_set_colour(c_white)
+		draw_text(_shield_x, _center_y, string(_block))
+	}
+
+	draw_set_colour(_prev_color)
+	draw_set_halign(_prev_halign)
+	draw_set_valign(_prev_valign)
 }
