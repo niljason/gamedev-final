@@ -8,7 +8,10 @@ if (
 	replace_deck_with_op_cards();
 }
 
-if (!global.input_locked) {
+if (
+	!global.input_locked
+	&& (is_undefined(global.selected_card) || !instance_exists(global.selected_card))
+) {
 	if (keyboard_check_pressed(ord("D"))) {
 		open_pile_viewer("deck", "Deck");
 	} else if (keyboard_check_pressed(ord("A"))) {

@@ -33,6 +33,7 @@ _cards = []
 function open_pile(_pile_key, _pile_label, options = {top_deck: false, viewed_cards: 0, selection: false, num_selected_cards: 0, card_callback: undefined}) {
 	is_open = true;
 	global.input_locked = true; // switch it
+	selected_cards = 0;
 	pile_key = _pile_key;
 	pile_label = _pile_label;
 	top_deck = options.top_deck
