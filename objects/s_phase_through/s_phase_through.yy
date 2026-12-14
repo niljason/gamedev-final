@@ -28,8 +28,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_phase_through",
+    "path":"sprites/spr_phase_through/spr_phase_through.yy",
   },
   "spriteMaskId":null,
   "visible":true,

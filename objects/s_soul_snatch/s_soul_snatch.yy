@@ -33,9 +33,12 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_soul_snatch",
+    "path":"sprites/spr_soul_snatch/spr_soul_snatch.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"spr_soul_snatch",
+    "path":"sprites/spr_soul_snatch/spr_soul_snatch.yy",
+  },
   "visible":true,
 }

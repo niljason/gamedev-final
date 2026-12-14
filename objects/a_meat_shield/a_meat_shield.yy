@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_meat_shield",
+    "path":"sprites/spr_meat_shield/spr_meat_shield.yy",
   },
   "spriteMaskId":null,
   "visible":true,

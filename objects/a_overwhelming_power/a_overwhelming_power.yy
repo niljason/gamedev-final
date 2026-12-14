@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_overwhelming_power",
+    "path":"sprites/spr_overwhelming_power/spr_overwhelming_power.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -33,9 +33,12 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_remove_impurities",
+    "path":"sprites/spr_remove_impurities/spr_remove_impurities.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"spr_remove_impurities",
+    "path":"sprites/spr_remove_impurities/spr_remove_impurities.yy",
+  },
   "visible":true,
 }

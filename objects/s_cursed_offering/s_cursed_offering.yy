@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_cursed_offering",
+    "path":"sprites/spr_cursed_offering/spr_cursed_offering.yy",
   },
   "spriteMaskId":{
     "name":"spr_card",

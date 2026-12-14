@@ -33,9 +33,12 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_blob",
+    "path":"sprites/spr_blob/spr_blob.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"spr_blob",
+    "path":"sprites/spr_blob/spr_blob.yy",
+  },
   "visible":true,
 }

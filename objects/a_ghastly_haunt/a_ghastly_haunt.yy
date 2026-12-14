@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_ghastly_haunt",
+    "path":"sprites/spr_ghastly_haunt/spr_ghastly_haunt.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_hells_friend",
+    "path":"sprites/spr_hells_friend/spr_hells_friend.yy",
   },
   "spriteMaskId":null,
   "visible":true,

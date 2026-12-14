@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_card",
-    "path":"sprites/spr_card/spr_card.yy",
+    "name":"spr_scare",
+    "path":"sprites/spr_scare/spr_scare.yy",
   },
   "spriteMaskId":null,
   "visible":true,
