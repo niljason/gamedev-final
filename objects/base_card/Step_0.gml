@@ -70,7 +70,8 @@ if (shuffling) {
 }
 
 if (!visible) {
-	return;
+	hovered = false
+	return
 }
 
 if (is_undefined(targets_single_enemy)) {

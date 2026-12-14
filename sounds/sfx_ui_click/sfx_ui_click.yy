@@ -7,10 +7,10 @@
   },
   "bitDepth":1,
   "channelFormat":0,
-  "compression":0,
+  "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.08324263,
+  "duration":0.086145125,
   "exportDir":"",
   "name":"sfx_ui_click",
   "parent":{

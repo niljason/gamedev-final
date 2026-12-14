@@ -643,6 +643,9 @@ function enter_node(_node) {
 		case map_event_node:
 			start_event(random_encounter(_node))
 			break
+		case map_test_node:
+			start_event(random_encounter(_node))
+			break
 		default:
 			start_combat(random_encounter(_node))
 			break
